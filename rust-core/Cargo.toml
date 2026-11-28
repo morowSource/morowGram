@@ -1,0 +1,31 @@
+[package]
+name = "morow_core"
+version = "1.0.0"
+edition = "2021"
+description = "morowGram native Rust core (net_core, speed_booster, text_engine, search_db, gfx_blur, tile_cache_verify)"
+
+[lib]
+name = "morow_core"
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[dependencies]
+jni = "0.21"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "sync", "time", "macros"] }
+rayon = "1.10"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+chacha20poly1305 = "0.10"
+aes-gcm = "0.10"
+blake3 = "1.5"
+sha2 = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+once_cell = "1.20"
+thiserror = "2"
+url = "2.5"

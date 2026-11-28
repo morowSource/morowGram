@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071124"/>
+      <stop offset="100%" stop-color="#0D1F45"/>
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14326B"/>
+      <stop offset="100%" stop-color="#0C214A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" rx="20" fill="url(#bg2)"/>
+  <text x="48" y="54" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">morowGram Architecture</text>
+  <text x="48" y="80" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#8FB5FF">lol.morow.gram • Java 17 / Kotlin + C++ NDK + Chaquopy Python 3.11 + Rust (libmorow_core.so)</text>
+
+  <rect x="48" y="110" width="340" height="120" rx="14" fill="url(#cardBlue)" stroke="#2B7FFF" stroke-width="1.5"/>
+  <text x="70" y="144" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Finegram Glass &amp; M3 UI</text>
+  <text x="70" y="172" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#C7DCFF">• morowGram Day / Night / AMOLED</text>
+  <text x="70" y="194" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#C7DCFF">• Bottom Folders, Ghost Mode, Anti-Delete</text>
+  <text x="70" y="216" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#C7DCFF">• Invisible Ink, Time Capsule, Keyless Maps</text>
+
+  <rect x="430" y="110" width="340" height="120" rx="14" fill="url(#cardBlue)" stroke="#2B7FFF" stroke-width="1.5"/>
+  <text x="452" y="144" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Plugin Engine (Python 3.11)</text>
+  <text x="452" y="172" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#C7DCFF">• exteraHook + plugins-pysdk + morowHook</text>
+  <text x="452" y="194" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#C7DCFF">• hook-core + LSPlant + ShadowHook</text>
+  <text x="452" y="216" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#C7DCFF">• Safe Mode, AST Audit, SHA-256 Verify</text>
+
+  <rect x="812" y="110" width="340" height="120" rx="14" fill="url(#cardBlue)" stroke="#2B7FFF" stroke-width="1.5"/>
+  <text x="834" y="144" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Proxy &amp; Transport</text>
+  <text x="834" y="172" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#C7DCFF">• libbox.aar (VLESS, Hysteria2, SS, Trojan)</text>
+  <text x="834" y="194" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#C7DCFF">• MTProto / SOCKS5 / HTTP + Subscriptions</text>
+  <text x="834" y="216" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#C7DCFF">• Zero built-in bypasses / Zero telemetry</text>
+
+  <rect x="48" y="264" width="1104" height="120" rx="14" fill="#0B1E40" stroke="#4D94FF" stroke-width="2"/>
+  <text x="72" y="298" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#70B5FF">Rust NDK Core (libmorow_core.so • arm64-v8a • opt-level="z" • LTO)</text>
+  <text x="72" y="328" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#E3EEFF">net_core (DoH/DoT, Tokio)   |   speed_booster (Rayon)   |   text_engine (UTM strip, anti-phishing)</text>
+  <text x="72" y="354" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#E3EEFF">search_db (ChaCha20-Poly1305 + FTS + .morowbackup)   |   gfx_blur (ByteBuffer zero-copy)   |   tile_cache_verify (SHA-256)</text>
+</svg>

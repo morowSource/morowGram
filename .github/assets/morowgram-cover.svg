@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04122B"/>
+      <stop offset="50%" stop-color="#0A3A8C"/>
+      <stop offset="100%" stop-color="#1668E3"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2B7FFF"/>
+      <stop offset="100%" stop-color="#70B5FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="360" rx="24" fill="url(#bg)"/>
+  <circle cx="1120" cy="70" r="180" fill="#2B7FFF" opacity="0.12"/>
+  <circle cx="160" cy="310" r="140" fill="#0A6CFF" opacity="0.14"/>
+  <g transform="translate(110, 108)">
+    <rect width="144" height="144" rx="36" fill="url(#accent)"/>
+    <path d="M40 73 L102 47 Q109 44 106 53 L94 105 Q92 112 86 107 L68 94 L59 103 Q55 107 55 100 L56 82 L40 79 Q33 75 40 73 Z" fill="#FFFFFF"/>
+  </g>
+  <text x="296" y="176" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="68" font-weight="800" fill="#FFFFFF" letter-spacing="-1.5">morowGram</text>
+  <text x="298" y="224" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="500" fill="#BFD9FF">Fast, Rust-accelerated Android Telegram client • lol.morow.gram</text>
+</svg>
