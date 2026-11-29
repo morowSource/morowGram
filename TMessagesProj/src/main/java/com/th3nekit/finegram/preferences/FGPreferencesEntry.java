@@ -154,7 +154,7 @@ public class FGPreferencesEntry extends BaseCGPreferencesEntry {
             fillSearchItems(items);
             return;
         }
-        items.add(UItem.asCustom(new lol.morow.gram.ui.MorowLogoHeaderView(getContext(), "r3.0.1 • lol.morow.gram", false)));
+        items.add(UItem.asCustom(new lol.morow.gram.ui.MorowLogoHeaderView(getContext(), "r3.0.2 • lol.morow.gram", false)));
         items.add(
                 SettingsActivity.SettingCell.Factory.of(
                         morowFeaturesRow,
