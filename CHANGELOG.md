@@ -1,5 +1,20 @@
 # Changelog
 
+## r3.0.2 (Build 3002)
+
+Hotfix release: убран фоновый квадрат под «Все чаты», добавлена обязательная атрибуция upstream‑проектов.
+
+### 🚀 Что нового по сравнению с r3.0.1:
+- **Убран фон под «Все чаты»**: `SearchTabsAndFiltersLayout.setBlurredBackground()` больше не устанавливает фон — видна только карточка‑самолёт (`FGMorowPlaneCard`). Clip‑path с закруглениями сохранён.
+- **Атрибуция лицензий** (GPL v2):
+  - В экране «О приложении» добавлены две записи в разделе Credits:
+    - **exteraGram** → [github.com/exteraSquad/exteraGram](https://github.com/exteraSquad/exteraGram)
+    - **Finegram** → [github.com/Th3Nekit/Finegram](https://github.com/Th3Nekit/Finegram)
+  - В `README.md` добавлена секция «Based on» с таблицей проектов и лицензий.
+- **Версия обновлена** во всех местах: заголовок «О приложении», bulletin самолёта → `r3.0.2`.
+
+---
+
 ## r3.0.1 (Build 3001)
 
 Major release introducing refined paper-plane developer and user badges with interactive bulletins, default Liquid Glass & Blur toggles, stable gifts rendering, and a sleek single paper plane in the chats header.
