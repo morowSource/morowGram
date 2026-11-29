@@ -37,6 +37,8 @@ import com.th3nekit.finegram.preferences.helpers.SettingsHelper;
 public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
 
     private static final String EXTERA_USERNAME = "exteraGram";
+    private static final String EXTERA_URL = "https://github.com/exteraSquad/exteraGram";
+    private static final String FINEGRAM_URL = "https://github.com/Th3Nekit/Finegram";
     private static final String CHERRY_URL = "https://github.com/arsLan4k1390/Cherrygram";
     private static final String TEXT_ANIM_USERNAME = "mihailkotovski";
     private static final String STORE_USERNAME = "zeroflexxplugins";
@@ -54,6 +56,7 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
 
     private final int creditsExteraRow = 11;
     private final int creditsCherryRow = 12;
+    private final int creditsFinegramRow = 13;
     private final int creditsTextAnimRow = 14;
     private final int creditsStoreRow = 15;
     private final int diagnosticsRecordRow = 1601, diagnosticsShareRow = 1602;
@@ -66,7 +69,7 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
-        items.add(UItem.asCustom(new lol.morow.gram.ui.MorowLogoHeaderView(getContext(), "r3.0.1 (3001) • https://morow.lol/", true)));
+        items.add(UItem.asCustom(new lol.morow.gram.ui.MorowLogoHeaderView(getContext(), "r3.0.2 (3002) • https://morow.lol/", true)));
         items.add(UItem.asHeader(getString(R.string.Info)));
         items.add(
                 SettingsHelper.asTextDetail(
@@ -144,6 +147,8 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
         items.add(UItem.asHeader(getString(R.string.FG_Credits)));
         items.add(SettingsHelper.asTextDetail(creditsExteraRow, R.drawable.msg_channel_solar,
                 getString(R.string.FG_Credits_Extera), "@" + EXTERA_USERNAME));
+        items.add(SettingsHelper.asTextDetail(creditsFinegramRow, R.drawable.github_cat,
+                "Finegram", "github.com/Th3Nekit/Finegram"));
         items.add(SettingsHelper.asTextDetail(creditsCherryRow, R.drawable.github_cat,
                 getString(R.string.FG_Credits_Cherry), "Cherrygram"));
         items.add(SettingsHelper.asTextDetail(creditsTextAnimRow, R.drawable.formatting_bold,
@@ -182,7 +187,9 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
         } else if (item.id == policyRow) {
             Browser.openUrl(getContext(), Constants.FG_PRIVACY_URL);
         } else if (item.id == creditsExteraRow) {
-            getMessagesController().openByUserName(EXTERA_USERNAME, this, 1);
+            Browser.openUrl(getContext(), EXTERA_URL);
+        } else if (item.id == creditsFinegramRow) {
+            Browser.openUrl(getContext(), FINEGRAM_URL);
         } else if (item.id == creditsCherryRow) {
             Browser.openUrl(getContext(), CHERRY_URL);
         } else if (item.id == creditsTextAnimRow) {
@@ -221,6 +228,9 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
             return true;
         } else if (item.id == creditsExteraRow) {
             AndroidUtilities.addToClipboard("@" + EXTERA_USERNAME);
+            return true;
+        } else if (item.id == creditsFinegramRow) {
+            AndroidUtilities.addToClipboard(FINEGRAM_URL);
             return true;
         } else if (item.id == creditsCherryRow) {
             AndroidUtilities.addToClipboard(CHERRY_URL);

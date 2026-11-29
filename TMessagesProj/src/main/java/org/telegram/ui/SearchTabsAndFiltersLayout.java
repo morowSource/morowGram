@@ -37,7 +37,9 @@ public class SearchTabsAndFiltersLayout extends FrameLayout implements Theme.Col
     }
 
     public void setBlurredBackground(BlurredBackgroundDrawable drawable) {
-        setBackground(blurredBackgroundDrawable = drawable);
+        // morowGram r3.0.2: background removed — plane card replaces it; keep clip-path only
+        blurredBackgroundDrawable = drawable;
+        setBackground(null);
     }
 
     @Override

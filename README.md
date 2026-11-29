@@ -50,6 +50,18 @@ export KEY_PASSWORD=your_key_password
 
 Low-RAM / Termux profile (`-Xmx4g --max-workers=2`) is automatically enabled on systems with `<= 16 GB` RAM.
 
+## Based on
+
+morowGram is built on top of the following open-source projects. We are grateful to their authors and fully comply with their GPL v2 licenses:
+
+| Project | Repository | License |
+|---------|-----------|---------|
+| **Finegram** | [Th3Nekit/Finegram](https://github.com/Th3Nekit/Finegram) | GNU GPL v2 or later |
+| **exteraGram** | [exteraSquad/exteraGram](https://github.com/exteraSquad/exteraGram) | GNU GPL v2 or later |
+| **Telegram for Android** | [DrKLO/Telegram](https://github.com/DrKLO/Telegram) | GNU GPL v2 or later |
+
+Modifications made in morowGram are described in [CHANGELOG.md](CHANGELOG.md) and tracked in git history. Source code is available at the repository above.
+
 ## License
 
 Licensed under **GNU GPL v2 or later** (see [LICENSE](LICENSE), [LICENSE.telegram-gpl2](LICENSE.telegram-gpl2), [LICENSE.PluginManager](LICENSE.PluginManager), and [NOTICE](NOTICE)).
