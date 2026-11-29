@@ -405,7 +405,8 @@ public class SessionCell extends FrameLayout {
             colorKey2 = Theme.key_avatar_background2Pink;
         }
         Drawable iconDrawable = ContextCompat.getDrawable(ApplicationLoader.applicationContext, iconId).mutate();
-        if (session.app_name.contains("Finegram")) {
+        boolean isMorowSession = isMorowSession(session);
+        if (isMorowSession) {
             colorKey = 0x00000000;
             colorKey2 = 0x00000000;
             iconDrawable = ContextCompat.getDrawable(ApplicationLoader.applicationContext, !Theme.isCurrentThemeDay() ? R.drawable.fg_logo_notch_white : R.drawable.fg_logo_notch);
@@ -417,11 +418,16 @@ public class SessionCell extends FrameLayout {
         if (platform != null && platform.contains("fragment")) {
             drawable.setIconSize((int) (iconDrawable.getIntrinsicWidth() / 44.0f * sz), (int) (iconDrawable.getIntrinsicHeight() / 44.0f * sz));
         }
-        if (session.app_name.contains("Finegram")) {
+        if (isMorowSession) {
             final int iconSize = dp(Math.round(sz * 0.62f));
             drawable.setIconSize(iconSize, iconSize);
         }
         return drawable;
+    }
+
+    private static boolean isMorowSession(TLRPC.TL_authorization session) {
+        return session != null && session.app_name != null
+                && (session.app_name.contains("morowGram") || session.app_name.contains("Finegram"));
     }
 
     public static class CircleGradientDrawable extends Drawable {

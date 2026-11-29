@@ -1413,7 +1413,7 @@ public class FGWrappedView extends View {
     private void brandPill(Canvas canvas, float cy, float alpha) {
         headPaint.setTextSize(11);
         headPaint.setLetterSpacing(0.22f);
-        String brand = "FINEGRAM RECAP";
+        String brand = "MOROWGRAM RECAP";
         float w = headPaint.measureText(brand);
         rect.set(W / 2f - w / 2f - 14, cy - 13, W / 2f + w / 2f + 14, cy + 13);
         glassCard(canvas, rect, 13, alpha);

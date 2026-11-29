@@ -36,6 +36,7 @@ allprojects {
         mavenCentral()
         maven { url 'https://chaquo.com/maven' }
         maven { url "https://jitpack.io" }
+        maven { url "$rootDir/Tools/maven" }
     }
 }
 

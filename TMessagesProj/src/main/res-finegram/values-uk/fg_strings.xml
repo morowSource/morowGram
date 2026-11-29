@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="FG_FollowChannelTitle">Підписатися на офіційний канал</string>
-    <string name="FG_FollowChannelInfo">Долучайтеся до нашого каналу, щоб бути в курсі всіх новин та можливостей Finegram!</string>
+    <string name="FG_FollowChannelInfo">Долучайтеся до нашого каналу, щоб бути в курсі всіх новин та можливостей morowGram!</string>
     <string name="FG_DoNotRemindAgain">Не нагадувати</string>
     <string name="FG_SwitchedToAccount">Переключився на %1$s</string>
     <string name="FG_JoinedDate">Ви приєдналися **%1$s** **%2$s**</string>
@@ -16,7 +16,7 @@
     <string name="FG_OpenOfficialApp">Відкрити офіційний додаток</string>
     <string name="FG_DidNotGetTheCode">Якщо ви не отримали код на іншому пристрої або у вас його немає Telegram увійшли до системи з іншого пристрою, будь ласка, скористайтеся офіційною версією Telegram додатком, щоб отримати код.\n\nTelegram **вимкнув можливість входу за допомогою SMS** у сторонніх додатках. Користувачі, які входять у сторонні додатки, можуть отримувати коди входу лише через Telegram.\n\nМи не можемо вам з цим допомогти, якщо у вас виникнуть проблеми зі входом, зверніться до служби Підтримки Telegram.</string>
     <string name="FG_ChangePhoneNumber">Telegram має **вимкнено можливість зміни номера телефону** у сторонніх додатках. Користувачі можуть змінити номер телефону лише через Telegram.</string>
-    <string name="FG_AddAccountWarning">Одночасне використання 5 або більше облікових записів може призвести до нестабільної роботи, особливо на пристроях нижнього цінового сегмента (включно з можливими аваріями під час запуску).\n\nДійте на власний ризик. **Finegram не несе відповідальності** за будь-яку втрату доступу до ваших облікових записів.</string>
+    <string name="FG_AddAccountWarning">Одночасне використання 5 або більше облікових записів може призвести до нестабільної роботи, особливо на пристроях нижнього цінового сегмента (включно з можливими аваріями під час запуску).\n\nДійте на власний ризик. **morowGram не несе відповідальності** за будь-яку втрату доступу до ваших облікових записів.</string>
     <string name="FG_LastSeenNow">активність — щойно</string>
     <string name="FG_LastSeenMinutes_one">активність — %1$d хвилину тому</string>
     <string name="FG_LastSeenMinutes_few">активність — %1$d хвилини тому</string>
@@ -60,8 +60,8 @@
     <string name="FG_CopyCallback">Копіювати Callback-дані</string>
     <string name="FG_CopyInlineQuery">Копіювати Inline-запит</string>
     <string name="FG_CopyID">Скопіювати ID користувача</string>
-    <string name="FG_LocationPermission">Finegram потребує доступу до вашого розташування, щоб ви могли поділитися ним з друзями. Вам буде запропоновано дозволити використання вашого місцезнаходження (при відкритті додатку).</string>
-    <string name="FG_LocationPermission_Desc">Проте, якщо ви хочете, щоб ваше місце розташування було доступним вашим друзям, а Finegram закритий та у фоновому режимі, тоді перейдіть на функцію \"Поточне розташування\". Поки ви не погоджуєтеся використовувати функцію Live Location, ваше місцезнаходження не буде доступне у фоновому режимі.</string>
+    <string name="FG_LocationPermission">morowGram потребує доступу до вашого розташування, щоб ви могли поділитися ним з друзями. Вам буде запропоновано дозволити використання вашого місцезнаходження (при відкритті додатку).</string>
+    <string name="FG_LocationPermission_Desc">Проте, якщо ви хочете, щоб ваше місце розташування було доступним вашим друзям, а morowGram закритий та у фоновому режимі, тоді перейдіть на функцію \"Поточне розташування\". Поки ви не погоджуєтеся використовувати функцію Live Location, ваше місцезнаходження не буде доступне у фоновому режимі.</string>
     <string name="FG_Copy_Coordinates">Координати</string>
     <string name="FG_SearchFilter">Фільтрувати результати пошуку</string>
     <string name="FG_SearchFilter_None">Немає</string>
@@ -79,17 +79,17 @@
     <string name="FG_SafeStars_Desc">Багатоланцюговий &amp; Немає KYC</string>
     <string name="FG_SafeStars_BuyPremiumButton">Перевірте на вебсайті</string>
     <string name="FG_SafeStars_buy_Telegram">Придбати Зірки через Telegram</string>
-    <string name="FG_Stars_TOS">Продовжуючи, ви автоматично погоджуєтеся з **Умови та положення Telegram** та **Умовами надання послуг Finegram**.</string>
-    <string name="FG_SafeSurf_TOS">Продовжуючи, ви автоматично погоджуєтеся з **Умовами надання послуг Finegram**.</string>
+    <string name="FG_Stars_TOS">Продовжуючи, ви автоматично погоджуєтеся з **Умови та положення Telegram** та **Умовами надання послуг morowGram**.</string>
+    <string name="FG_SafeSurf_TOS">Продовжуючи, ви автоматично погоджуєтеся з **Умовами надання послуг morowGram**.</string>
     <string name="FG_SortByDate">Сортувати повідомлення за датою</string>
     <string name="FG_SortByUnread">Сортувати перше непрочитані</string>
-    <string name="FG_UnknownSettingsOption">Немає такого параметра Finegram.</string>
+    <string name="FG_UnknownSettingsOption">Немає такого параметра morowGram.</string>
     <string name="FG_Restart">Перезапустити додаток</string>
     <string name="FG_RestartToApply">Перезавантажте додаток для застосування змін</string>
-    <string name="FG_PushService">Сервіс повідомлень Finegram.</string>
-    <string name="FG_Kaboom">Доступ до цієї функції, можна отримати без паролю Finegram, через системні налаштування. Функція повністю видаляє всі дані додатку. Її можна використати в аварійних ситуаціях.</string>
+    <string name="FG_PushService">Сервіс повідомлень morowGram.</string>
+    <string name="FG_Kaboom">Доступ до цієї функції, можна отримати без паролю morowGram, через системні налаштування. Функція повністю видаляє всі дані додатку. Її можна використати в аварійних ситуаціях.</string>
     <string name="FG_AppCrashed">Щось пішло не так</string>
-    <string name="FG_AppCrashedDesc">Finegram перестав працювати. Будь ласка, відправте логи розробникам, щоб вони могли виправити цю помилку якомога швидше</string>
+    <string name="FG_AppCrashedDesc">morowGram перестав працювати. Будь ласка, відправте логи розробникам, щоб вони могли виправити цю помилку якомога швидше</string>
     <string name="FG_CopyReportDetails">Копіювати подробиці репорту</string>
     <string name="FG_ReportDetailsCopied">Деталі репорту скопійовано до буфера обміну.</string>
     <string name="FG_TranslationLanguage">Мова перекладу</string>
@@ -115,7 +115,7 @@
     <string name="FG_Sleep">Таймер сну</string>
     <string name="FG_Sleep_Timer">Таймер сну встановлено на **%s**</string>
     <string name="FG_Sleep_Disabled">Таймер сну вимкнено</string>
-    <string name="FG_Sleep_Permission">Будь ласка, дозвольте Finegram встановлювати точні будильники, щоб таймер сну працював належним чином.</string>
+    <string name="FG_Sleep_Permission">Будь ласка, дозвольте morowGram встановлювати точні будильники, щоб таймер сну працював належним чином.</string>
     <string name="FG_QR_Hint">Це цифрова копія QR коду. Натисніть, щоб скопіювати його в буфер обміну, або натисніть і утримуйте, щоб зберегти його в галереї.</string>
     <string name="FG_WifiConnect">Під\'єднатися</string>
     <string name="FG_WifiSuccess">Успішно під\'єднано до Wi-Fi.</string>
@@ -125,9 +125,9 @@
     <string name="FG_CreateQR">Створити QR код</string>
     <string name="FG_LowMemoryWarning">Попередження про низький рівень пам\'яті</string>
     <string name="FG_LowMemoryWarning_Desc">Додатку бракує пам’яті. Будь ласка, перезавантажте його, щоб забезпечити стабільну роботу.</string>
-    <string name="FGP_AdvancedSettings">Налаштування Finegram</string>
+    <string name="FGP_AdvancedSettings">Налаштування morowGram</string>
     <string name="FGP_About_Desc">Експериментальна модифікація додатка Telegram. Торкніться тут, щоб прочитати список функцій додатка.</string>
-    <string name="FGP_Header_About">Про Finegram</string>
+    <string name="FGP_Header_About">Про morowGram</string>
     <string name="FGP_Header_About_Desc">Оновлення, вихідний код та більше</string>
     <string name="FGP_Links">Посилання</string>
     <string name="FGP_ToChannel">Новини &amp; Оновлення</string>
@@ -208,8 +208,8 @@
     <string name="CP_DisablePremStickAutoPlay_Desc">Преміум наліпки не відтворюються автоматично (функція не працюватиме, якщо ви вимкнули дотик на преміум наліпках)</string>
     <string name="CP_Filters_Header">Папки</string>
     <string name="AP_FoldersAtBottom">Показувати теки знизу</string>
-    <string name="AP_FolderNameInHeader">Назва папки замість \"Finegram\"</string>
-    <string name="AP_FolderNameInHeader_Desc">Ця опція змінить назву \"Finegram\" на назву вашої папки в панелі дій (корисно, якщо замість назв папок у вас лише іконки)</string>
+    <string name="AP_FolderNameInHeader">Назва папки замість \"morowGram\"</string>
+    <string name="AP_FolderNameInHeader_Desc">Ця опція змінить назву \"morowGram\" на назву вашої папки в панелі дій (корисно, якщо замість назв папок у вас лише іконки)</string>
     <string name="CP_NewTabs_RemoveAllChats">Приховати вкладку \"Всі чати\"</string>
     <string name="AP_Tab_Style">Стилі папок</string>
     <string name="AP_Tab_Style_Stroke">Додати обведення</string>
@@ -376,13 +376,13 @@
     <string name="SP_LockedChats_Lock_Destination">для оновлення списку заблокованих</string>
     <string name="SP_LockedChats_Lock_Destination_Sure">буде заблоковано</string>
     <string name="SP_HideArchive">Приховати архів зі списку чатів</string>
-    <string name="SP_HideArchive_Desc">Архів буде замасковано під канал Finegram. \nВи зможете відкрити архів з бічного меню або довгим натисканням на кнопку пошуку.</string>
+    <string name="SP_HideArchive_Desc">Архів буде замасковано під канал morowGram. \nВи зможете відкрити архів з бічного меню або довгим натисканням на кнопку пошуку.</string>
     <string name="SP_AskPin">Запит пароля</string>
     <string name="SP_DoNotAskPin">Не запитувати пароль</string>
     <string name="SP_AskPinBeforeDelete">Запит біометричного підтвердження для видалення чатів</string>
     <string name="SP_AskPinBeforeDelete_Desc">Якщо Ви хочете видалити чат або очистити історію, потрібне буде підтвердження біометрики. В системі повинно бути активне підтвердження паролю та біометрики.</string>
     <string name="SP_AllowUseSystemPasscode">Дозволити використовувати системний PIN/Графічний ключ</string>
-    <string name="SP_AllowUseSystemPasscode_Desc">Кнопку \"Скасувати\" на діалоговому вікні підтвердження відбитком пальця буде замінено на кнопку \"Pin/Графічний ключ\", і ви зможете використовувати свій системний пароль для розблокування Finegram.</string>
+    <string name="SP_AllowUseSystemPasscode_Desc">Кнопку \"Скасувати\" на діалоговому вікні підтвердження відбитком пальця буде замінено на кнопку \"Pin/Графічний ключ\", і ви зможете використовувати свій системний пароль для розблокування morowGram.</string>
     <string name="SP_TestFingerprint">Тест відбитку пальця</string>
     <string name="SP_TestFingerprint_Desc">Якщо автентифікація відбитком пальця вже ввімкнена і ви не бачите функції, спробуйте натиснути кнопку \"Перевірити відбиток\" для вирішення проблеми.</string>
     <string name="SP_BiometricUnavailable_Test_Fixed">Відбиток пальця успішно виявлено!</string>

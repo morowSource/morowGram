@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="FG_FollowChannelTitle">订阅官方频道</string>
-    <string name="FG_FollowChannelInfo">加入频道，随时了解Finegram的所有新闻和功能更新！</string>
+    <string name="FG_FollowChannelInfo">加入频道，随时了解morowGram的所有新闻和功能更新！</string>
     <string name="FG_DoNotRemindAgain">不再提醒</string>
     <string name="FG_SwitchedToAccount">切换到 **%1$s**</string>
     <string name="FG_JoinedDate">您加入了 **%1$s** **%2$s**</string>
@@ -56,8 +56,8 @@
     <string name="FG_CopyCallback">复制回调数据</string>
     <string name="FG_CopyInlineQuery">复制内嵌查询</string>
     <string name="FG_CopyID">复制用户 ID</string>
-    <string name="FG_LocationPermission">Finegram 需要访问您的位置，以便您可以与您的朋友分享它。 现在您将被要求允许您使用您的位置(当应用程序打开时)。</string>
-    <string name="FG_LocationPermission_Desc">但是，如果您希望 Finegram 关闭时您的位置在后台也能共享给您的好友，可以使用“实时定位”功能。 在同意使用实时定位功能之前，您的位置将不会在后台显示。</string>
+    <string name="FG_LocationPermission">morowGram 需要访问您的位置，以便您可以与您的朋友分享它。 现在您将被要求允许您使用您的位置(当应用程序打开时)。</string>
+    <string name="FG_LocationPermission_Desc">但是，如果您希望 morowGram 关闭时您的位置在后台也能共享给您的好友，可以使用“实时定位”功能。 在同意使用实时定位功能之前，您的位置将不会在后台显示。</string>
     <string name="FG_Copy_Coordinates">坐标</string>
     <string name="FG_SearchFilter">筛选搜索结果</string>
     <string name="FG_SearchFilter_None">无结果</string>
@@ -75,17 +75,17 @@
     <string name="FG_SafeStars_Desc">Multi-chain &amp; No KYC</string>
     <string name="FG_SafeStars_BuyPremiumButton">在网站上检查</string>
     <string name="FG_SafeStars_buy_Telegram">通过 Telegram 购买星星</string>
-    <string name="FG_Stars_TOS">By proceeding, you automatically agree to the **Telegram Terms and Conditions** and the **Finegram Terms of Service**.</string>
-    <string name="FG_SafeSurf_TOS">By proceeding, you automatically agree to the **Finegram Terms of Service**.</string>
+    <string name="FG_Stars_TOS">By proceeding, you automatically agree to the **Telegram Terms and Conditions** and the **morowGram Terms of Service**.</string>
+    <string name="FG_SafeSurf_TOS">By proceeding, you automatically agree to the **morowGram Terms of Service**.</string>
     <string name="FG_SortByDate">按日期排序</string>
     <string name="FG_SortByUnread">按未读排序</string>
-    <string name="FG_UnknownSettingsOption">没有这样的 Finegram 设置选项</string>
+    <string name="FG_UnknownSettingsOption">没有这样的 morowGram 设置选项</string>
     <string name="FG_Restart">重启应用</string>
     <string name="FG_RestartToApply">重启应用生效</string>
-    <string name="FG_PushService">Finegram 推送服务</string>
-    <string name="FG_Kaboom">无需 Finegram 密码即可通过系统设置访问此功能。此功能会完全擦除您所有的本地（Finegram）数据。</string>
+    <string name="FG_PushService">morowGram 推送服务</string>
+    <string name="FG_Kaboom">无需 morowGram 密码即可通过系统设置访问此功能。此功能会完全擦除您所有的本地（morowGram）数据。</string>
     <string name="FG_AppCrashed">出错了</string>
-    <string name="FG_AppCrashedDesc">Finegram 已停止运行。请将日志发送给开发者，以帮助修复这个问题</string>
+    <string name="FG_AppCrashedDesc">morowGram 已停止运行。请将日志发送给开发者，以帮助修复这个问题</string>
     <string name="FG_CopyReportDetails">复制崩溃信息</string>
     <string name="FG_ReportDetailsCopied">崩溃信息已复制到剪切板</string>
     <string name="FG_TranslationLanguage">目标语言</string>
@@ -109,7 +109,7 @@
     <string name="FG_Sleep">睡眠计时器</string>
     <string name="FG_Sleep_Timer">睡眠计时器已设置为 **%s**</string>
     <string name="FG_Sleep_Disabled">睡眠计时器已禁用</string>
-    <string name="FG_Sleep_Permission">请允许 Finegram 使用 “︁设定精确的闹钟”︁ 的权限，以便睡眠计时器能够正常运行。</string>
+    <string name="FG_Sleep_Permission">请允许 morowGram 使用 “︁设定精确的闹钟”︁ 的权限，以便睡眠计时器能够正常运行。</string>
     <string name="FG_QR_Hint">This is a digital copy of the scanned QR code. Tap to copy it to the clipboard, or press and hold to save it to your gallery.</string>
     <string name="FG_WifiConnect">Connect</string>
     <string name="FG_WifiSuccess">Successfully connected to Wi-Fi.</string>
@@ -118,7 +118,7 @@
     <string name="FG_AreYouSureToLogin">Are you sure you want to log in to this account on another device?</string>
     <string name="FGP_AdvancedSettings">自定义偏好</string>
     <string name="FGP_About_Desc">实验性的 Telegram 应用程序修改。点击此处阅读应用程序的特性列表。</string>
-    <string name="FGP_Header_About">关于 Finegram</string>
+    <string name="FGP_Header_About">关于 morowGram</string>
     <string name="FGP_Header_About_Desc">更新、源代码及更多</string>
     <string name="FGP_Links">链接</string>
     <string name="FGP_ToChannel">官方频道</string>
@@ -178,8 +178,8 @@
     <string name="CP_DisablePremStickAutoPlay_Desc">Premium 贴纸动画不会自动播放（开启禁止点击 Premium 功能时此功能无效）</string>
     <string name="CP_Filters_Header">文件夹</string>
     <string name="AP_FoldersAtBottom">在底部显示文件夹</string>
-    <string name="AP_FolderNameInHeader">使用文件夹名称而非 \"Finegram\"</string>
-    <string name="AP_FolderNameInHeader_Desc">这会将操作栏中的“Finegram”更改为文件夹名称 (开启仅显示图标时效果最佳)</string>
+    <string name="AP_FolderNameInHeader">使用文件夹名称而非 \"morowGram\"</string>
+    <string name="AP_FolderNameInHeader_Desc">这会将操作栏中的“morowGram”更改为文件夹名称 (开启仅显示图标时效果最佳)</string>
     <string name="CP_NewTabs_RemoveAllChats">隐藏所有聊天Tab</string>
     <string name="AP_Tab_Style">Tab 样式</string>
     <string name="AP_Tab_Style_Stroke">添加描边</string>
@@ -340,13 +340,13 @@
     <string name="SP_LockedChats_Lock_Destination">更新锁定列表</string>
     <string name="SP_LockedChats_Lock_Destination_Sure">将被锁定</string>
     <string name="SP_HideArchive">从聊天列表中隐藏归档</string>
-    <string name="SP_HideArchive_Desc">该归档将被屏蔽为 Finegram 频道。 \n您将能够从抽屉或长按搜索按钮打开归档。</string>
+    <string name="SP_HideArchive_Desc">该归档将被屏蔽为 morowGram 频道。 \n您将能够从抽屉或长按搜索按钮打开归档。</string>
     <string name="SP_AskPin">需要密码</string>
     <string name="SP_DoNotAskPin">无需密码</string>
     <string name="SP_AskPinBeforeDelete">需要生物识别才能删除聊天记录</string>
     <string name="SP_AskPinBeforeDelete_Desc">如果您想要删除聊天或者清除历史，需要进行身份认证。该功能需要您在手机设置中启用密码和指纹识别等功能</string>
     <string name="SP_AllowUseSystemPasscode">允许使用系统 PIN码/手势图案</string>
-    <string name="SP_AllowUseSystemPasscode_Desc">指纹确认对话框 中的 \"取消\" 按钮将取代为 \"Pin码/手势图案\" 按钮，您能够使用 系统密码管理器 来解锁 Finegram。</string>
+    <string name="SP_AllowUseSystemPasscode_Desc">指纹确认对话框 中的 \"取消\" 按钮将取代为 \"Pin码/手势图案\" 按钮，您能够使用 系统密码管理器 来解锁 morowGram。</string>
     <string name="SP_TestFingerprint">测试指纹</string>
     <string name="SP_TestFingerprint_Desc">如果已启用指纹认证功能但未显示相关功能，请尝试按下 “测试指纹” 按钮以解决问题。</string>
     <string name="SP_BiometricUnavailable_Test_Fixed">指纹已成功检测！</string>

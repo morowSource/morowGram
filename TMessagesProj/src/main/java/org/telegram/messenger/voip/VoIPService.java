@@ -94,10 +94,6 @@ import androidx.annotation.Nullable;
 
 import org.json.JSONObject;
 import org.telegram.messenger.AccountInstance;
-import com.th3nekit.finegram.net.bypass.FGBypassConfig;
-import com.th3nekit.finegram.net.bypass.FGBypassController;
-import com.th3nekit.finegram.net.bypass.voip.VoipBypassConfig;
-import com.th3nekit.finegram.net.bypass.voip.VoipBypassCore;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BuildVars;
@@ -3309,14 +3305,12 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 			final double receiveTimeout = messagesController.callPacketTimeout / 1000.0;
 			final int voipDataSaving = convertDataSavingMode(preferences.getInt("VoipDataSaving", VoIPHelper.getDataSavingDefault()));
 
-			final boolean useVoipBypass = FGBypassConfig.enabled && VoipBypassConfig.isVoipBypassEnabled()
-					&& !FGBypassController.getInstance().blockedByVpn();
 			final Instance.ServerConfig serverConfig = Instance.getGlobalServerConfig();
 			final boolean enableAec = !(sysAecAvailable && serverConfig.useSystemAec);
 			final boolean enableNs = !(sysNsAvailable && serverConfig.useSystemNs);
 			final String logFilePath = BuildVars.DEBUG_VERSION ? VoIPHelper.getLogFilePath("voip" + privateCall.id) : VoIPHelper.getLogFilePath("" + privateCall.id, false);
 			final String statsLogFilePath = VoIPHelper.getLogFilePath("" + privateCall.id, true);
-			final Instance.Config config = new Instance.Config(initializationTimeout, receiveTimeout, voipDataSaving, privateCall.p2p_allowed && !useVoipBypass, enableAec, enableNs, true, false, serverConfig.enableStunMarking, logFilePath, statsLogFilePath, privateCall.protocol.max_layer, privateCall.custom_parameters == null ? "" : privateCall.custom_parameters.data);
+			final Instance.Config config = new Instance.Config(initializationTimeout, receiveTimeout, voipDataSaving, privateCall.p2p_allowed, enableAec, enableNs, true, false, serverConfig.enableStunMarking, logFilePath, statsLogFilePath, privateCall.protocol.max_layer, privateCall.custom_parameters == null ? "" : privateCall.custom_parameters.data);
 			lastLogFilePath = logFilePath;
 
 			final String persistentStateFilePath = new File(ApplicationLoader.applicationContext.getCacheDir(), "voip_persistent_state.json").getAbsolutePath();
@@ -3326,45 +3320,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 			final Instance.Endpoint[] endpoints = new Instance.Endpoint[privateCall.connections.size()];
 			ArrayList<Long> reflectorIds = new ArrayList<>();
 
-			final long relayDeadline = android.os.SystemClock.elapsedRealtime() + 600;
 			for (int i = 0; i < endpoints.length; i++) {
 				final TLRPC.PhoneConnection connection = privateCall.connections.get(i);
-				String ip = connection.ip;
-				String ipv6 = connection.ipv6;
-				int port = connection.port;
-
-				if (useVoipBypass) {
-					String relayTarget = VoipBypassConfig.relayProtocolTarget(ip);
-					if (relayTarget == null) {
-						relayTarget = VoipBypassConfig.relayProtocolTarget(ipv6);
-					}
-					boolean relayed = false;
-
-					if (!forceTcp && !connection.tcp && relayTarget != null) {
-						VoipBypassCore.RelayEndpoint relay = VoipBypassCore.getInstance().allocateRelay(
-								relayTarget, connection.port, currentAccount,
-								(int) (relayDeadline - android.os.SystemClock.elapsedRealtime()));
-						if (relay != null) {
-							if (relay.host.indexOf(':') >= 0) {
-								ip = "";
-								ipv6 = relay.host;
-							} else {
-								ip = relay.host;
-								ipv6 = "";
-							}
-							port = relay.port;
-							relayed = true;
-						}
-					}
-
-					if (!relayed) {
-						ip = "";
-						ipv6 = "";
-						port = 0;
-					}
-				}
-
-				endpoints[i] = new Instance.Endpoint(connection instanceof TLRPC.TL_phoneConnectionWebrtc, connection.id, ip, ipv6, port, endpointType, connection.peer_tag, connection.turn, connection.stun, connection.username, connection.password, connection.tcp);
+				endpoints[i] = new Instance.Endpoint(connection instanceof TLRPC.TL_phoneConnectionWebrtc, connection.id, connection.ip, connection.ipv6, connection.port, endpointType, connection.peer_tag, connection.turn, connection.stun, connection.username, connection.password, connection.tcp);
 				if (connection instanceof TLRPC.TL_phoneConnection) {
 					reflectorIds.add(((TLRPC.TL_phoneConnection) connection).id);
 				}

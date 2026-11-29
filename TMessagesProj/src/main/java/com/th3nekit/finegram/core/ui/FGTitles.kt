@@ -36,7 +36,7 @@ object FGTitles {
         val name = try {
             ApplicationLoader.applicationContext.resources.getString(R.string.FG_AppName)
         } catch (e: Throwable) {
-            "Finegram"
+            "morowGram"
         }
         cachedAppName = name
         return name

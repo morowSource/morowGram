@@ -96,9 +96,6 @@ import androidx.core.view.ViewCompat;
 
 import com.google.android.gms.common.api.Status;
 import com.google.common.primitives.Longs;
-import com.google.firebase.appindexing.Action;
-import com.google.firebase.appindexing.FirebaseUserActions;
-import com.google.firebase.appindexing.builders.AssistActionBuilder;
 
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.AccountInstance;
@@ -275,7 +272,6 @@ import com.th3nekit.finegram.core.configs.FinegramCoreConfig;
 import com.th3nekit.finegram.core.FGBiometricPrompt;
 import com.th3nekit.finegram.core.helpers.FGResourcesHelper;
 import com.th3nekit.finegram.core.helpers.DeeplinkHelper;
-import com.th3nekit.finegram.core.updater.UpdateHelper;
 import com.th3nekit.finegram.misc.FinegramExtras;
 import com.th3nekit.finegram.helpers.ui.MonetHelper;
 import com.th3nekit.finegram.core.icons.FGUIResources;
@@ -337,7 +333,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     public DrawerLayoutContainer drawerLayoutContainer;
     private com.th3nekit.finegram.drawer.FGDrawer fgDrawer;
     private com.th3nekit.finegram.drawer.FGDrawerView fgDrawerView;
-    private com.th3nekit.finegram.core.updater.FGUpdateBanner clientUpdateBanner;
     private PasscodeViewDialog passcodeDialog;
     private List<PasscodeView> overlayPasscodeViews = new ArrayList<>();
     private TermsOfServiceView termsOfServiceView;
@@ -368,7 +363,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     private Intent passcodeSaveIntent;
     private boolean passcodeSaveIntentIsNew;
     private boolean passcodeSaveIntentIsRestore;
-    private boolean pendingClientUpdater;
 
     private boolean tabletFullSize;
     private boolean checkLayoutPending;
@@ -568,17 +562,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         fgDrawer.setContentBehind(drawerLayoutContainer);
         frameLayout.addView(fgDrawer, LayoutHelper.createFrame(
                 LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
-        clientUpdateBanner = new com.th3nekit.finegram.core.updater.FGUpdateBanner(this,
-                this::openClientUpdater, height -> {
-                    final FrameLayout.LayoutParams content = (FrameLayout.LayoutParams) drawerLayoutContainer.getLayoutParams();
-                    content.bottomMargin = height;
-                    drawerLayoutContainer.setLayoutParams(content);
-                    final FrameLayout.LayoutParams drawer = (FrameLayout.LayoutParams) fgDrawer.getLayoutParams();
-                    drawer.bottomMargin = height;
-                    fgDrawer.setLayoutParams(drawer);
-                });
-        frameLayout.addView(clientUpdateBanner, LayoutHelper.createFrame(
-                LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM));
         drawerLayoutContainer.setSwipeOpenDelegate(new DrawerLayoutContainer.SwipeOpenDelegate() {
             @Override
             public boolean canStartSwipe() {
@@ -743,9 +726,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         }
         checkLayout();
         checkSystemBarColors();
-        if (savedInstanceState != null) {
-            pendingClientUpdater = savedInstanceState.getBoolean("finegram_pending_client_updater");
-        }
         handleIntent(getIntent(), false, savedInstanceState != null, false, null, true, true);
         try {
             String os1 = Build.DISPLAY;
@@ -1706,9 +1686,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         switchToAccount(intentAccount[0], true);
         final boolean isVoipIntent = action != null && action.equals("voip");
         final boolean isVoipAnswerIntent = action != null && action.equals("voip_answer");
-        if (!restore && !fromPassword && !isVoipIntent && !isVoipAnswerIntent) {
-            pendingClientUpdater = "com.th3nekit.finegram.OPEN_UPDATER".equals(action);
-        }
         if ((isVoipIntent || isVoipAnswerIntent) && !isNew && ApplicationLoader.mainInterfacePaused) {
             voipLaunchedInBackground = true;
         }
@@ -2067,15 +2044,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
                     final LinkManager linkManager = new LinkManager(this, intentAccount[0], progress, openedTelegram);
                     if (linkManager.handle(data)) {
-                        if (intent.hasExtra(EXTRA_ACTION_TOKEN)) {
-                            final boolean success = true;
-                            final Action assistAction = new AssistActionBuilder()
-                                .setActionToken(intent.getStringExtra(EXTRA_ACTION_TOKEN))
-                                .setActionStatus(success ? Action.Builder.STATUS_TYPE_COMPLETED : Action.Builder.STATUS_TYPE_FAILED)
-                                .build();
-                            FirebaseUserActions.getInstance(this).end(assistAction);
-                            intent.removeExtra(EXTRA_ACTION_TOKEN);
-                        }
+                        intent.removeExtra(EXTRA_ACTION_TOKEN);
                         return true;
                     }
 
@@ -3026,12 +2995,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                             }
                         }
                         if (intent.hasExtra(EXTRA_ACTION_TOKEN)) {
-                            final boolean success = UserConfig.getInstance(currentAccount).isClientActivated() && "tg".equals(scheme) && unsupportedUrl == null;
-                            final Action assistAction = new AssistActionBuilder()
-                                    .setActionToken(intent.getStringExtra(EXTRA_ACTION_TOKEN))
-                                    .setActionStatus(success ? Action.Builder.STATUS_TYPE_COMPLETED : Action.Builder.STATUS_TYPE_FAILED)
-                                    .build();
-                            FirebaseUserActions.getInstance(this).end(assistAction);
                             intent.removeExtra(EXTRA_ACTION_TOKEN);
                         }
                         if (code != null || UserConfig.getInstance(currentAccount).isClientActivated()) {
@@ -3616,9 +3579,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             GroupCallActivity.groupCallInstance.dismiss();
         }
 
-        if (openPendingClientUpdater()) {
-            pushOpened.set(true);
-        }
         intent.setAction(null);
         return pushOpened.get();
     }
@@ -6336,72 +6296,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             return;
         }
 
-        final boolean requiredByMinimum = UpdateHelper.isNew(FGResourcesHelper.getFinegramVersion(), FinegramCoreConfig.INSTANCE.getMinFinegramVersion());
-        if (FinegramCoreConfig.INSTANCE.getForceFound() != requiredByMinimum) {
-            FinegramCoreConfig.INSTANCE.setForceFound(requiredByMinimum);
+        if (progress != null) {
+            progress.end();
         }
-        if (requiredByMinimum) {
-            FinegramCoreConfig.INSTANCE.setAutoOTA(true);
-        }
-
-        if (!force) {
-            if (!FinegramCoreConfig.INSTANCE.getAutoOTA() && !requiredByMinimum) {
-                return;
-            }
-
-            final long now = System.currentTimeMillis();
-            if (SharedConfig.lastUpdateCheckTime > 0 && now >= SharedConfig.lastUpdateCheckTime
-                    && now - SharedConfig.lastUpdateCheckTime < UpdateHelper.updateCheckInterval) {
-                return;
-            }
-        }
-        SharedConfig.lastUpdateCheckTime = System.currentTimeMillis();
-        SharedConfig.saveConfig();
-        final TLRPC.TL_help_getAppUpdate req = new TLRPC.TL_help_getAppUpdate();
-        try {
-            req.source = ApplicationLoader.applicationContext.getPackageManager().getInstallerPackageName(ApplicationLoader.applicationContext.getPackageName());
-        } catch (Exception ignore) {
-
-        }
-        if (req.source == null) {
-            req.source = "";
-        }
-        final int accountNum = currentAccount;
-        if (progress != null) progress.init();
-        UpdateHelper.getInstance().checkNewVersionAvailable((res, error) -> {
-
-            SharedConfig.saveConfig();
-            AndroidUtilities.runOnUIThread(() -> {
-                if (res != null) {
-                    SharedConfig.setNewAppVersionAvailable(res);
-                    BaseFragment fragment = getSafeLastFragment();
-                    if (fragment != null && (force || !(fragment instanceof com.th3nekit.finegram.core.updater.FGUpdateScreen))
-                            && com.th3nekit.finegram.core.updater.FGUpdatePrompts.shouldPrompt(res, force, requiredByMinimum, System.currentTimeMillis())) {
-                        if (res.can_not_skip) {
-                            showUpdateActivity(accountNum, res, false);
-                        } else {
-                            showUpdaterBottomSheet(fragment, true, res);
-                        }
-                    }
-                } else {
-                    if (force) {
-                        BaseFragment fragment = getLastFragment();
-                        if (fragment != null) {
-                            if (error == null) {
-                                BulletinFactory.of(fragment).createSimpleBulletin(R.raw.chats_infotip, LocaleController.getString(R.string.YourVersionIsLatest)).show();
-                            } else {
-                                AlertsCreator.createSimpleAlert(this, getString(R.string.ErrorOccurred) + "\n" + error).show();
-                            }
-                        }
-                    }
-                    if (error == null) SharedConfig.setNewAppVersionAvailable(null);
-                }
-                NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.appUpdateAvailable);
-                if (progress != null) {
-                    progress.end();
-                }
-            });
-        }, updateAlways);
     }
 
     public Dialog showAlertDialog(AlertDialog.Builder builder) {
@@ -7637,6 +7534,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         if (SharedConfig.isWaitingForPasscodeEnter || SharedConfig.appLocked
                 || AndroidUtilities.needShowPasscode(true)) return;
         BaseFragment fragment = getSafeLastFragment();
+        if (true) return;
         if (fragment == null || fragment.isPaused() || !fragment.isLastFragment()
                 || fragment.getVisibleDialog() != null || getVisibleDialog() != null
                 || (actionBarLayout != null && actionBarLayout.isTransitionAnimationInProgress())) {
@@ -7652,7 +7550,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
     @Override
     protected void onResume() {
-        com.th3nekit.finegram.net.bypass.FGBypassController.getInstance().onAppResume();
         super.onResume();
         WidgetMedia.onAppPaused(false);
         isResumed = true;
@@ -7746,7 +7643,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             whenResumed = null;
         }
 
-        openPendingClientUpdater();
         AndroidUtilities.cancelRunOnUIThread(cameraDiagnosticsNotice);
         AndroidUtilities.runOnUIThread(cameraDiagnosticsNotice, 900);
 
@@ -7895,7 +7791,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 updateCurrentConnectionState(account);
             }
         } else if (id == NotificationCenter.mainUserInfoChanged) {
-
+            lol.morow.gram.badges.MorowBadgeManager.syncOwnBioTagIfNeeded(account, null);
         } else if (id == NotificationCenter.attachMenuBotsDidLoad) {
 
         } else if (id == NotificationCenter.needShowAlert) {
@@ -8985,7 +8881,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     protected void onSaveInstanceState(Bundle outState) {
         try {
             super.onSaveInstanceState(outState);
-            outState.putBoolean("finegram_pending_client_updater", pendingClientUpdater);
             BaseFragment lastFragment = null;
             if (AndroidUtilities.isTablet()) {
                 if (layersActionBarLayout != null && !layersActionBarLayout.getFragmentStack().isEmpty()) {
@@ -9984,26 +9879,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     public void showUpdaterBottomSheet(BaseFragment fragment, boolean available, TLRPC.TL_help_appUpdate update) {
-        if (fragment == null) return;
-        TLRPC.TL_help_appUpdate offered = available ? update : SharedConfig.pendingAppUpdate;
-        if (fragment.presentFragment(new com.th3nekit.finegram.core.updater.FGUpdateScreen(offered))) {
-            com.th3nekit.finegram.core.updater.FGUpdatePrompts.recordShown(offered,
-                    com.th3nekit.finegram.core.updater.FGClientUpdates.getPending(), System.currentTimeMillis());
-        }
-    }
-
-    private boolean openClientUpdater() {
-        if (actionBarLayout == null || SharedConfig.isWaitingForPasscodeEnter || AndroidUtilities.needShowPasscode(true)) return false;
-        BaseFragment fragment = getSafeLastFragment();
-        if (fragment == null) return false;
-        if (fragment instanceof com.th3nekit.finegram.core.updater.FGUpdateScreen) return true;
-        return fragment.presentFragment(new com.th3nekit.finegram.core.updater.FGUpdateScreen(SharedConfig.pendingAppUpdate));
-    }
-
-    private boolean openPendingClientUpdater() {
-        if (!pendingClientUpdater || !openClientUpdater()) return false;
-        pendingClientUpdater = false;
-        return true;
+        // morowGram: external auto-updater disabled
     }
 
     private void processFeats() {
@@ -10012,14 +9888,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
         FinegramCoreConfig.INSTANCE.init();
         com.th3nekit.finegram.plugins.FGPluginsController.restoreEnabled();
+        AndroidUtilities.runOnUIThread(() -> lol.morow.gram.badges.MorowBadgeManager.syncOwnBioTagIfNeeded(currentAccount, null), 1500);
 
-        com.th3nekit.finegram.net.bypass.FGBypassController.getInstance().ensureStarted();
         CameraXUtils.loadCameraXSizes();
-
-        if (!FinegramCoreConfig.isPlayStoreBuild() && !ConnectionsManager.getInstance(currentAccount).isTestBackend()) {
-            checkAppUpdate(false, null);
-            FinegramExtras.INSTANCE.checkChannelFollow(this, currentAccount);
-        }
     }
 
 }

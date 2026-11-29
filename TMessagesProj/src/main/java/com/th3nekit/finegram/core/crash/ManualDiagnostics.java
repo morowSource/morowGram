@@ -89,7 +89,7 @@ public final class ManualDiagnostics {
     }
 
     static String snapshot(Context context) {
-        StringBuilder out = new StringBuilder("Finegram ").append(BuildConfig.BUILD_VERSION_STRING_FINEGRAM)
+        StringBuilder out = new StringBuilder("morowGram ").append(BuildConfig.BUILD_VERSION_STRING_FINEGRAM)
                 .append("\nTelegram ").append(BuildVars.BUILD_VERSION_STRING)
                 .append("\nBuild date: ").append(BuildConfig.GET_BUILD_DATE)
                 .append("\nAndroid API: ").append(Build.VERSION.SDK_INT)

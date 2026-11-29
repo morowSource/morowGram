@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="FG_FollowChannelTitle">Падпісацца на афіцыйны канал</string>
-    <string name="FG_FollowChannelInfo">Падключыцеся да нашага канала, каб быць у курсе ўсіх навін і функцый Finegram!</string>
+    <string name="FG_FollowChannelInfo">Падключыцеся да нашага канала, каб быць у курсе ўсіх навін і функцый morowGram!</string>
     <string name="FG_DoNotRemindAgain">Больш не нагадваць</string>
     <string name="FG_RegistrationDate">**%1$s**, рэгістрацыя ў Telegram: **%2$s**</string>
     <string name="FG_RegistrationDateNewer">Навейшы, чым %s</string>
@@ -38,8 +38,8 @@
     <string name="FG_CreateCode">Стварыць код</string>
     <string name="FG_CreateCodeLanguage">Мова</string>
     <string name="FG_Without_Authorship">Без аўтарства</string>
-    <string name="FG_LocationPermission">Finegram патрабуецца ваша месцазнаходжанне, каб вы маглі дзяліцца ёй з сябрамі. У вас запытаюць доступ да месцазнаходжання (калі вы выкарыстоўваеце праграму).</string>
-    <string name="FG_LocationPermission_Desc">Аднак, калі вы хаціце дзяліцца сваім месцазнаходжаннем, калі Finegram закрыты ці згорнуты, перайдзіце да \"Трансляцыя месцазнаходжання\". Пакуль вы не пагадзіцеся, па-за праграмай яно не будзе даступна.</string>
+    <string name="FG_LocationPermission">morowGram патрабуецца ваша месцазнаходжанне, каб вы маглі дзяліцца ёй з сябрамі. У вас запытаюць доступ да месцазнаходжання (калі вы выкарыстоўваеце праграму).</string>
+    <string name="FG_LocationPermission_Desc">Аднак, калі вы хаціце дзяліцца сваім месцазнаходжаннем, калі morowGram закрыты ці згорнуты, перайдзіце да \"Трансляцыя месцазнаходжання\". Пакуль вы не пагадзіцеся, па-за праграмай яно не будзе даступна.</string>
     <string name="FG_SearchFilter">Фільтр па выніках пошуку</string>
     <string name="FG_SearchFilter_None">Не фільтраваць</string>
     <string name="FG_SearchFilter_Photos">Фота</string>
@@ -54,10 +54,10 @@
     <string name="FG_SearchFilter_MyMentions">Мае згадванні</string>
     <string name="FG_Restart">Перазапусціць прыкладанне</string>
     <string name="FG_RestartToApply">Перазапусціце дадатак, каб прымяніць змены</string>
-    <string name="FG_PushService">Сэрвіс апавяшчэнняў Finegram.</string>
-    <string name="FG_Kaboom">Доступ да гэтай функцыі можна атрымаць без пароля Finegram, праз сістэмныя наладкі. Гэтая функцыя цалкам выдаляе ўсе дадзеныя прыкладання. Яе можна выкарыстоўваць у аварыйных сітуацыях.</string>
+    <string name="FG_PushService">Сэрвіс апавяшчэнняў morowGram.</string>
+    <string name="FG_Kaboom">Доступ да гэтай функцыі можна атрымаць без пароля morowGram, праз сістэмныя наладкі. Гэтая функцыя цалкам выдаляе ўсе дадзеныя прыкладання. Яе можна выкарыстоўваць у аварыйных сітуацыях.</string>
     <string name="FG_AppCrashed">Нешта пайшло не так</string>
-    <string name="FG_AppCrashedDesc">Finegram перастаў працаваць.  Калі ласка, адпраўце логі распрацоўкам, каб яны маглі як мага хутчэй выправіць гэтую памылку.</string>
+    <string name="FG_AppCrashedDesc">morowGram перастаў працаваць.  Калі ласка, адпраўце логі распрацоўкам, каб яны маглі як мага хутчэй выправіць гэтую памылку.</string>
     <string name="FG_CopyReportDetails">Скапіяваць дэталі справаздачы</string>
     <string name="FG_ReportDetailsCopied">Дэталі справаздачы скапіяваныя ў буфер абмену.</string>
     <string name="FG_TranslationLanguage">Мова перакладу</string>
@@ -77,9 +77,9 @@
     <string name="FG_ProfileBackground">Užyć fon profilu</string>
     <string name="FG_MessageContainsCustomReactions_one">Рэакцыі ўтрымліваюць кастамную эмодзі \nиз %1$d набору.</string>
     <string name="FG_MessageContainsCustomReactions_other">Рэакцыі ўтрымліваюць кастамныя эмодзі \nиз %1$d набораў.</string>
-    <string name="FGP_AdvancedSettings">Налады Finegram</string>
+    <string name="FGP_AdvancedSettings">Налады morowGram</string>
     <string name="FGP_About_Desc">Эксперыментальная мадыфікацыя дадатку Telegram. Націсніце тут, каб прачытаць спіс функцый.</string>
-    <string name="FGP_Header_About">Аб Finegram</string>
+    <string name="FGP_Header_About">Аб morowGram</string>
     <string name="FGP_Header_About_Desc">Абнаўлення, зыходны код і многае іншае</string>
     <string name="FGP_Links">Спасылкі</string>
     <string name="FGP_ToChannel">Афіцыйны канал</string>
@@ -131,8 +131,8 @@
     <string name="CP_DisablePremStickAutoPlay">Адключыць аўтапрайграванне Premium стыкераў</string>
     <string name="CP_DisablePremStickAutoPlay_Desc">Premium анімацыя стыкераў не будзе прайграна аўтаматычна (функцыя не будзе працаваць калі Вы выключылі націскі на Premium стыкеры)</string>
     <string name="CP_Filters_Header">Папкі</string>
-    <string name="AP_FolderNameInHeader">Назва папкі заміж \"Finegram\"</string>
-    <string name="AP_FolderNameInHeader_Desc">Гэта зменіць \"Finegram\" у загалоўку зверху на назву Вашай папкі (зручна пры адлюстраванні іконкаў замест назваў папкаў)</string>
+    <string name="AP_FolderNameInHeader">Назва папкі заміж \"morowGram\"</string>
+    <string name="AP_FolderNameInHeader_Desc">Гэта зменіць \"morowGram\" у загалоўку зверху на назву Вашай папкі (зручна пры адлюстраванні іконкаў замест назваў папкаў)</string>
     <string name="CP_NewTabs_RemoveAllChats">Схаваць ўкладку \"Усе чаты\"</string>
     <string name="AP_Tab_Style">Стыль укладкі</string>
     <string name="AP_Tab_Style_Stroke">Дадаць абвядзенне</string>
@@ -203,7 +203,7 @@
     <string name="SP_AskPinBeforeDelete">Пацвярждаць выдаленне біяметрыкай.</string>
     <string name="SP_AskPinBeforeDelete_Desc">Калі вы захаціце выдаліць чат ці гісторыю, будзе патрабавацца пацверджане біяметрыяй. Код і біяметрыка ў сістэме павінны быць уключаны.</string>
     <string name="SP_AllowUseSystemPasscode">Выкарыстоўваць сістэмны Код/Узор</string>
-    <string name="SP_AllowUseSystemPasscode_Desc">Кнопка \"Скасаваць\" пры праверцы адбітка, будзе заменена на \"Код/Узор\" і дасць магчымасць разблакіраваць Finegram.</string>
+    <string name="SP_AllowUseSystemPasscode_Desc">Кнопка \"Скасаваць\" пры праверцы адбітка, будзе заменена на \"Код/Узор\" і дасць магчымасць разблакіраваць morowGram.</string>
     <string name="SP_TestFingerprint">Тэст адбітка</string>
     <string name="SP_DeleteAccount">Выдаліць Telegram акаўнт</string>
     <string name="UP_Category_Updates">Абнаўленне</string>

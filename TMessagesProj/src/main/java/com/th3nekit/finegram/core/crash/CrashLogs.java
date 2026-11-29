@@ -164,7 +164,7 @@ public class CrashLogs implements Thread.UncaughtExceptionHandler {
         return  "Steps to reproduce:\n" +
                 "Write here the steps to reproduce\n\n" +
                 "Details:\n"+
-                "• Finegram Version: " + FGResourcesHelper.getFinegramVersion() + " (" + FGResourcesHelper.getAbiCode() + ")\n" +
+                "• morowGram Version: " + FGResourcesHelper.getFinegramVersion() + " (" + FGResourcesHelper.getAbiCode() + ")\n" +
                 "• Telegram Version: " + BuildVars.BUILD_VERSION_STRING + " (" + FGResourcesHelper.getSourceCodeVersion() + ")\n" +
                 "• Build Type: " + FGResourcesHelper.getBuildType() + "\n" +
                 "• Build Date: " + FGResourcesHelper.getBuildDate() + "\n" +

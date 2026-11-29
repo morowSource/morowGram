@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="FG_FollowChannelTitle">Iscriviti al canale ufficiale</string>
-    <string name="FG_FollowChannelInfo">Unisciti al nostro canale per essere aggiornato su tutte le novità e funzionalità di Finegram!</string>
+    <string name="FG_FollowChannelInfo">Unisciti al nostro canale per essere aggiornato su tutte le novità e funzionalità di morowGram!</string>
     <string name="FG_DoNotRemindAgain">Non ricordarmelo</string>
     <string name="FG_SwitchedToAccount">Account attivo: **%1$s**</string>
     <string name="FG_JoinedDate">Ora fai parte di **%1$s**%2$s**</string>
@@ -56,8 +56,8 @@
     <string name="FG_CopyCallback">Copia dati di Callback</string>
     <string name="FG_CopyInlineQuery">Copia la query inline</string>
     <string name="FG_CopyID">Copia ID utente</string>
-    <string name="FG_LocationPermission">Per condividere la tua posizione con i tuoi contatti, devi autorizzare Finegram ad accedere alla geolocalizzazione del dispositivo. A breve ti sarà richiesto di fornire l\'autorizzazione: scegli \'Mentre usi l\'app\' per non doverla riconfermare ogni volta.</string>
-    <string name="FG_LocationPermission_Desc">Tuttavia, se vuoi che la tua posizione sia disponibile per i tuoi amici mentre Finegram è chiuso e in esecuzione in background, accedi alla funzionalità \'Posizione in tempo reale\'. Fino a quando non acconsenti a utilizzare la funzionalità Posizione Live, la tua posizione non sarà disponibile in background.</string>
+    <string name="FG_LocationPermission">Per condividere la tua posizione con i tuoi contatti, devi autorizzare morowGram ad accedere alla geolocalizzazione del dispositivo. A breve ti sarà richiesto di fornire l\'autorizzazione: scegli \'Mentre usi l\'app\' per non doverla riconfermare ogni volta.</string>
+    <string name="FG_LocationPermission_Desc">Tuttavia, se vuoi che la tua posizione sia disponibile per i tuoi amici mentre morowGram è chiuso e in esecuzione in background, accedi alla funzionalità \'Posizione in tempo reale\'. Fino a quando non acconsenti a utilizzare la funzionalità Posizione Live, la tua posizione non sarà disponibile in background.</string>
     <string name="FG_Copy_Coordinates">Coordinate</string>
     <string name="FG_SearchFilter">Filtra i risultati</string>
     <string name="FG_SearchFilter_None">Nulla</string>
@@ -75,17 +75,17 @@
     <string name="FG_SafeStars_Desc">Multi-chain &amp; No KYC</string>
     <string name="FG_SafeStars_BuyPremiumButton">Verifica sul sito web</string>
     <string name="FG_SafeStars_buy_Telegram">Acquista Stelle via Telegram</string>
-    <string name="FG_Stars_TOS">Se procedi, confermi automaticamente di accettare i **Termini e condizioni di Telegram** e i **Termini di servizio di Finegram**.</string>
-    <string name="FG_SafeSurf_TOS">Procedendo, accetti automaticamente i **Termini di servizio di Finegram**.</string>
+    <string name="FG_Stars_TOS">Se procedi, confermi automaticamente di accettare i **Termini e condizioni di Telegram** e i **Termini di servizio di morowGram**.</string>
+    <string name="FG_SafeSurf_TOS">Procedendo, accetti automaticamente i **Termini di servizio di morowGram**.</string>
     <string name="FG_SortByDate">Ordina per data del messaggio</string>
     <string name="FG_SortByUnread">Mostra i messaggi non letti in cima</string>
     <string name="FG_UnknownSettingsOption">Nessuna voce trovata.</string>
     <string name="FG_Restart">Riavvia l\'applicazione</string>
     <string name="FG_RestartToApply">Riavvia l\'app per applicare le modifiche</string>
-    <string name="FG_PushService">Servizio Finegram Push.</string>
-    <string name="FG_Kaboom">È possibile accedere a questa funzione senza la password di Finegram, attraverso le impostazioni di sistema. Questa funzione cancella completamente tutti i dati locali (Finegram). Può essere utilizzato in situazioni di emergenza.</string>
+    <string name="FG_PushService">Servizio morowGram Push.</string>
+    <string name="FG_Kaboom">È possibile accedere a questa funzione senza la password di morowGram, attraverso le impostazioni di sistema. Questa funzione cancella completamente tutti i dati locali (morowGram). Può essere utilizzato in situazioni di emergenza.</string>
     <string name="FG_AppCrashed">Qualcosa è andato storto</string>
-    <string name="FG_AppCrashedDesc">Finegram ha smesso di funzionare. Ti preghiamo di fornirci il registro (\'log\') dell\'app e qualsiasi informazione utile per capire, riprodurre e possibilmente risolvere il problema 🤞🏻</string>
+    <string name="FG_AppCrashedDesc">morowGram ha smesso di funzionare. Ti preghiamo di fornirci il registro (\'log\') dell\'app e qualsiasi informazione utile per capire, riprodurre e possibilmente risolvere il problema 🤞🏻</string>
     <string name="FG_CopyReportDetails">Copia dettagli report</string>
     <string name="FG_ReportDetailsCopied">Dettagli report copiati negli appunti.</string>
     <string name="FG_TranslationLanguage">Lingua di traduzione</string>
@@ -100,7 +100,7 @@
     <string name="FG_CopySetId">Copia set ID</string>
     <string name="FG_ExportSettings">Esporta impostazioni</string>
     <string name="FG_ImportSettings">Importa impostazioni</string>
-    <string name="FG_ImportSettingsAlert">Vuoi sovrascrivere le impostazioni di Finegram\? Assicurati di importare solo impostazioni salvate da te o provenienti da fonti sicure, o l\'app potrebbe smettere di funzionare.</string>
+    <string name="FG_ImportSettingsAlert">Vuoi sovrascrivere le impostazioni di morowGram\? Assicurati di importare solo impostazioni salvate da te o provenienti da fonti sicure, o l\'app potrebbe smettere di funzionare.</string>
     <string name="FG_OpenStickerPack">Tocca per salvare lo sticker</string>
     <string name="FG_OpenEmojiPack">Tocca per salvare l\'emoji</string>
     <string name="FG_ReplyContainsEmojiPack">Questa risposta contiene le emoji **%s**</string>
@@ -111,7 +111,7 @@
     <string name="FG_Sleep">Timer di sospensione</string>
     <string name="FG_Sleep_Timer">Timer impostato su **%s**</string>
     <string name="FG_Sleep_Disabled">Timer di sospensione disattivato</string>
-    <string name="FG_Sleep_Permission">Permetti a Finegram di pianificare gli avvisi in modo che il timer funzioni correttamente.</string>
+    <string name="FG_Sleep_Permission">Permetti a morowGram di pianificare gli avvisi in modo che il timer funzioni correttamente.</string>
     <string name="FG_QR_Hint">Questa è una copia digitale del codice QR. Tocca per copiarlo negli appunti, oppure tieni premuto per salvarlo nella tua galleria.</string>
     <string name="FG_WifiConnect">Connetti</string>
     <string name="FG_WifiSuccess">Connessione al Wi-Fi riuscita.</string>
@@ -119,9 +119,9 @@
     <string name="FG_WifiDisabled">Il Wi-Fi è disabilitato.</string>
     <string name="FG_AreYouSureToLogin">Vuoi davvero accedere a questo account su un altro dispositivo?</string>
     <string name="FG_CreateQR">Crea QR code</string>
-    <string name="FGP_AdvancedSettings">Preferenze Finegram</string>
+    <string name="FGP_AdvancedSettings">Preferenze morowGram</string>
     <string name="FGP_About_Desc">Una versione modificata sperimentale dell\'app Telegram. Tocca qui per scoprire le funzionalità.</string>
-    <string name="FGP_Header_About">Informazioni Su Finegram</string>
+    <string name="FGP_Header_About">Informazioni Su morowGram</string>
     <string name="FGP_Header_About_Desc">Aggiornamenti, codice sorgente e altro</string>
     <string name="FGP_Links">Link</string>
     <string name="FGP_ToChannel">Canale ufficiale</string>
@@ -192,8 +192,8 @@
     <string name="CP_DisablePremStickAutoPlay_Desc">L\'animazione degli adesivi Premium non verrà riprodotta automaticamente (la funzione non funzionerà se hai disabilitato i tocchi degli adesivi premium)</string>
     <string name="CP_Filters_Header">Cartelle</string>
     <string name="AP_FoldersAtBottom">Mostra le cartelle in basso</string>
-    <string name="AP_FolderNameInHeader">Nome cartella invece di \"Finegram\"</string>
-    <string name="AP_FolderNameInHeader_Desc">Sostituisce il titolo \'Finegram\' sulla barra in alto con il nome della cartella corrente (utile se hai solo icone al posto dei nomi delle cartelle)</string>
+    <string name="AP_FolderNameInHeader">Nome cartella invece di \"morowGram\"</string>
+    <string name="AP_FolderNameInHeader_Desc">Sostituisce il titolo \'morowGram\' sulla barra in alto con il nome della cartella corrente (utile se hai solo icone al posto dei nomi delle cartelle)</string>
     <string name="CP_NewTabs_RemoveAllChats">Nascondi la cartella \"Tutte le chat\"</string>
     <string name="AP_Tab_Style">Stili di cartella</string>
     <string name="AP_Tab_Style_Stroke">Aggiungi stroke</string>
@@ -353,13 +353,13 @@
     <string name="SP_LockedChats_Lock_Destination">per aggiornare la lista dei bloccati</string>
     <string name="SP_LockedChats_Lock_Destination_Sure">sarà bloccato</string>
     <string name="SP_HideArchive">Nascondi l\'archivio</string>
-    <string name="SP_HideArchive_Desc">L\'archivio non sarà visibile (apparirà come canale Finegram). \nPotrai raggiungerlo dalla voce di menu del cassetto di sinistra (☰) o toccando a lungo il pulsante di ricerca.</string>
+    <string name="SP_HideArchive_Desc">L\'archivio non sarà visibile (apparirà come canale morowGram). \nPotrai raggiungerlo dalla voce di menu del cassetto di sinistra (☰) o toccando a lungo il pulsante di ricerca.</string>
     <string name="SP_AskPin">Richiedi la password</string>
     <string name="SP_DoNotAskPin">Non richiedere la password</string>
     <string name="SP_AskPinBeforeDelete">Autenticazione biometrica per eliminare le chat</string>
     <string name="SP_AskPinBeforeDelete_Desc">Per eliminare le chat o cancellare lo storico di conversazioni o canali, dovrai prima autenticarti con impronta digitale o equivalente (in base all\'hardware del dispositivo).</string>
     <string name="SP_AllowUseSystemPasscode">Usa sempre il PIN o la sequenza di sistema</string>
-    <string name="SP_AllowUseSystemPasscode_Desc">Il pulsante \'Annulla\' nella schermata di conferma biometrica sarà sostituito da \'PIN/Sequenza\': in alternativa potrai inserire la password di sistema per sbloccare Finegram.</string>
+    <string name="SP_AllowUseSystemPasscode_Desc">Il pulsante \'Annulla\' nella schermata di conferma biometrica sarà sostituito da \'PIN/Sequenza\': in alternativa potrai inserire la password di sistema per sbloccare morowGram.</string>
     <string name="SP_TestFingerprint">Test hardware biometrico</string>
     <string name="SP_TestFingerprint_Desc">Se lo sblocco biometrico è già abilitato ma non riesci a usare la funzionalità, tocca \'Test hardware biometrico\' per evidenziare eventuali problemi.</string>
     <string name="SP_BiometricUnavailable_Test_Fixed">Utente riconosciuto!</string>

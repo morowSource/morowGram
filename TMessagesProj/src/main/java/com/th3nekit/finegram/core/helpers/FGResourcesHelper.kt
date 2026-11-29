@@ -33,13 +33,13 @@ object FGResourcesHelper {
     @JvmStatic
     fun getAppName(): String {
         if (FinegramCoreConfig.isStandaloneStableBuild() || FinegramCoreConfig.isPlayStoreBuild()) {
-            return "Finegram"
+            return "morowGram"
         } else if (FinegramCoreConfig.isStandaloneBetaBuild()) {
-            return "Finegram Beta"
+            return "morowGram Beta"
         } else if (FinegramCoreConfig.isStandalonePremiumBuild()) {
-            return "Finegram Premium"
+            return "morowGram Premium"
         } else if (FinegramCoreConfig.isDevBuild()) {
-            return "Finegram Dev"
+            return "morowGram Dev"
         }
         return FGTitles.appName()
     }

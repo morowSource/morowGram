@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="FGUpdateNotificationChannel">Обновления приложения</string>
-    <string name="FGUpdateNotificationChannelDescription">Загрузка и проверка обновлений Finegram</string>
-    <string name="FGUpdateNotificationTitle">Finegram %1$s</string>
+    <string name="FGUpdateNotificationChannelDescription">Загрузка и проверка обновлений morowGram</string>
+    <string name="FGUpdateNotificationTitle">morowGram %1$s</string>
     <string name="FGUpdateNotificationDownloading">Загрузка обновления</string>
     <string name="FGUpdateNotificationPaused">Загрузка приостановлена</string>
     <string name="FGUpdateNotificationVerifying">Проверка обновления</string>

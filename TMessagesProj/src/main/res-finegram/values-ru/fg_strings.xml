@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="FG_FollowChannelTitle">Подписаться на официальный канал</string>
-    <string name="FG_FollowChannelInfo">Новости и обновления Finegram в официальном канале.</string>
+    <string name="FG_FollowChannelInfo">Новости и обновления morowGram в официальном канале.</string>
     <string name="FG_DoNotRemindAgain">Не напоминать</string>
 
     <string name="FG_SwitchedToAccount">Вы переключились на **%1$s**</string>
@@ -77,7 +77,7 @@
     <string name="FG_CopyInlineQuery">Скопировать inline запрос</string>
     <string name="FG_CopyID">Скопировать ID пользователя</string>
 
-    <string name="FG_LocationPermission">Finegram нужен доступ к вашему местоположению, дабы вы смогли поделиться им с вашими друзьями. Сейчас будет запрос на разрешение использования вашего местоположения (пока приложение открыто).</string>
+    <string name="FG_LocationPermission">morowGram нужен доступ к вашему местоположению, дабы вы смогли поделиться им с вашими друзьями. Сейчас будет запрос на разрешение использования вашего местоположения (пока приложение открыто).</string>
     <string name="FG_LocationPermission_Desc">Для передачи местоположения в фоне включите трансляцию геопозиции в чате.</string>
     <string name="FG_Copy_Coordinates">Координаты</string>
 
@@ -98,19 +98,19 @@
     <string name="FG_SafeStars_Desc">Мультичейн и без KYC</string>
     <string name="FG_SafeStars_BuyPremiumButton">Проверить на сайте</string>
     <string name="FG_SafeStars_buy_Telegram">Купить звезды через Telegram</string>
-    <string name="FG_Stars_TOS">Продолжая, вы автоматически принимаете **Условия покупки Telegram** и **Пользовательское соглашение Finegram**.</string>
-    <string name="FG_SafeSurf_TOS">Продолжая, вы автоматически принимаете **Пользовательское соглашение Finegram**.</string>
+    <string name="FG_Stars_TOS">Продолжая, вы автоматически принимаете **Условия покупки Telegram** и **Пользовательское соглашение morowGram**.</string>
+    <string name="FG_SafeSurf_TOS">Продолжая, вы автоматически принимаете **Пользовательское соглашение morowGram**.</string>
 
     <string name="FG_SortByDate">Сортировка по дате сообщения</string>
     <string name="FG_SortByUnread">Сортировка по непрочитанным</string>
 
-    <string name="FG_UnknownSettingsOption">Такого параметра Finegram нет.</string>
+    <string name="FG_UnknownSettingsOption">Такого параметра morowGram нет.</string>
     <string name="FG_Restart">Перезапустить приложение</string>
     <string name="FG_RestartToApply">Перезапустите приложение</string>
-    <string name="FG_PushService">Сервис уведомлений Finegram.</string>
-    <string name="FG_Kaboom">Доступ к этой функции можно получить без пароля Finegram, через системные настройки. \n\nЭта функция **полностью удаляет все данные приложения**. Ее можно использовать в аварийных ситуациях.</string>
+    <string name="FG_PushService">Сервис уведомлений morowGram.</string>
+    <string name="FG_Kaboom">Доступ к этой функции можно получить без пароля morowGram, через системные настройки. \n\nЭта функция **полностью удаляет все данные приложения**. Ее можно использовать в аварийных ситуациях.</string>
     <string name="FG_AppCrashed">Что-то пошло не так</string>
-    <string name="FG_AppCrashedDesc">Finegram завершился с ошибкой. Отправьте журнал разработчику.</string>
+    <string name="FG_AppCrashedDesc">morowGram завершился с ошибкой. Отправьте журнал разработчику.</string>
     <string name="FG_CopyReportDetails">Скопировать детали отчёта</string>
     <string name="FG_ReportDetailsCopied">Отчёт скопирован</string>
     <string name="FG_TranslationLanguage">Язык перевода</string>
@@ -138,7 +138,7 @@
     <string name="FG_Sleep">Таймер сна</string>
     <string name="FG_Sleep_Timer">Таймер сна установлен на **%s**</string>
     <string name="FG_Sleep_Disabled">Таймер сна отключен</string>
-    <string name="FG_Sleep_Permission">Разрешите Finegram устанавливать точные будильники, чтобы таймер сна работал корректно.</string>
+    <string name="FG_Sleep_Permission">Разрешите morowGram устанавливать точные будильники, чтобы таймер сна работал корректно.</string>
 
     <string name="FG_QR_Hint">Нажмите, чтобы скопировать код. Удерживайте, чтобы сохранить его в галерею.</string>
     <string name="FG_WifiConnect">Подключиться</string>
@@ -148,9 +148,9 @@
     <string name="FG_AreYouSureToLogin">Вы уверены, что хотите войти в этот аккаунт на другом устройстве?</string>
     <string name="FG_CreateQR">Создать QR-код</string>
 
-    <string name="FGP_AdvancedSettings">Настройки Finegram</string>
+    <string name="FGP_AdvancedSettings">Настройки morowGram</string>
     <string name="FGP_About_Desc">Модификация Telegram для Android. Нажмите, чтобы посмотреть список возможностей.</string>
-    <string name="FGP_Header_About">О Finegram</string>
+    <string name="FGP_Header_About">О morowGram</string>
     <string name="FGP_Header_About_Desc">Обновления, исходный код и благодарности</string>
     <string name="FGP_Links">Ссылки</string>
     <string name="FGP_ToChannel">Новости и обновления</string>
@@ -226,14 +226,14 @@
     <string name="FG_Ink_CapsuleLocked">Откроется %1$s, через %2$s</string>
     <string name="FG_Ink_CapsuleOpened">открыта %1$s</string>
     <string name="FG_Ink_HelloIncoming">Собеседник прислал ключ для невидимых чернил. Чтобы их включить, отправьте свой: удержите кнопку отправки и выберите «Невидимые чернила», или просто ответьте любым сообщением.</string>
-    <string name="FG_Ink_HelloOutgoing">Ключ отправлен. Ждём ключ собеседника: он придёт, когда собеседник ответит из Finegram.</string>
+    <string name="FG_Ink_HelloOutgoing">Ключ отправлен. Ждём ключ собеседника: он придёт, когда собеседник ответит из morowGram.</string>
     <string name="FG_Ink_HelloReady">Ключи обменяны. Чтобы написать скрытое, удержите кнопку отправки.</string>
-    <string name="FG_Ink_Propose">🔐 Давай переписываться невидимыми чернилами в Finegram</string>
-    <string name="FG_Ink_Setting_Desc">Скрытые сообщения и капсулы времени в личных чатах. Их видит только собеседник с Finegram, ключи передаются незаметно внутри обычных сообщений.</string>
-    <string name="FG_Ink_NoKey">Скрытое сообщение прочитает только собеседник, у которого стоит Finegram. Сначала отправим ему ключ: он уйдёт обычным сообщением, а его Finegram ответит своим ключом незаметно.</string>
+    <string name="FG_Ink_Propose">🔐 Давай переписываться невидимыми чернилами в morowGram</string>
+    <string name="FG_Ink_Setting_Desc">Скрытые сообщения и капсулы времени в личных чатах. Их видит только собеседник с morowGram, ключи передаются незаметно внутри обычных сообщений.</string>
+    <string name="FG_Ink_NoKey">Скрытое сообщение прочитает только собеседник, у которого стоит morowGram. Сначала отправим ему ключ: он уйдёт обычным сообщением, а его morowGram ответит своим ключом незаметно.</string>
     <string name="FG_Ink_SendKey">Отправить ключ</string>
     <string name="FG_Ink_Failed">Не получилось зашифровать сообщение</string>
-    <string name="FG_Ink_Desc">Верхний текст увидят все. Нижний увидит только собеседник: в Finegram он проявится из-под частиц.</string>
+    <string name="FG_Ink_Desc">Верхний текст увидят все. Нижний увидит только собеседник: в morowGram он проявится из-под частиц.</string>
     <string name="FG_Ink_CapsuleDesc">Собеседник увидит капсулу сразу, а открыть сможет только в выбранный день.</string>
     <string name="FG_Ink_Code">Код безопасности: %1$s</string>
     <string name="FG_Ink_Cover">Видят все</string>
@@ -248,9 +248,9 @@
     <string name="FG_Ink_Left">Осталось %1$d симв.</string>
     <string name="FG_Ink_PastDate">Выберите дату в будущем</string>
     <string name="FG_Ink_PeerSent">Собеседник уже прислал свой ключ. Отправьте ему свой, и вы оба сможете писать скрытое.</string>
-    <string name="FG_Ink_WaitPeer">Ваш ключ уже отправлен. Скрытые сообщения заработают, когда собеседник ответит из Finegram и пришлёт свой.</string>
+    <string name="FG_Ink_WaitPeer">Ваш ключ уже отправлен. Скрытые сообщения заработают, когда собеседник ответит из morowGram и пришлёт свой.</string>
     <string name="FG_Ink_ResendKey">Отправить ключ ещё раз</string>
-    <string name="FG_Ink_ProposeReply">🔐 Мой ключ для невидимых чернил Finegram</string>
+    <string name="FG_Ink_ProposeReply">🔐 Мой ключ для невидимых чернил morowGram</string>
     <string name="CP_CustomizeMessage">Настроить сообщение</string>
     <string name="CP_ReplyBackground">Фон в ответах</string>
     <string name="CP_ReplyCustomColors">Свои цвета ответов и ссылок</string>
@@ -605,7 +605,7 @@
     <string name="FG_Plugins_LogEmpty">Записей пока нет</string>
     <string name="FG_Plugins_AskAuthor">Попросить автора</string>
     <string name="FG_Plugins_ReportCopied">Отчёт скопирован. Отправьте его автору плагина.</string>
-    <string name="FG_Plugins_ReportHeader">Плагин «%1$s» %2$s не запускается в Finegram. Прошу добавить поддержку.</string>
+    <string name="FG_Plugins_ReportHeader">Плагин «%1$s» %2$s не запускается в morowGram. Прошу добавить поддержку.</string>
     <string name="FG_Plugins_Bundled">встроенный</string>
     <string name="FG_Plugins_Bundled_Hint">Плагин включён в состав приложения и не может быть удалён.</string>
     <string name="FG_Credits">Благодарности</string>
@@ -691,7 +691,7 @@
     <string name="FG_RoundAudioBitrate">Звук в кружках</string>
     <string name="FG_RoundBitrate_Desc">Более высокий битрейт повышает качество записи и увеличивает размер файла.</string>
     <string name="FG_LocalPremiumEmojis">Премиум-эмодзи без Premium</string>
-    <string name="FG_LocalPremiumEmojis_Desc">Отправлять эмодзи как ссылку tg://emoji. Finegram показывает её как эмодзи; другие клиенты могут показывать ссылку.</string>
+    <string name="FG_LocalPremiumEmojis_Desc">Отправлять эмодзи как ссылку tg://emoji. morowGram показывает её как эмодзи; другие клиенты могут показывать ссылку.</string>
     <string name="FG_Bypass_Status_Failed">Не удалось подключиться</string>
     <string name="FG_Bypass_Status_Vpn">Пауза: включён VPN</string>
     <string name="FG_Bypass_OpenProxy">Настройки прокси</string>
@@ -708,9 +708,9 @@
     <string name="FG_Bypass_Route_Tgws">Flowseal</string>
     <string name="FG_Bypass_Route_Relay">Наш сервер</string>
     <string name="FG_Bypass_Route_Mixed">Смешанный</string>
-    <string name="FG_Bypass_Route_Mixed_Desc">Файлы загружаются и отправляются через Flowseal, сообщения и всё остальное идут через сервер Finegram в Нидерландах. Если один из маршрутов недоступен, используется другой.</string>
-    <string name="FG_Bypass_Route_Tgws_Desc">Серверы проекта tg-ws-proxy через Cloudflare. Если подключение недоступно, используется сервер Finegram.</string>
-    <string name="FG_Bypass_Route_Relay_Desc">Сервер Finegram в выбранной локации. Если подключение недоступно, используются серверы tg-ws-proxy.</string>
+    <string name="FG_Bypass_Route_Mixed_Desc">Файлы загружаются и отправляются через Flowseal, сообщения и всё остальное идут через сервер morowGram в Нидерландах. Если один из маршрутов недоступен, используется другой.</string>
+    <string name="FG_Bypass_Route_Tgws_Desc">Серверы проекта tg-ws-proxy через Cloudflare. Если подключение недоступно, используется сервер morowGram.</string>
+    <string name="FG_Bypass_Route_Relay_Desc">Сервер morowGram в выбранной локации. Если подключение недоступно, используются серверы tg-ws-proxy.</string>
     <string name="FG_Plugins_InstallConfirm">Установить</string>
     <string name="FG_MessageMenuBehaviour">Поведение</string>
     <string name="FG_MessageMenuUnifiedScroll">Сохранять размер меню</string>
@@ -810,7 +810,7 @@
     <string name="FG_Debug_GifAsVideo">Проигрывать GIF как видео</string>
     <string name="FG_Debug_HideVideoProgress">Скрыть отметку просмотра видео</string>
     <string name="FG_Debug_HideVideoProgress_Desc">Скрывать отметку позиции воспроизведения на превью видео.</string>
-    <string name="FG_Debug_OwnMark">* Возможность Finegram.</string>
+    <string name="FG_Debug_OwnMark">* Возможность morowGram.</string>
     <string name="FG_Debug_Desc">Технические переключатели и сведения о сборке.</string>
     <string name="FG_Store">Магазин</string>
     <string name="FG_Store_Desc">Плагины и наборы значков с сервера проекта</string>
@@ -848,7 +848,7 @@
     <string name="FG_Store_Source">Каталог с %1$s</string>
     <string name="FG_Store_Unverified">Без проверки</string>
     <string name="FG_Store_Mismatch">Файл не совпал с описью</string>
-    <string name="FG_Store_NeedsApp">Нужен Finegram %1$s</string>
+    <string name="FG_Store_NeedsApp">Нужен morowGram %1$s</string>
     <string name="FG_Store_Featured">Стоит посмотреть</string>
     <string name="FG_Store_Total">Всего: %1$d</string>
     <string name="FG_Store_Installing">Ставится</string>
@@ -929,7 +929,7 @@
     <string name="FG_Shadowban_Desc">Скрывать сообщения выбранных пользователей и отключать уведомления от них.</string>
     <string name="FG_Shadowban_Add">Спрятать человека</string>
     <string name="FG_Shadowban_Remove">Перестать прятать</string>
-    <string name="FG_Shadowban_Added">Спрятан, сообщения будут приходить тихо. Список: Finegram → Анонимность → Спрятанные люди.</string>
+    <string name="FG_Shadowban_Added">Спрятан, сообщения будут приходить тихо. Список: morowGram → Анонимность → Спрятанные люди.</string>
     <string name="FG_Shadowban_Removed">Больше не спрятан</string>
     <string name="FG_Shadowban_Empty">Никто не спрятан</string>
     <string name="FG_Shadowban_Dialog">Прятать переписку</string>
@@ -951,7 +951,7 @@
     <string name="FG_Ghost_Exception_Removed">Режим призрака здесь снова работает</string>
     <string name="FG_Off">Выкл</string>
     <string name="FG_Unlock">Запреты клиента</string>
-    <string name="FG_Anonymity_Hint">Некоторые возможности действуют только в Finegram и не меняют данные на сервере Telegram.</string>
+    <string name="FG_Anonymity_Hint">Некоторые возможности действуют только в morowGram и не меняют данные на сервере Telegram.</string>
     <string name="FG_Ghost_What">Что перестаёт уходить</string>
     <string name="FG_Ghost_Exceptions">Исключения</string>
     <string name="FG_Ghost_Exceptions_Hint">Добавьте пользователя в исключения через меню чата. Для него режим призрака не применяется.</string>
@@ -1051,7 +1051,7 @@
     <string name="FG_RoundDoubleTapSwitch">Двойное нажатие для смены камеры</string>
     <string name="FG_Diagnostics">Диагностика</string>
     <string name="FG_Diagnostics_Record">Отправлять отчёты камеры</string>
-    <string name="FG_Diagnostics_Record_Desc">Автоматическая отправка диагностики камеры на сервер Finegram. Можно отключить в любой момент.</string>
+    <string name="FG_Diagnostics_Record_Desc">Автоматическая отправка диагностики камеры на сервер morowGram. Можно отключить в любой момент.</string>
     <string name="FG_Diagnostics_Share">Отправить отчёт камеры</string>
     <string name="FG_Diagnostics_Desc">Неотправленные отчёты удаляются через 48 часов, на сервере хранятся до 7 дней.</string>
     <string name="FG_Diagnostics_Preparing">Сбор диагностики…</string>
@@ -1059,14 +1059,14 @@
     <string name="FG_Diagnostics_Telegram">Отправить в Telegram</string>
     <string name="FG_Diagnostics_SystemShare">Поделиться через другое приложение</string>
     <string name="FG_Diagnostics_ShareError">Не удалось открыть отправку. Повторите попытку или выберите другой способ.</string>
-    <string name="FG_Diagnostics_ManualConfirm">Автоматическая отправка выключена. Отправить один отчёт камеры на сервер Finegram? Автоматическая отправка останется выключенной.</string>
-    <string name="FG_Diagnostics_Queued">Отчёт добавлен в очередь. Finegram отправит его в фоне, когда появится соединение.</string>
+    <string name="FG_Diagnostics_ManualConfirm">Автоматическая отправка выключена. Отправить один отчёт камеры на сервер morowGram? Автоматическая отправка останется выключенной.</string>
+    <string name="FG_Diagnostics_Queued">Отчёт добавлен в очередь. morowGram отправит его в фоне, когда появится соединение.</string>
     <string name="FG_Diagnostics_NoticeTitle">Отчёты об ошибках камеры включены</string>
-    <string name="FG_Diagnostics_Notice">В этой версии мы собираем данные о работе камеры и её сбоях, поэтому отправка отчётов об ошибках камеры включена по умолчанию.\n\nВ следующем обновлении сбор прекратится сам. Отключить его можно и сейчас, и в любой момент позже: Настройки Finegram → О Finegram → Диагностика.</string>
+    <string name="FG_Diagnostics_Notice">В этой версии мы собираем данные о работе камеры и её сбоях, поэтому отправка отчётов об ошибках камеры включена по умолчанию.\n\nВ следующем обновлении сбор прекратится сам. Отключить его можно и сейчас, и в любой момент позже: Настройки morowGram → О morowGram → Диагностика.</string>
     <string name="FG_Diagnostics_Disable">Отключить отправку</string>
     <string name="FG_Diagnostics_Understood">Понятно</string>
     <string name="FG_Diagnostics_PrivacyTitle">Только ошибка, ничего личного</string>
-    <string name="FG_Diagnostics_Privacy">Отчёты уходят на сервер Finegram, и в них только то, что помогает починить камеру: сама ошибка и журнал событий камеры, модель телефона, версия Android и настройки камеры. Аккаунт, номер телефона, чаты, сообщения и контакты не отправляются, как и фото, видео или звук.</string>
+    <string name="FG_Diagnostics_Privacy">Отчёты уходят на сервер morowGram, и в них только то, что помогает починить камеру: сама ошибка и журнал событий камеры, модель телефона, версия Android и настройки камеры. Аккаунт, номер телефона, чаты, сообщения и контакты не отправляются, как и фото, видео или звук.</string>
     <string name="FG_Diagnostics_Disabled">Отправка отчётов камеры выключена</string>
     <string name="FG_MapSourceGoogle">Google</string>
     <string name="FG_MapSource2Gis">2ГИС</string>
@@ -1124,7 +1124,7 @@
     <string name="FG_Wrapped_IntroWord">Твой</string>
     <string name="FG_Wrapped_TapToStart">Нажми, чтобы начать</string>
     <string name="FG_Backup_NoFiles">Резервных копий нет</string>
-    <string name="FG_Backup_NoFilesInfo">Здесь появятся копии настроек Finegram, которые вы сохранили или получили.</string>
+    <string name="FG_Backup_NoFilesInfo">Здесь появятся копии настроек morowGram, которые вы сохранили или получили.</string>
     <string name="FG_Wrapped_W_Messages">сообщение|сообщения|сообщений</string>
     <string name="FG_Wrapped_W_ChatsIn">чате|чатах|чатах</string>
     <string name="FG_Wrapped_W_Pages">страница|страницы|страниц</string>
@@ -1176,7 +1176,7 @@
     <string name="FG_Player_Progress_None">Скрыть</string>
     <string name="FG_Player_Equalizer">Эквалайзер</string>
     <string name="FG_Player_Equalizer_Desc">Полоски на обложке прыгают в такт, пока трек играет.</string>
-    <string name="FG_Player_Preview_Title">Finegram</string>
+    <string name="FG_Player_Preview_Title">morowGram</string>
     <string name="FG_Player_Preview_Artist">Так будет выглядеть плеер</string>
     <string name="FG_Player_Profile_Hint">Настройки действуют во всех профилях. Вариант «Как в Telegram» возвращает штатную карточку.</string>
     <string name="FG_GlassSolidStroke">Сплошная обводка стекла</string>
@@ -1198,7 +1198,7 @@
     <string name="FG_EditSideButton_Desc">Показывает круглую кнопку слева от ваших сообщений, которые ещё можно изменить. Нажатие сразу открывает редактирование.</string>
     <string name="FG_BotWidgets">Игры ботов в сообщениях</string>
     <string name="FG_BotWidgets_Desc">Запускать интерактивные игры и виджеты, которые новые боты присылают прямо в сообщениях. По умолчанию выключено: в этом движке Telegram нашли уязвимость, включайте только для ботов, которым доверяете.</string>
-    <string name="FG_BotWidgets_Off">Игра бота выключена в настройках Finegram</string>
+    <string name="FG_BotWidgets_Off">Игра бота выключена в настройках morowGram</string>
     <string name="FG_PeekOnlineAuto">Обновлять статус автоматически</string>
     <string name="FG_PeekOnlineAuto_Desc">Обновлять каждые 15 секунд, пока открыто окно статуса.</string>
     <string name="FG_PeekOnline_NoAccount">Добавьте ещё один аккаунт, чтобы смотреть статус без изменения приватности текущего аккаунта.</string>

@@ -67,7 +67,7 @@ final class FGSubscriptionHttp {
 
         void apply(HttpURLConnection connection, boolean origin) {
             boolean lean = origin && userAgent.startsWith("Lean/");
-            connection.setRequestProperty("User-Agent", !origin && customAgent ? "Finegram/Subscription" : userAgent);
+            connection.setRequestProperty("User-Agent", !origin && customAgent ? "morowGram/Subscription" : userAgent);
             connection.setRequestProperty("Accept", "*/*");
             connection.setRequestProperty("Accept-Encoding", "gzip");
             connection.setRequestProperty("Accept-Language", header(locale.toLanguageTag(), 64));

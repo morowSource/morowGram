@@ -2178,7 +2178,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                         cameraThread.reinitForNewCamera();
                     }
                 } catch (Throwable t) {
-                    FileLog.e("Finegram: round-cam physical reopen failed", t);
+                    FileLog.e("morowGram: round-cam physical reopen failed", t);
                     if (manualFallback) cancel(false);
                 }
             };
@@ -2188,7 +2188,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                 reopen.run();
             }
         } catch (Throwable t) {
-            FileLog.e("Finegram: round-cam physical reopen failed", t);
+            FileLog.e("morowGram: round-cam physical reopen failed", t);
         }
     }
 

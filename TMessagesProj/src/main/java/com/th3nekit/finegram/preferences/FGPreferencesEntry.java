@@ -39,6 +39,8 @@ import com.th3nekit.finegram.core.helpers.DeeplinkHelper;
 import com.th3nekit.finegram.core.helpers.backup.BackupHelper;
 import com.th3nekit.finegram.preferences.helpers.TelegramSettingsHelper;
 
+import lol.morow.gram.rust.MorowRustBridge;
+
 public class FGPreferencesEntry extends BaseCGPreferencesEntry {
 
     private static final int FG_ACCENT_TOP = 0xFF0C1445;
@@ -51,10 +53,11 @@ public class FGPreferencesEntry extends BaseCGPreferencesEntry {
     private final int privacyRow = 6;
     private final int anonymityRow = 60;
     private final int aboutRow = 7;
-    private final int bypassRow = 11;
+    private final int networkRow = 11;
     private final int pluginsRow = 12;
     private final int cardsRow = 13;
     private final int playerRow = 14;
+    private final int morowFeaturesRow = 61;
 
 
 
@@ -151,6 +154,17 @@ public class FGPreferencesEntry extends BaseCGPreferencesEntry {
             fillSearchItems(items);
             return;
         }
+        items.add(UItem.asCustom(new lol.morow.gram.ui.MorowLogoHeaderView(getContext(), "r3.0.1 • lol.morow.gram", false)));
+        items.add(
+                SettingsActivity.SettingCell.Factory.of(
+                        morowFeaturesRow,
+                        IconBackgroundColors.BLUE_DEEP.top, IconBackgroundColors.BLUE_DEEP.bottom,
+                        R.drawable.settings_filled_solar,
+                        "morowGram Features & Badges",
+                        "Значки morow, нижний док, приватность и новые фишки",
+                        true
+                )
+        );
         items.add(UItem.asHeader(getString(R.string.Settings)));
         items.add(
                 SettingsActivity.SettingCell.Factory.of(
@@ -225,11 +239,11 @@ public class FGPreferencesEntry extends BaseCGPreferencesEntry {
         );
         items.add(
                 SettingsActivity.SettingCell.Factory.of(
-                        bypassRow,
+                        networkRow,
                         IconBackgroundColors.BLUE_DEEP.top, IconBackgroundColors.BLUE_DEEP.bottom,
                         R.drawable.fg_settings_bypass,
-                        getString(R.string.FG_Bypass),
-                        getString(R.string.FG_Bypass_Desc),
+                        getString(R.string.ProxySettings),
+                        getString(R.string.UseProxyInfo),
                         true
                 )
         );
@@ -264,8 +278,6 @@ public class FGPreferencesEntry extends BaseCGPreferencesEntry {
                 )
         .slug(DeeplinkHelper.DeepLinksRepo.FG_About));
         items.add(UItem.asShadow(null));
-
-        items.add(UItem.asShadow(null));
     }
 
     @Override
@@ -288,10 +300,12 @@ public class FGPreferencesEntry extends BaseCGPreferencesEntry {
             presentFragment(new MusicPlayerPreferencesEntry());
         } else if (item.id == pluginsRow) {
             presentFragment(new com.exteragram.messenger.plugins.ui.PluginsActivity());
-        } else if (item.id == bypassRow) {
+        } else if (item.id == networkRow) {
             presentFragment(new NetworkPreferencesEntry());
         } else if (item.id == anonymityRow) {
             presentFragment(new AnonymityPreferencesEntry());
+        } else if (item.id == morowFeaturesRow) {
+            presentFragment(new lol.morow.gram.preferences.MorowFeaturesPreferencesEntry());
         } else if (item.id == privacyRow) {
             FinegramPreferencesNavigator.INSTANCE.createPrivacy(this);
         } else if (item.id == aboutRow) {
@@ -330,7 +344,8 @@ public class FGPreferencesEntry extends BaseCGPreferencesEntry {
         o.add(R.drawable.msg_photo_settings_solar, getString(R.string.FG_ImportSettings), () -> BackupHelper.INSTANCE.importSettings(this));
         o.addGap();
         o.add(R.drawable.bug_solar, getString(R.string.FG_CopyReportDetails), () -> {
-            AndroidUtilities.addToClipboard(CrashLogs.getReportMessage() + "\n\n#bug");
+            String sanitized = MorowRustBridge.sanitizeLogBlock(CrashLogs.getReportMessage() + "\n\n#bug", 50);
+            AndroidUtilities.addToClipboard(sanitized);
             BulletinFactory.of(this).createErrorBulletin(getString(R.string.FG_ReportDetailsCopied))
                     .setDuration(Bulletin.DURATION_SHORT)
                     .show();

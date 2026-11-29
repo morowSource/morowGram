@@ -73,23 +73,26 @@ android {
         signProps.load(new FileInputStream(signFile))
     }
 
-    def keystorePath = System.getenv("KEYSTORE_PATH") ?: (signProps.getProperty("KEYSTORE_PATH") ?: "../finegram-debug.jks")
-    def keystorePassword = System.getenv("KEYSTORE_PASSWORD") ?: (signProps.getProperty("KEYSTORE_PASSWORD") ?: "finegram")
-    def keystoreAlias = System.getenv("KEY_ALIAS") ?: (signProps.getProperty("KEY_ALIAS") ?: "finegram")
-    def keystoreKeyPassword = System.getenv("KEY_PASSWORD") ?: (signProps.getProperty("KEY_PASSWORD") ?: "finegram")
+    def keystorePath = System.getenv("KEYSTORE_PATH") ?: (project.findProperty("KEYSTORE_PATH")?.toString() ?: signProps.getProperty("KEYSTORE_PATH", ""))
+    def keystorePassword = System.getenv("KEYSTORE_PASSWORD") ?: (project.findProperty("KEYSTORE_PASSWORD")?.toString() ?: signProps.getProperty("KEYSTORE_PASSWORD", ""))
+    def keystoreAlias = System.getenv("KEY_ALIAS") ?: (project.findProperty("KEY_ALIAS")?.toString() ?: signProps.getProperty("KEY_ALIAS", ""))
+    def keystoreKeyPassword = System.getenv("KEY_PASSWORD") ?: (project.findProperty("KEY_PASSWORD")?.toString() ?: signProps.getProperty("KEY_PASSWORD", ""))
 
     signingConfigs {
         release {
-            storeFile file(keystorePath)
-            storePassword keystorePassword
-            keyAlias keystoreAlias
-            keyPassword keystoreKeyPassword
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword keystorePassword
+                keyAlias keystoreAlias
+                keyPassword keystoreKeyPassword
+            }
         }
     }
 
     packagingOptions {
         jniLibs {
             useLegacyPackaging = true
+            pickFirsts += ['**/libc++_shared.so', '**/libshadowhook.so']
         }
     }
 
@@ -97,18 +100,18 @@ android {
         debug {
             debuggable true
             jniDebuggable true
-            signingConfig signingConfigs.release
             minifyEnabled false
             shrinkResources false
             multiDexEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), '../TMessagesProj/proguard-rules.pro', '../TMessagesProj/proguard-rules-beta.pro'
             ndk.debugSymbolLevel = 'FULL'
         }
-        standalone {
-            matchingFallbacks = ['release']
+        release {
             debuggable false
             jniDebuggable false
-            signingConfig signingConfigs.release
+            if (keystorePath) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled true
             shrinkResources true
             multiDexEnabled true
@@ -120,22 +123,22 @@ android {
     sourceSets.debug {
         manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_standalone.xml'
     }
-    sourceSets.standalone {
+    sourceSets.release {
         manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_standalone.xml'
     }
 
     flavorDimensions = ["minApi"]
 
     productFlavors {
-        afat {
+        full {
             ndk {
                 //noinspection ChromeOsAbiSupport
-                abiFilters "armeabi-v7a", "arm64-v8a"
+                abiFilters "arm64-v8a"
             }
             ext {
                 abiVersionCode = 9
             }
-            sourceSets.standalone {
+            sourceSets.release {
                 manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_standalone.xml'
             }
         }
@@ -146,23 +149,25 @@ android {
     applicationVariants.configureEach { variant ->
         variant.outputs.configureEach { output ->
             def abi = output.getFilter('ABI')
-            if (abi == null) abi = 'universal'
-            outputFileName = "Finegram-${APP_VERSION_NAME_FINEGRAM}-TG-${APP_VERSION_NAME}-${abi}.apk"
+            if (abi == null) abi = 'arm64-v8a'
+            def morowVer = project.findProperty("APP_VERSION_NAME_MOROW") ?: APP_VERSION_NAME_FINEGRAM
+            outputFileName = "morowGram-${morowVer}-TG-${APP_VERSION_NAME}-${abi}.apk"
             output.versionCodeOverride = defaultConfig.versionCode * 10
         }
     }
 
     variantFilter { variant ->
         def names = variant.flavors*.name
-        if (variant.buildType.name != "release" && !names.contains("afat")) {
+        if (!names.contains("full")) {
             setIgnore(true)
         }
     }
 
     defaultConfig {
-        minSdkVersion 24
-        targetSdkVersion 36
-        versionName "${APP_VERSION_NAME_FINEGRAM} (${APP_VERSION_NAME})"
+        minSdkVersion 26
+        targetSdkVersion 35
+        def morowVer = project.findProperty("APP_VERSION_NAME_MOROW") ?: APP_VERSION_NAME_FINEGRAM
+        versionName "${morowVer} (${APP_VERSION_NAME})"
         ndkVersion "27.2.12479018"
 
         multiDexEnabled true
@@ -172,7 +177,7 @@ android {
         externalNativeBuild {
             cmake {
                 version '3.22.1'
-                arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-23' //, '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
+                arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-26' //, '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
                 targets 'tmessages.49'
             }
         }
@@ -194,11 +199,28 @@ android {
     }
 
     splits.abi {
-        enable true
-        reset()
-        //noinspection ChromeOsAbiSupport
-        include "arm64-v8a", "armeabi-v7a"
-        universalApk true
+        enable false
+    }
+}
+
+gradle.taskGraph.whenReady { graph ->
+    boolean isReleaseTask = graph.allTasks.any { it.name.toLowerCase().contains("fullrelease") }
+    if (isReleaseTask) {
+        def props = new Properties()
+        def f = rootProject.file('private.properties')
+        if (f.exists()) props.load(new FileInputStream(f))
+        def apiId = System.getenv('TELEGRAM_API_ID') ?: (project.findProperty('TELEGRAM_API_ID')?.toString() ?: props.getProperty('TELEGRAM_API_ID', ''))
+        def apiHash = System.getenv('TELEGRAM_API_HASH') ?: (project.findProperty('TELEGRAM_API_HASH')?.toString() ?: props.getProperty('TELEGRAM_API_HASH', ''))
+        def ksPath = System.getenv('KEYSTORE_PATH') ?: (project.findProperty('KEYSTORE_PATH')?.toString() ?: props.getProperty('KEYSTORE_PATH', ''))
+        def ksPass = System.getenv('KEYSTORE_PASSWORD') ?: (project.findProperty('KEYSTORE_PASSWORD')?.toString() ?: props.getProperty('KEYSTORE_PASSWORD', ''))
+        def ksAlias = System.getenv('KEY_ALIAS') ?: (project.findProperty('KEY_ALIAS')?.toString() ?: props.getProperty('KEY_ALIAS', ''))
+        def ksKeyPass = System.getenv('KEY_PASSWORD') ?: (project.findProperty('KEY_PASSWORD')?.toString() ?: props.getProperty('KEY_PASSWORD', ''))
+        if (!apiId || apiId == "0" || !apiHash) {
+            throw new GradleException("Missing TELEGRAM_API_ID or TELEGRAM_API_HASH in gradle.properties / private.properties / environment for fullRelease!")
+        }
+        if (!ksPath || !file(ksPath).exists() || !ksPass || !ksAlias || !ksKeyPass) {
+            throw new GradleException("Missing valid release keystore credentials (KEYSTORE_PATH, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD) for fullRelease!")
+        }
     }
 }
 

@@ -24,9 +24,6 @@ import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.IUpdateLayout;
 import org.telegram.ui.ActionBar.BaseFragment;
-import com.th3nekit.finegram.core.ui.FGHostScreen;
-import com.th3nekit.finegram.core.updater.FGClientUpdates;
-import com.th3nekit.finegram.core.updater.FGUpdateDownload;
 
 import java.io.File;
 
@@ -40,16 +37,6 @@ public class UpdateLayout extends IUpdateLayout {
     private final Activity activity;
     private final ViewGroup sideMenuContainer;
     private int currentAccount;
-    private final FGUpdateDownload.Listener downloadListener = new FGUpdateDownload.Listener() {
-        @Override
-        public void onStateChanged(FGUpdateDownload.State state) {
-            if (activity.isFinishing() || activity.isDestroyed()) {
-                FGUpdateDownload.removeListener(this);
-                return;
-            }
-            updateAppUpdateViews(currentAccount, true);
-        }
-    };
 
     public UpdateLayout(Activity activity, ViewGroup sideMenuContainer) {
         super(activity, sideMenuContainer);
@@ -78,7 +65,6 @@ public class UpdateLayout extends IUpdateLayout {
             return;
         }
         updateLayout = new FrameLayout(activity);
-        FGUpdateDownload.addListener(downloadListener);
         updateLayout.setVisibility(View.INVISIBLE);
         updateLayout.setTranslationY(dp(44));
         updateLayout.setBackground(Theme.getSelectorDrawable(0x40ffffff, false));
@@ -126,14 +112,7 @@ public class UpdateLayout extends IUpdateLayout {
     }
 
     private void openUpdate(int currentAccount) {
-        if (!SharedConfig.isAppUpdateAvailable()) return;
-        if (SharedConfig.pendingAppUpdate.document == null) {
-            BaseFragment fragment = FGHostScreen.find();
-            if (fragment != null) {
-                ApplicationLoader.applicationLoaderInstance.showUpdaterBottomSheet(fragment, true, SharedConfig.pendingAppUpdate);
-            }
-            return;
-        }
+        if (!SharedConfig.isAppUpdateAvailable() || SharedConfig.pendingAppUpdate.document == null) return;
         if (updateLayoutIcon.getIcon() == MediaActionDrawable.ICON_DOWNLOAD) {
             FileLoader.getInstance(currentAccount).loadFile(SharedConfig.pendingAppUpdate.document, "update", FileLoader.PRIORITY_NORMAL, 1);
             updateAppUpdateViews(currentAccount, true);
@@ -145,38 +124,23 @@ public class UpdateLayout extends IUpdateLayout {
         }
     }
 
-    private static boolean directDownloadBusy() {
-        if (!SharedConfig.isAppUpdateAvailable() || SharedConfig.pendingAppUpdate.document != null) {
-            return false;
-        }
-        FGUpdateDownload.State state = FGUpdateDownload.getState();
-        return state.update != null && FGUpdateDownload.isSame(state.update, FGClientUpdates.getPending())
-                && (state.phase == FGUpdateDownload.Phase.DOWNLOADING
-                || state.phase == FGUpdateDownload.Phase.VERIFYING
-                || state.phase == FGUpdateDownload.Phase.PAUSED);
-    }
-
     public void updateAppUpdateViews(int currentAccount, boolean animated) {
         if (sideMenuContainer == null) {
             return;
         }
         this.currentAccount = currentAccount;
-        if (SharedConfig.isAppUpdateAvailable() && !directDownloadBusy()) {
+        if (SharedConfig.isAppUpdateAvailable() && SharedConfig.pendingAppUpdate.document != null) {
             createUpdateUI(currentAccount);
 
-            boolean direct = SharedConfig.pendingAppUpdate.document == null;
-            FGClientUpdates.Update update = direct ? FGClientUpdates.getPending() : null;
-            FGClientUpdates.Build build = update == null ? null : update.preferred();
-            String fileName = direct ? null : FileLoader.getAttachFileName(SharedConfig.pendingAppUpdate.document);
-            File path = direct ? (update == null ? null : FGClientUpdates.readyFile(update))
-                    : FileLoader.getInstance(currentAccount).getPathToAttach(SharedConfig.pendingAppUpdate.document, true);
+            String fileName = FileLoader.getAttachFileName(SharedConfig.pendingAppUpdate.document);
+            File path = FileLoader.getInstance(currentAccount).getPathToAttach(SharedConfig.pendingAppUpdate.document, true);
             boolean showSize;
             if (path != null && path.exists()) {
                 updateLayoutIcon.setIcon(MediaActionDrawable.ICON_UPDATE, true, animated);
                 setUpdateText(LocaleController.getString(R.string.AppUpdateNow), animated);
                 showSize = false;
             } else {
-                if (!direct && FileLoader.getInstance(currentAccount).isLoadingFile(fileName)) {
+                if (FileLoader.getInstance(currentAccount).isLoadingFile(fileName)) {
                     updateLayoutIcon.setIcon(MediaActionDrawable.ICON_CANCEL, true, animated);
                     updateLayoutIcon.setProgress(0, false);
                     Float p = ImageLoader.getInstance().getFileProgress(fileName);
@@ -188,7 +152,7 @@ public class UpdateLayout extends IUpdateLayout {
                     showSize = true;
                 }
             }
-            long size = direct ? (build == null ? 0 : build.size) : SharedConfig.pendingAppUpdate.document.size;
+            long size = SharedConfig.pendingAppUpdate.document.size;
             updateSizeTextView.setText(showSize && size > 0 ? AndroidUtilities.formatFileSize(size) : null, animated);
             if (updateLayout.getTag() != null) {
                 return;

@@ -1228,6 +1228,14 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
             value = Emoji.replaceEmoji(value, titleTextView.getPaint().getFontMetricsInt(), false);
         }
         titleTextView.setText(value);
+        if (parentFragment instanceof ChatActivity) {
+            ChatActivity ca = (ChatActivity) parentFragment;
+            org.telegram.tgnet.TLObject badgeObj = ca.getCurrentUser() != null ? ca.getCurrentUser() : ca.getCurrentChat();
+            lol.morow.gram.badges.MorowBadgeManager.BadgeKind badgeKind = lol.morow.gram.badges.MorowBadgeManager.getBadgeKind(badgeObj);
+            if (badgeKind != lol.morow.gram.badges.MorowBadgeManager.BadgeKind.NONE && !scam && !fake && !verified && !premium && emojiStatus == null) {
+                titleTextView.setRightDrawable(new lol.morow.gram.badges.MorowBadgeDrawable(badgeKind));
+            }
+        }
         titleTextView.setScrollNonFitText(isCentered() && FinegramAppearanceConfig.INSTANCE.getHeaderTitleMarquee());
         rightDrawableIsScam = false;
         if (scam || fake) {
@@ -1276,6 +1284,29 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
         } else {
             titleTextView.setRightDrawable(null);
             rightDrawableContentDescription = null;
+        }
+        if (parentFragment instanceof ChatActivity) {
+            ChatActivity ca = (ChatActivity) parentFragment;
+            org.telegram.tgnet.TLObject badgeObj = ca.getCurrentUser() != null ? ca.getCurrentUser() : ca.getCurrentChat();
+            lol.morow.gram.badges.MorowBadgeManager.BadgeKind badgeKind = lol.morow.gram.badges.MorowBadgeManager.getBadgeKind(badgeObj);
+            if (badgeKind != lol.morow.gram.badges.MorowBadgeManager.BadgeKind.NONE) {
+                lol.morow.gram.badges.MorowBadgeDrawable badgeDrawable = new lol.morow.gram.badges.MorowBadgeDrawable(badgeKind);
+                final String badgeMsg = lol.morow.gram.badges.MorowBadgeManager.getBadgeClickMessage(badgeObj);
+                View.OnClickListener clickListener = badgeMsg != null ? v -> {
+                    BulletinFactory.of(parentFragment).createSimpleBulletin(R.raw.info, badgeMsg).show();
+                } : null;
+                if (titleTextView.getRightDrawable2() == null) {
+                    titleTextView.setRightDrawable2(badgeDrawable);
+                    if (clickListener != null) {
+                        titleTextView.setRightDrawable2OnClick(clickListener);
+                    }
+                } else if (titleTextView.getRightDrawable() == null) {
+                    titleTextView.setRightDrawable(badgeDrawable);
+                    if (clickListener != null) {
+                        titleTextView.setRightDrawableOnClick(clickListener);
+                    }
+                }
+            }
         }
         checkActionBar(animated);
     }

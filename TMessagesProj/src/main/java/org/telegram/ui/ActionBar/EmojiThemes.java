@@ -746,10 +746,10 @@ public class EmojiThemes {
         if (themeInfo.getKey().equals("Blue") && accentId == 99) {
             return;
         }
-        if (themeInfo.getKey().equals("Day") && accentId == 9) {
+        if ((themeInfo.getKey().equals("Day") || themeInfo.getKey().equals("morowGram Day")) && accentId == 9) {
             return;
         }
-        if (themeInfo.getKey().equals("Night") && accentId == 0) {
+        if ((themeInfo.getKey().equals("Night") || themeInfo.getKey().equals("morowGram Night")) && accentId == 0) {
             return;
         }
         if (themeInfo.getKey().equals("Dark Blue") && accentId == 0) {

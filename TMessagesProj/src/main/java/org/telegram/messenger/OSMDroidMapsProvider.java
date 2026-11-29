@@ -76,7 +76,7 @@ public class OSMDroidMapsProvider implements IMapsProvider {
         File tiles = new File(base, "tiles");
         tiles.mkdirs();
         config.setOsmdroidTileCache(tiles);
-        config.setUserAgentValue("Finegram/" + BuildVars.BUILD_VERSION_STRING + " (Android; osmdroid)");
+        config.setUserAgentValue("morowGram/" + BuildVars.BUILD_VERSION_STRING + " (Android; osmdroid)");
         config.setTileFileSystemCacheMaxBytes(120L * 1024 * 1024);
         config.setTileFileSystemCacheTrimBytes(90L * 1024 * 1024);
         configured = true;

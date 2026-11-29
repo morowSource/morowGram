@@ -320,3 +320,15 @@
 
 -keep class com.th3nekit.finegram.plugins.FGPluginViews { *; }
 -keep class com.th3nekit.finegram.plugins.FGPluginViews$* { *; }
+
+# morowGram Rust NDK / JNI / Plugin Engine / Chaquopy keep rules
+-keep class lol.morow.gram.rust.** { *; }
+-keep class lol.morow.gram.config.** { *; }
+-keep class lol.morow.gram.backup.** { *; }
+-keep class com.chaquo.python.** { *; }
+-keep class com.exteragram.messenger.plugins.** { *; }
+-keep class com.exteragram.messenger.ExteraConfig { *; }
+-keep class com.exteragram.hook.** { *; }
+-keep class org.lsposed.lsplant.** { *; }
+-keep class com.bytedance.shadowhook.** { *; }
+-dontwarn com.chaquo.python.**

@@ -367,7 +367,7 @@ public class SessionBottomSheet extends BottomSheet {
             colorKey = Theme.key_avatar_backgroundCyan;
             colorKey2 = Theme.key_avatar_background2Cyan;
         } else if (platform.contains("android")) {
-            if (session.app_name.contains("Finegram")) {
+            if (isMorowSession(session)) {
                 animation = false;
                 iconId = R.drawable.fg_logo_notch;
                 colorKey = 0x00000000;
@@ -389,14 +389,15 @@ public class SessionBottomSheet extends BottomSheet {
             }
         }
 
-        if (!session.app_name.contains("Finegram")) {
+        boolean isMorowSession = isMorowSession(session);
+        if (!isMorowSession) {
         ThemeBind.fillBackground(imageView, Theme.createCircleDrawable(dp(42), Theme.getColor(colorKey)), ThemeBind.of(colorKey));
         }
         if (animation) {
             int[] colors = new int[]{0x000000, Theme.getColor(colorKey)};
             imageView.setAnimation(iconId, 50, 50, colors);
         } else {
-            if (session.app_name.contains("Finegram")) {
+            if (isMorowSession) {
                 Drawable iconDrawable = ContextCompat.getDrawable(getContext(), !Theme.isCurrentThemeDay() ? R.drawable.fg_logo_notch_white : R.drawable.fg_logo_notch);
                 LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(70), dp(70));
                 params.topMargin = dp(15);
@@ -409,6 +410,11 @@ public class SessionBottomSheet extends BottomSheet {
                 imageView.setImageDrawable(ContextCompat.getDrawable(getContext(), iconId));
             }
         }
+    }
+
+    private static boolean isMorowSession(TLRPC.TL_authorization session) {
+        return session != null && session.app_name != null
+                && (session.app_name.contains("morowGram") || session.app_name.contains("Finegram"));
     }
 
     private static class ItemView extends FrameLayout {

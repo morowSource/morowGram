@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
           xmlns:tools="http://schemas.android.com/tools"
     android:installLocation="auto">
@@ -136,7 +136,7 @@
 
         <activity-alias
             android:enabled="true"
-            android:name="com.th3nekit.finegram.FG_Icon_Default"
+            android:name="lol.morow.gram.FG_Icon_Default"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram"
             android:exported="true">
@@ -151,7 +151,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Dark"
+            android:name="lol.morow.gram.FG_Icon_Dark"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_dark"
             android:exported="true">
@@ -166,7 +166,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Dark_Bra"
+            android:name="lol.morow.gram.FG_Icon_Dark_Bra"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_dark_bra"
             android:exported="true">
@@ -181,7 +181,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_White"
+            android:name="lol.morow.gram.FG_Icon_White"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_white"
             android:exported="true">
@@ -196,7 +196,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_White_Alt"
+            android:name="lol.morow.gram.FG_Icon_White_Alt"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_white_bra"
             android:exported="true">
@@ -211,7 +211,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Laguna"
+            android:name="lol.morow.gram.FG_Icon_Laguna"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_laguna"
             android:exported="true">
@@ -226,7 +226,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Aqua"
+            android:name="lol.morow.gram.FG_Icon_Aqua"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_aqua"
             android:exported="true">
@@ -241,7 +241,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Green"
+            android:name="lol.morow.gram.FG_Icon_Green"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_green"
             android:exported="true">
@@ -256,7 +256,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Lavanda"
+            android:name="lol.morow.gram.FG_Icon_Lavanda"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_lavanda"
             android:exported="true">
@@ -271,7 +271,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Violet_Sunset"
+            android:name="lol.morow.gram.FG_Icon_Violet_Sunset"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_violet_sunset"
             android:exported="true">
@@ -286,7 +286,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Violet_Sunset_Bra"
+            android:name="lol.morow.gram.FG_Icon_Violet_Sunset_Bra"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_violet_sunset_bra"
             android:exported="true">
@@ -301,7 +301,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Sunset"
+            android:name="lol.morow.gram.FG_Icon_Sunset"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_sunset"
             android:exported="true">
@@ -316,7 +316,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Sunrise"
+            android:name="lol.morow.gram.FG_Icon_Sunrise"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_sunrise"
             android:exported="true">
@@ -331,7 +331,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Turbo"
+            android:name="lol.morow.gram.FG_Icon_Turbo"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_turbo"
             android:exported="true">
@@ -346,7 +346,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Night"
+            android:name="lol.morow.gram.FG_Icon_Night"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_nox"
             android:exported="true">
@@ -361,7 +361,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Dark_NY"
+            android:name="lol.morow.gram.FG_Icon_Dark_NY"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_dark_ny"
             android:exported="true">
@@ -376,7 +376,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_NightSky"
+            android:name="lol.morow.gram.FG_Icon_NightSky"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_night_sky"
             android:exported="true">
@@ -391,7 +391,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Aurora"
+            android:name="lol.morow.gram.FG_Icon_Aurora"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_aurora"
             android:exported="true">
@@ -406,7 +406,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Kraft"
+            android:name="lol.morow.gram.FG_Icon_Kraft"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_kraft"
             android:exported="true">
@@ -421,7 +421,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Pixels"
+            android:name="lol.morow.gram.FG_Icon_Pixels"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_pixels"
             android:exported="true">
@@ -436,7 +436,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Halftone"
+            android:name="lol.morow.gram.FG_Icon_Halftone"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_halftone"
             android:exported="true">
@@ -451,7 +451,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Depth"
+            android:name="lol.morow.gram.FG_Icon_Depth"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_depth"
             android:exported="true">
@@ -466,7 +466,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Topography"
+            android:name="lol.morow.gram.FG_Icon_Topography"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_topography"
             android:exported="true">
@@ -481,7 +481,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Mountains"
+            android:name="lol.morow.gram.FG_Icon_Mountains"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_mountains"
             android:exported="true">
@@ -496,7 +496,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Nebula"
+            android:name="lol.morow.gram.FG_Icon_Nebula"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_nebula"
             android:exported="true">
@@ -511,7 +511,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Ultraviolet"
+            android:name="lol.morow.gram.FG_Icon_Ultraviolet"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_ultraviolet"
             android:exported="true">
@@ -526,7 +526,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Bauhaus"
+            android:name="lol.morow.gram.FG_Icon_Bauhaus"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_bauhaus"
             android:exported="true">
@@ -541,7 +541,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Memphis"
+            android:name="lol.morow.gram.FG_Icon_Memphis"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_memphis"
             android:exported="true">
@@ -556,7 +556,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_LowPoly"
+            android:name="lol.morow.gram.FG_Icon_LowPoly"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_low_poly"
             android:exported="true">
@@ -571,7 +571,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_PaperLayers"
+            android:name="lol.morow.gram.FG_Icon_PaperLayers"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_paper_layers"
             android:exported="true">
@@ -586,7 +586,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.FG_Icon_Malachite"
+            android:name="lol.morow.gram.FG_Icon_Malachite"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_launcher_finegram_malachite"
             android:exported="true">
@@ -601,7 +601,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.PremiumIcon"
+            android:name="lol.morow.gram.PremiumIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_3_launcher"
             android:exported="true">
@@ -616,7 +616,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.TurboIcon"
+            android:name="lol.morow.gram.TurboIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_5_launcher"
             android:exported="true">
@@ -631,7 +631,7 @@
 
         <activity-alias
             android:enabled="false"
-            android:name="com.th3nekit.finegram.NoxIcon"
+            android:name="lol.morow.gram.NoxIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
             android:icon="@mipmap/icon_2_launcher"
             android:exported="true">
@@ -689,7 +689,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
-                <data android:mimeType="vnd.android.cursor.item/vnd.com.th3nekit.finegram.android.profile" />
+                <data android:mimeType="vnd.android.cursor.item/vnd.lol.morow.gram.android.profile" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
@@ -748,8 +748,8 @@
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
-                <data android:mimeType="vnd.android.cursor.item/vnd.com.th3nekit.finegram.android.call"/>
-                <data android:mimeType="vnd.android.cursor.item/vnd.com.th3nekit.finegram.android.call.video"/>
+                <data android:mimeType="vnd.android.cursor.item/vnd.lol.morow.gram.android.call"/>
+                <data android:mimeType="vnd.android.cursor.item/vnd.lol.morow.gram.android.call.video"/>
             </intent-filter>
         </activity-alias>
         <activity
@@ -1186,11 +1186,6 @@
         <meta-data
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
             android:value="org.telegram.messenger.chromecast.ChromecastOptionsProvider" />
-
-        <service
-            android:name="com.th3nekit.finegram.core.updater.FGUpdateService"
-            android:exported="false"
-            android:foregroundServiceType="dataSync" />
     </application>
 
 </manifest>

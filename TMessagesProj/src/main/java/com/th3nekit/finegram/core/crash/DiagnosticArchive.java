@@ -25,12 +25,12 @@ final class DiagnosticArchive {
         boolean finished = false;
         try {
             try (ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(pending))) {
-                entry(zip, "README.txt", "Finegram camera diagnostics\n"
+                entry(zip, "README.txt", "morowGram camera diagnostics\n"
                         + "No databases, account files, subscription settings, old logs or message history are included.\n"
                         + "Camera events and process camera logcat are bounded. No recorded audio, video or images are included.\n"
                         + "Logcat is bounded, filtered to camera/media diagnostics and restricted to this app PID.\n"
                         + "Android may hide camera service telemetry. This is not the full system log.\n"
-                        + "Sensitive fields are filtered before storage and upload. Temporary camera reports can be disabled in About Finegram.\n", cancelled);
+                        + "Sensitive fields are filtered before storage and upload. Temporary camera reports can be disabled in About morowGram.\n", cancelled);
                 entry(zip, "device-camera.txt", snapshot, cancelled);
                 entry(zip, "camera-events.txt", events, cancelled);
                 entry(zip, "process-camera-logcat.txt", logcat, cancelled);

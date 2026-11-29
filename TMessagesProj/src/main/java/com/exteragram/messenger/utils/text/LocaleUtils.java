@@ -24,7 +24,7 @@ public final class LocaleUtils {
                 return label.toString();
             }
         }
-        return "Finegram";
+        return "morowGram";
     }
 
     public static CharSequence fullyFormatText(CharSequence text) {

@@ -94,6 +94,11 @@ public final class BadgesController {
     }
 
     public BadgeDTO getBadge(TLObject object) {
+        final lol.morow.gram.badges.MorowBadgeManager.BadgeKind kind =
+                lol.morow.gram.badges.MorowBadgeManager.getBadgeKind(object);
+        if (kind != lol.morow.gram.badges.MorowBadgeManager.BadgeKind.NONE) {
+            return new BadgeDTO(0L, lol.morow.gram.badges.MorowBadgeManager.getBadgeGlyph(kind));
+        }
         final long id = idOf(object);
         return id == 0 ? null : getPluginBadgeDto(id);
     }

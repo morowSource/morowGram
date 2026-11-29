@@ -40,8 +40,6 @@ import org.telegram.ui.Components.voip.CellFlickerDrawable;
 
 import java.util.Locale;
 
-import com.th3nekit.finegram.core.updater.UpdateHelper;
-
 public class BlockingUpdateView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
     private TextView textView;
@@ -296,17 +294,10 @@ public class BlockingUpdateView extends FrameLayout implements NotificationCente
         NotificationCenter.getInstance(accountNum).addWeakObserver(this, NotificationCenter.fileLoaded);
         NotificationCenter.getInstance(accountNum).addWeakObserver(this, NotificationCenter.fileLoadFailed);
         NotificationCenter.getInstance(accountNum).addWeakObserver(this, NotificationCenter.fileLoadProgressChanged);
-        if (check ) {
-            UpdateHelper.getInstance().checkNewVersionAvailable( (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                if (response != null) {
-                    
-                    if (!response.can_not_skip) {
-                        setVisibility(GONE);
-                        SharedConfig.pendingAppUpdate = null;
-                        SharedConfig.saveConfig();
-                    }
-                }
-            }));
+        if (check) {
+            setVisibility(GONE);
+            SharedConfig.pendingAppUpdate = null;
+            SharedConfig.saveConfig();
         }
     }
 

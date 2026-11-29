@@ -33,9 +33,6 @@ import org.telegram.ui.SMSSubscribeSheet;
 
 import java.io.File;
 
-import com.th3nekit.finegram.core.helpers.FGResourcesHelper;
-import com.th3nekit.finegram.core.updater.FGUpdateScreen;
-
 public class ApplicationLoaderImpl extends ApplicationLoader {
     @Override
     protected String onGetApplicationId() {
@@ -289,27 +286,12 @@ public class ApplicationLoaderImpl extends ApplicationLoader {
 
     @Override
     public boolean showUpdaterPreview(BaseFragment fragment) {
-        try {
-            final TLRPC.TL_help_appUpdate demo = new TLRPC.TL_help_appUpdate();
-            demo.version = FGResourcesHelper.getFinegramVersion();
-            demo.build_flavor = FGResourcesHelper.getBuildType();
-            demo.release_date = FGResourcesHelper.getBuildDate();
-            demo.entities = new java.util.ArrayList<>();
-            fragment.presentFragment(new FGUpdateScreen(demo, true));
-        } catch (Exception e) {
-            FileLog.e(e);
-        }
-        return true;
+        return false;
     }
 
     @Override
     public boolean showUpdaterBottomSheet(BaseFragment fragment, boolean available, TLRPC.TL_help_appUpdate update) {
-        try {
-            fragment.presentFragment(new FGUpdateScreen(available ? update : null));
-        } catch (Exception e) {
-            FileLog.e(e);
-        }
-        return true;
+        return false;
     }
 
 }

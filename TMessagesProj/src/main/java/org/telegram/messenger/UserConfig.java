@@ -590,8 +590,6 @@ public class UserConfig extends BaseController {
     }
 
     public void clearConfig() {
-        com.th3nekit.finegram.net.bypass.WsRelayAuth.onAccountLoggedOut(currentAccount, clientUserId);
-        com.th3nekit.finegram.net.bypass.voip.VoipRelayAuth.onAccountLoggedOut(currentAccount, clientUserId);
         com.th3nekit.finegram.privacy.FinegramGhostPrefs.clear(currentAccount);
         synchronized (sync) {
             if (localEmojiStatus != null) {

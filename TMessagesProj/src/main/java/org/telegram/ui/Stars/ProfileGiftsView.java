@@ -49,6 +49,9 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
     private final ProfileActivity.AvatarImageView avatarImage;
     private final Theme.ResourcesProvider resourcesProvider;
 
+    private float[] physicsOutputBuffer;
+    private long lastFrameTime;
+
     private boolean active = true;
     public void setActive(boolean f) {
         this.active = f;
@@ -400,69 +403,60 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
         float expandScale = expandY / maxExpandY;
         float closedAlpha = Utilities.clamp01((expandY - (AndroidUtilities.statusBarHeight + ActionBar.getCurrentActionBarHeight())) / dp(50));
 
-        for (int i = 0; i < gifts.size(); ++i) {
-            final Gift gift = gifts.get(i);
-            final float enter = gift.animatedFloat.set(1.0f);
-            float scale = lerp(0.5f, 1.0f, enter);
-            final float alpha = enter * (1.0f - expandProgress) * (1.0f - actionBarProgress) * (closedAlpha);
-
-            float gx, gy;
-            float delayValue;
-
-            switch (gift.position) {
-                case 0:
-                    gx = acx / 2f - (dp(20) * expandScale);
-                    gy = acy - dp(13);
-                    delayValue = 1.6f;
-                    break;
-                case 1:
-                    gx = acx * 2f / 3f - (dp(6) * expandScale);
-                    gy = ay - dp(4);
-                    delayValue = 0;
-                    break;
-                case 2:
-                    gx = acx * 2f / 3f - (dp(12) * expandScale);
-                    gy = ay + ah - dp(16);
-                    delayValue = 0.9f;
-                    break;
-                case 3:
-                    gx = acx * 1.5f + (dp(20) * expandScale);
-                    gy = acy - dp(13);
-                    delayValue = 1.6f;
-                    break;
-                case 4:
-                    gx = acx * 4f / 3f + (dp(12) * expandScale);
-                    gy = ay - dp(4);
-                    delayValue = 0.9f;
-                    break;
-                default:
-                    gx = acx * 4f / 3f + (dp(12) * expandScale);
-                    gy = ay + ah - dp(16);
-                    delayValue = 0;
-                    break;
+        final int count = gifts.size();
+        if (count > 0) {
+            final int stride = 7;
+            if (physicsOutputBuffer == null || physicsOutputBuffer.length < count * stride) {
+                physicsOutputBuffer = new float[count * stride];
             }
 
-            final float collapseProgressWithEnter;
-            if (isOpening || enter >= 1f) {
-                collapseProgressWithEnter = collapseProgress;
-            } else {
-                collapseProgressWithEnter = Math.min(enter, collapseProgress);
+            final long now = System.currentTimeMillis();
+            final float dt = lastFrameTime != 0 ? Math.min(0.05f, (now - lastFrameTime) / 1000f) : 0.016f;
+            lastFrameTime = now;
+
+            int pressedIdx = -1;
+            if (pressedGift != null) {
+                pressedIdx = gifts.indexOf(pressedGift);
             }
 
-            final float delayFraction = 0.2f;
-            final float maxDelayFraction = 1.6f * delayFraction;
-            final float intervalFraction = 1f - maxDelayFraction;
+            int simulated = lol.morow.gram.rust.MorowRustBridge.simulateGifts(
+                    now,
+                    dt,
+                    acx,
+                    acy,
+                    aw,
+                    ah,
+                    expandProgress,
+                    collapseProgress,
+                    pressedIdx,
+                    count,
+                    physicsOutputBuffer
+            );
 
-            float delay = delayValue * delayFraction;
-            float collapse = collapseProgressWithEnter >= 1f - delay ? 1f
-                    : Utilities.clamp01((collapseProgressWithEnter - maxDelayFraction + delay) / intervalFraction);
-            if (collapse < 1f) {
-                gx = AndroidUtilities.lerp(realCX, gx, giftCollapseXInterpolator.getInterpolation(collapse));
-                gy = AndroidUtilities.lerp(realCY, gy, giftCollapseYInterpolator.getInterpolation(collapse));
-                scale = AndroidUtilities.lerp(scale / 2f, scale, collapse);
+            for (int i = 0; i < count; ++i) {
+                final Gift gift = gifts.get(i);
+                final int off = i * stride;
+                float gx, gy, scale, rotate, alpha;
+                if (simulated > 0) {
+                    gx = physicsOutputBuffer[off];
+                    gy = physicsOutputBuffer[off + 1];
+                    scale = physicsOutputBuffer[off + 2];
+                    rotate = physicsOutputBuffer[off + 3];
+                    alpha = physicsOutputBuffer[off + 4] * closedAlpha * (1f - actionBarProgress);
+                } else {
+                    gx = acx;
+                    gy = acy;
+                    scale = 1.0f;
+                    rotate = 0f;
+                    alpha = closedAlpha * (1f - actionBarProgress);
+                }
+
+                gift.draw(canvas, gx, gy, scale, rotate, alpha, 1f);
             }
 
-            gift.draw(canvas, gx, gy, scale, 0, alpha, 1f);
+            if (collapseProgress > 0.05f && expandProgress < 0.95f) {
+                postInvalidateOnAnimation();
+            }
         }
 
         canvas.restore();
@@ -486,22 +480,26 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
             pressedGift = hit;
             if (pressedGift != null) {
                 pressedGift.bounce.setPressed(true);
+                invalidate();
             }
         } else if (event.getAction() == MotionEvent.ACTION_MOVE) {
             if (pressedGift != hit && pressedGift != null) {
                 pressedGift.bounce.setPressed(false);
                 pressedGift = null;
+                invalidate();
             }
         } else if (event.getAction() == MotionEvent.ACTION_UP) {
             if (pressedGift != null) {
                 onGiftClick(pressedGift);
                 pressedGift.bounce.setPressed(false);
                 pressedGift = null;
+                invalidate();
             }
         } else if (event.getAction() == MotionEvent.ACTION_CANCEL) {
             if (pressedGift != null) {
                 pressedGift.bounce.setPressed(false);
                 pressedGift = null;
+                invalidate();
             }
         }
         return pressedGift != null;

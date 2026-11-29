@@ -2,6 +2,8 @@ package com.th3nekit.finegram.core.crash;
 
 import java.util.regex.Pattern;
 
+import lol.morow.gram.rust.MorowRustBridge;
+
 final class DiagnosticText {
     private static final Pattern PRIVATE = Pattern.compile("(?i)(?:\\b(?:[a-z0-9_-]*(?:token|password|passwd|secret|subscription|authorization|api[_-]?key|auth[_-]?key)|bearer|phone|email|subscribe|proxy|account(?:[_-]?id)?|dialog(?:[_-]?id)?|chat(?:[_-]?id)?|user[_-]?id|message[_-]?(?:text|body)|payload)\\b[\\\"']?\\s*[:=]|\\bbearer\\s+\\S+|\\b(?:vless|vmess|trojan|ss|ssr)://)");
     private static final Pattern PRIVATE_FIELDS = Pattern.compile("(?i)\\b(?:authorization|bearer|cookie|password|passwd|secret|android[_-]?id|session[_-]?id)\\b|[\\\"']?(?:text|caption|message[_-]?(?:text|body|payload))[\\\"']?\\s*[:=]");
@@ -32,7 +34,8 @@ final class DiagnosticText {
             line = EMAIL.matcher(line).replaceAll("[identity]");
             line = PATH.matcher(line).replaceAll("[path]");
             line = ADDRESS.matcher(line).replaceAll("[address]");
-            out.append(IDENTIFIER.matcher(line).replaceAll("[identifier]"));
+            String redacted = IDENTIFIER.matcher(line).replaceAll("[identifier]");
+            out.append(MorowRustBridge.sanitizeLogBlock(redacted, 1));
         }
         return out.toString();
     }

@@ -854,9 +854,8 @@ public class FileLoadOperation {
                 totalBytesCount > 0 && key == null && !encryptFile && !isPreloadVideoOperation && preloadPrefixSize == 0;
         if (useDownloadByteBudget) {
             boolean premium = UserConfig.getInstance(currentAccount).isPremium();
-            final boolean bypass = !premium && com.th3nekit.finegram.net.bypass.FGBypassController.getInstance().isRunning();
-            downloadConnectionsCount = premium ? ConnectionsManager.DownloadConnectionsCount : bypass ? 4 : 2;
-            int byteBudget = (premium ? 16 : bypass ? 4 : 2) * 1024 * 1024;
+            downloadConnectionsCount = premium ? ConnectionsManager.DownloadConnectionsCount : 2;
+            int byteBudget = (premium ? 16 : 2) * 1024 * 1024;
             currentMaxDownloadRequests = byteBudget / currentDownloadChunkSize;
         }
     }

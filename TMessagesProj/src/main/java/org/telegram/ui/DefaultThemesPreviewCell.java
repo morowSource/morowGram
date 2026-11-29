@@ -350,9 +350,9 @@ public class DefaultThemesPreviewCell extends LinearLayout implements Theme.Colo
         } else {
             if (Theme.getActiveTheme().getKey().equals("Blue")) {
                 themeIndex = 0;
-            } else if (Theme.getActiveTheme().getKey().equals("Day")) {
+            } else if (Theme.getActiveTheme().getKey().equals("Day") || Theme.getActiveTheme().getKey().equals("morowGram Day")) {
                 themeIndex = 1;
-            } else if (Theme.getActiveTheme().getKey().equals("Night")) {
+            } else if (Theme.getActiveTheme().getKey().equals("Night") || Theme.getActiveTheme().getKey().equals("morowGram Night")) {
                 themeIndex = 2;
             } else if (Theme.getActiveTheme().getKey().equals("Dark Blue")) {
                 themeIndex = 3;

@@ -673,14 +673,7 @@ public class SharedConfig {
                     if (updateVersionString == null) {
                         updateVersionString = BuildVars.BUILD_VERSION_STRING;
                     }
-                    com.th3nekit.finegram.core.updater.FGClientUpdates.Update directUpdate =
-                            com.th3nekit.finegram.core.updater.FGClientUpdates.getPending();
-                    boolean newerFinegram = pendingAppUpdate.version != null
-                            && (directUpdate != null && pendingAppUpdate.version.equals(directUpdate.version)
-                            ? com.th3nekit.finegram.core.updater.UpdateHelper.isNewRelease(directUpdate.version, directUpdate.versionCode)
-                            : com.th3nekit.finegram.core.updater.UpdateHelper.isNew(
-                                    com.th3nekit.finegram.core.helpers.FGResourcesHelper.getFinegramVersion(), pendingAppUpdate.version));
-                    if (pendingAppUpdateBuildVersion != updateVersion || !newerFinegram || BuildVars.DEBUG_PRIVATE_VERSION) {
+                    if (pendingAppUpdateBuildVersion != updateVersion || !BuildVars.DEBUG_PRIVATE_VERSION) {
                         pendingAppUpdate = null;
                         AndroidUtilities.runOnUIThread(SharedConfig::saveConfig);
                     }
@@ -880,8 +873,7 @@ public class SharedConfig {
             return false;
         }
 
-        if (pendingAppUpdate.document == null
-                && com.th3nekit.finegram.core.updater.FGClientUpdates.getPending() == null) {
+        if (pendingAppUpdate.document == null) {
             return false;
         }
         int currentVersion;

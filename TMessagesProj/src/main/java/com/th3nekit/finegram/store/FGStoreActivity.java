@@ -515,14 +515,7 @@ public class FGStoreActivity extends BaseCGPreferencesEntry {
                             Math.min(100, (int) (done * 100 / total)))
                     : formatString(R.string.FG_Plugins_Library, name));
         });
-        FGStoreInstaller.onBypassClash = name -> {
-            if (getContext() != null) {
-                BulletinFactory.of(this).createErrorBulletin(
-                        formatString(R.string.FG_Store_BypassClash, name)).show();
-            }
-        };
         FGStoreInstaller.Done done = ok -> {
-            FGStoreInstaller.onBypassClash = null;
             com.th3nekit.finegram.plugins.FGLibraryProgress.INSTANCE.listen(null);
             if (shown[0]) {
                 try { progress.dismiss(); } catch (Throwable ignored) {}

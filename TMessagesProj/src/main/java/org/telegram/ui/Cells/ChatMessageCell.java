@@ -1711,6 +1711,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     private String nameStatusSlug;
     public AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable currentNameStatusDrawable;
     public AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable currentNameEmojiStatusDrawable;
+    public lol.morow.gram.badges.MorowBadgeDrawable currentMorowBadgeDrawable;
 
     TLRPC.User currentForwardUser;
     private TLRPC.User currentViaBotUser;
@@ -16072,12 +16073,18 @@ if (documentAttachType == DOCUMENT_ATTACH_TYPE_MUSIC) {
             currentNameStatus = null;
             nameStatusSlug = null;
             currentNameBotVerificationId = 0;
+            currentMorowBadgeDrawable = null;
             if (messageObject.customName != null) {
                 currentNameString = messageObject.customName;
             } else if (needAuthorName) {
                 currentNameString = getAuthorName();
                 currentNameStatus = getAuthorStatus();
                 currentNameBotVerificationId = getAuthorBotVerificationId();
+                org.telegram.tgnet.TLObject authorObj = currentUser != null ? currentUser : currentChat;
+                lol.morow.gram.badges.MorowBadgeManager.BadgeKind badgeKind = lol.morow.gram.badges.MorowBadgeManager.getBadgeKind(authorObj);
+                if (badgeKind != lol.morow.gram.badges.MorowBadgeManager.BadgeKind.NONE) {
+                    currentMorowBadgeDrawable = new lol.morow.gram.badges.MorowBadgeDrawable(badgeKind);
+                }
             } else {
                 currentNameString = "";
             }
@@ -16091,6 +16098,9 @@ if (documentAttachType == DOCUMENT_ATTACH_TYPE_MUSIC) {
             }
             if (currentNameBotVerificationId != 0) {
                 nameWidth -= dp(4 + 12 + 4);
+            }
+            if (currentMorowBadgeDrawable != null) {
+                nameWidth -= dp(4 + 14 + 4);
             }
             if (adminString != null) {
                 nameWidth -= dp(8);
@@ -18571,6 +18581,20 @@ if (documentAttachType == DOCUMENT_ATTACH_TYPE_MUSIC) {
                 );
                 currentNameStatusDrawable.setColor(ColorUtils.setAlphaComponent(color, 115));
                 currentNameStatusDrawable.draw(canvas);
+            }
+            if (currentMorowBadgeDrawable != null) {
+                int badgeSize = currentMorowBadgeDrawable.getIntrinsicWidth();
+                int bx = (int) (Math.abs(nx) + (viaNameWidth > 0 ? viaNameWidth - dp(4 + 28) : nameLayoutWidth) + dp(4));
+                if (currentNameStatusDrawable != null) {
+                    bx += dp(24);
+                }
+                currentMorowBadgeDrawable.setBounds(
+                    bx,
+                    (int) (ny + nameLayout.getHeight() / 2 - badgeSize / 2f),
+                    bx + badgeSize,
+                    (int) (ny + nameLayout.getHeight() / 2 + badgeSize / 2f)
+                );
+                currentMorowBadgeDrawable.draw(canvas);
             }
 
             float end;

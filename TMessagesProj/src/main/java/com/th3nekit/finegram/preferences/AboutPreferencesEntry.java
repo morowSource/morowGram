@@ -19,14 +19,11 @@ import com.th3nekit.finegram.core.crash.ManualDiagnostics;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.BuildConfig;
 import org.telegram.messenger.BuildVars;
-import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
-import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.ui.Components.IconBackgroundColors;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
-import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.SettingsActivity;
 
 import java.util.ArrayList;
@@ -34,7 +31,6 @@ import java.util.ArrayList;
 import com.th3nekit.finegram.core.configs.FinegramCoreConfig;
 import com.th3nekit.finegram.core.helpers.FGResourcesHelper;
 import com.th3nekit.finegram.core.helpers.DeeplinkHelper;
-import com.th3nekit.finegram.core.updater.FGUpdateScreen;
 import com.th3nekit.finegram.misc.Constants;
 import com.th3nekit.finegram.preferences.helpers.SettingsHelper;
 
@@ -43,10 +39,9 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
     private static final String EXTERA_USERNAME = "exteraGram";
     private static final String CHERRY_URL = "https://github.com/arsLan4k1390/Cherrygram";
     private static final String TEXT_ANIM_USERNAME = "mihailkotovski";
-    private static final String STORE_USERNAME = "KangelPluginsManager";
+    private static final String STORE_USERNAME = "zeroflexxplugins";
 
     private final int readmeRow = 1;
-    private final int updatesRow = 2;
     private final int debugPrefsRow = 3;
 
     private final int channelRow = 4;
@@ -71,6 +66,7 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+        items.add(UItem.asCustom(new lol.morow.gram.ui.MorowLogoHeaderView(getContext(), "r3.0.1 (3001) • https://morow.lol/", true)));
         items.add(UItem.asHeader(getString(R.string.Info)));
         items.add(
                 SettingsHelper.asTextDetail(
@@ -82,15 +78,6 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
         );
         items.add(
                 SettingsActivity.SettingCell.Factory.of(
-                        updatesRow,
-                        IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom,
-                        R.drawable.settings_refresh_filled_solar,
-                        getString(R.string.UP_Category_Updates),
-                        getLastCheckUpdateTime()
-                )
-        .slug(DeeplinkHelper.DeepLinksRepo.FG_Updater_Bottom_Sheet));
-        items.add(
-                SettingsActivity.SettingCell.Factory.of(
                         debugPrefsRow,
                         IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom,
                         R.drawable.settings_tube_filled_solar,
@@ -99,6 +86,7 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
                         true
                 )
         .slug(DeeplinkHelper.DeepLinksRepo.FG_Debug));
+        items.add(UItem.asButton(1699, R.drawable.settings_tube_filled_solar, "Диагностика Rust", "libmorow_core.so"));
         items.add(UItem.asShadow(null));
 
         ManualDiagnostics.addItems(this, items, diagnosticsRecordRow, diagnosticsShareRow);
@@ -171,17 +159,10 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
         if (item.id == readmeRow) {
             if (Constants.FG_GITHUB_URL.isEmpty()) return;
             Browser.openUrl(getContext(), Constants.FG_GITHUB_URL + "#readme");
-        } else if (item.id == updatesRow) {
-            if (FinegramCoreConfig.isPlayStoreBuild() && !Constants.UPDATE_APP_URL.isEmpty()) {
-                SharedConfig.lastUpdateCheckTime = System.currentTimeMillis();
-                SettingsHelper.updateButtonValue(view, getLastCheckUpdateTime());
-
-                if (!Constants.UPDATE_APP_URL.isEmpty()) Browser.openUrl(getContext(), Constants.UPDATE_APP_URL);
-            } else {
-                presentFragment(new FGUpdateScreen(SharedConfig.pendingAppUpdate));
-            }
         } else if (item.id == debugPrefsRow) {
             FinegramPreferencesNavigator.INSTANCE.createDebug(this);
+        } else if (item.id == 1699) {
+            presentFragment(new lol.morow.gram.rust.RustDiagnosticsPreferencesEntry());
         } else if (item.id == channelRow) {
             getMessagesController().openByUserName(Constants.FG_CHANNEL_USERNAME, this, 1);
         } else if (item.id == betaChannelRow) {
@@ -216,9 +197,6 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
         if (item.id == readmeRow) {
             if (Constants.FG_GITHUB_URL.isEmpty()) return false;
             AndroidUtilities.addToClipboard(Constants.FG_GITHUB_URL + "#readme");
-            return true;
-        } else if (item.id == updatesRow) {
-            AndroidUtilities.addToClipboard("tg://" + DeeplinkHelper.DeepLinksRepo.FG_Updater_Bottom_Sheet);
             return true;
         } else if (item.id == debugPrefsRow) {
             AndroidUtilities.addToClipboard("tg://" + DeeplinkHelper.DeepLinksRepo.FG_Debug);
@@ -256,11 +234,6 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
         }
         return false;
     }
-
-    private String getLastCheckUpdateTime() {
-        return getString(R.string.UP_LastCheck) + ": " + LocaleController.formatDateTime(SharedConfig.lastUpdateCheckTime / 1000, true);
-    }
-
 
     @Override
     protected String getKey() {

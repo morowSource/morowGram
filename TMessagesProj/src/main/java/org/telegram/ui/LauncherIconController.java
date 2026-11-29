@@ -84,7 +84,7 @@ public class LauncherIconController {
 
         public ComponentName getComponentName(Context ctx) {
             if (componentName == null) {
-                componentName = new ComponentName(ctx.getPackageName(), "com.th3nekit.finegram." + key);
+                componentName = new ComponentName(ctx.getPackageName(), "lol.morow.gram." + key);
             }
             return componentName;
         }

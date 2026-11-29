@@ -5,6 +5,7 @@ pub mod color_engine;
 pub mod diag_sanitizer;
 pub mod dialog_preloader;
 pub mod fast_markdown;
+pub mod gift_physics;
 pub mod gfx_blur;
 pub mod media_cache;
 pub mod morow_db;
@@ -19,8 +20,8 @@ pub mod text_format;
 pub mod tile_cache_verify;
 pub mod url_guard;
 
-use jni::objects::{JByteArray, JByteBuffer, JClass, JString, ReleaseMode};
-use jni::sys::{jboolean, jfloat, jint, jintArray, jsize, jstring, JNI_FALSE, JNI_TRUE};
+use jni::objects::{JByteArray, JByteBuffer, JClass, JFloatArray, JString, ReleaseMode};
+use jni::sys::{jboolean, jfloat, jint, jlong, jintArray, jsize, jstring, JNI_FALSE, JNI_TRUE};
 use jni::JNIEnv;
 use once_cell::sync::Lazy;
 use serde::Serialize;
@@ -396,6 +397,22 @@ where
     }
 }
 
+fn with_float_array_mut<F>(env: &mut JNIEnv, array: &JFloatArray, f: F)
+where
+    F: FnOnce(&mut [f32]),
+{
+    if array.is_null() {
+        return;
+    }
+    if let Ok(mut elements) = unsafe { env.get_array_elements(array, ReleaseMode::CopyBack) } {
+        let slice_f32: &mut [f32] = &mut elements;
+        let len = slice_f32.len();
+        if len > 0 {
+            f(slice_f32);
+        }
+    }
+}
+
 #[no_mangle]
 pub extern "system" fn Java_lol_morow_gram_rust_MorowRustBridge_nativeParseMarkdownSpans(
     mut env: JNIEnv,
@@ -522,6 +539,44 @@ pub extern "system" fn Java_lol_morow_gram_rust_MorowRustBridge_nativeFastPremul
     with_byte_array_mut(&mut env, &pixels, |slice| {
         blurhash_neon::fast_premultiply_alpha(slice);
     });
+}
+
+#[no_mangle]
+pub extern "system" fn Java_lol_morow_gram_rust_MorowRustBridge_nativeSimulateGifts(
+    mut env: JNIEnv,
+    _class: JClass,
+    time_ms: jlong,
+    dt_sec: jfloat,
+    center_x: jfloat,
+    center_y: jfloat,
+    avatar_w: jfloat,
+    avatar_h: jfloat,
+    expand_progress: jfloat,
+    collapse_progress: jfloat,
+    pressed_index: jint,
+    count: jint,
+    out_array: JFloatArray,
+) -> jint {
+    if count <= 0 {
+        return 0;
+    }
+    let mut simulated = 0;
+    with_float_array_mut(&mut env, &out_array, |slice| {
+        simulated = gift_physics::simulate_gift_batch(
+            time_ms,
+            dt_sec,
+            center_x,
+            center_y,
+            avatar_w,
+            avatar_h,
+            expand_progress,
+            collapse_progress,
+            pressed_index,
+            count as usize,
+            slice,
+        );
+    });
+    simulated as jint
 }
 
 #[cfg(test)]

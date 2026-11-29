@@ -31,7 +31,7 @@ object FinegramAppearanceConfig {
 
     var sideDrawer by sharedPreferences.boolean("FG_NavigationDrawer", true)
 
-    var bottomTabsWithDrawer by sharedPreferences.boolean("FG_BottomTabsWithDrawer", false)
+    var bottomTabsWithDrawer by sharedPreferences.boolean("FG_BottomTabsWithDrawer", true)
 
     fun bottomTabsVisible(): Boolean = showMainTabs && (!sideDrawer || bottomTabsWithDrawer)
 

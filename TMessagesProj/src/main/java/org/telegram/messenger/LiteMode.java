@@ -68,6 +68,8 @@ public class LiteMode {
         FLAG_ANIMATED_EMOJI_REACTIONS_PREMIUM |
         FLAG_ANIMATED_EMOJI_CHAT |
         FLAG_CHAT_FORUM_TWOCOLUMN |
+        FLAG_CHAT_BLUR |
+        FLAG_LIQUID_GLASS |
         FLAG_CALLS_ANIMATIONS |
         FLAG_AUTOPLAY_VIDEOS |
         FLAG_AUTOPLAY_GIFS |
@@ -81,6 +83,7 @@ public class LiteMode {
         FLAG_CHAT_FORUM_TWOCOLUMN |
         FLAG_CHAT_SPOILER |
         FLAG_CHAT_BLUR |
+        FLAG_LIQUID_GLASS |
         FLAG_CHAT_SCALE |
         FLAG_CHAT_THANOS |
         FLAG_CALLS_ANIMATIONS |
@@ -269,7 +272,7 @@ public class LiteMode {
         if (!preferences.contains("lite_mode6")) {
             if (preferences.contains("lite_mode5")) {
                 defaultValue = preferences.getInt("lite_mode5", defaultValue);
-                defaultValue &=~ FLAG_LIQUID_GLASS;
+                defaultValue |= FLAG_CHAT_BLUR | FLAG_LIQUID_GLASS;
                 preferences.edit().putInt("lite_mode6", defaultValue).apply();
             } else if (preferences.contains("lite_mode4")) {
                 defaultValue = preferences.getInt("lite_mode4", defaultValue);
@@ -332,6 +335,10 @@ public class LiteMode {
         }
 
         int prevValue = value;
+        defaultValue |= FLAG_CHAT_BLUR | FLAG_LIQUID_GLASS;
+        if (!preferences.contains("lite_mode6")) {
+            preferences.edit().putInt("lite_mode6", defaultValue).apply();
+        }
         value = preferences.getInt("lite_mode6", defaultValue);
         if (loaded) {
             onFlagsUpdate(prevValue, value);

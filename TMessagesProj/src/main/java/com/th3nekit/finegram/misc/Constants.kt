@@ -11,17 +11,17 @@ package com.th3nekit.finegram.misc
 object Constants {
 
     @JvmField
-    var FG_AUTHOR = ""
+    var FG_AUTHOR = "morowGram Team"
 
     @JvmField
-    var FG_CHANNEL_USERNAME = "th3nek1t_projects"
+    var FG_CHANNEL_USERNAME = "morowgram"
     @JvmField
-    var FG_CHANNEL_URL = "https://t.me/th3nek1t_projects"
+    var FG_CHANNEL_URL = "https://t.me/morowgram"
 
     @JvmField
-    var FG_APKS_CHANNEL_USERNAME = "th3nek1t_projects"
+    var FG_APKS_CHANNEL_USERNAME = "morowgram"
     @JvmField
-    var FG_APKS_CHANNEL_URL = "https://t.me/th3nek1t_projects"
+    var FG_APKS_CHANNEL_URL = "https://t.me/morowgram"
 
     @JvmField
     var FG_BETA_APKS_CHANNEL_USERNAME = ""
@@ -29,27 +29,27 @@ object Constants {
     var FG_BETA_APKS_CHANNEL_URL = ""
 
     @JvmField
-    var FG_CHAT_USERNAME = ""
+    var FG_CHAT_USERNAME = "morowchat"
     @JvmField
-    var FG_CHAT_URL = ""
+    var FG_CHAT_URL = "https://t.me/morowchat"
 
     @JvmField
     var FG_OFFTOPIC_CHAT_USERNAME = ""
 
     @JvmField
-    var UPDATE_APP_URL = FG_APKS_CHANNEL_URL
+    var UPDATE_APP_URL = "https://morow.lol/"
 
     @JvmField
-    var FG_PRIVACY_URL = ""
+    var FG_PRIVACY_URL = "https://morow.lol/"
     @JvmField
-    var FG_DONATIONS_AND_TERMS_URL = ""
+    var FG_DONATIONS_AND_TERMS_URL = "https://morow.lol/"
 
     @JvmField
     var FG_CROWDIN_URL = ""
     @JvmField
-    var FG_GITHUB_URL = ""
+    var FG_GITHUB_URL = "https://github.com/morowSource/morowGram"
 
-    const val PACKAGE_NAME = "com.th3nekit.finegram"
+    const val PACKAGE_NAME = "lol.morow.gram"
 
     const val FG_Owner = 0L
     const val FG_Channel = 0L

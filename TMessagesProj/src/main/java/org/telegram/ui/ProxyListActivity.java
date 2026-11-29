@@ -82,9 +82,6 @@ import java.util.Set;
 import com.th3nekit.finegram.core.configs.FinegramAppearanceConfig;
 import com.th3nekit.finegram.misc.Constants;
 import com.th3nekit.finegram.core.ui.ProxySettingsSheet25;
-import com.th3nekit.finegram.net.bypass.FGBypassConfig;
-import com.th3nekit.finegram.net.bypass.FGBypassController;
-import com.th3nekit.finegram.preferences.NetworkPreferencesEntry;
 import com.th3nekit.finegram.net.outbound.FGSubscription;
 import com.th3nekit.finegram.net.outbound.FGSubscriptionManager;
 import com.th3nekit.finegram.net.outbound.FGSubscriptionOrbitCell;
@@ -213,9 +210,7 @@ textView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             checkImageView.setContentDescription(getString(R.string.Edit));
             addView(checkImageView, LayoutHelper.createFrame(48, 48, (LocaleController.isRTL ? Gravity.LEFT : Gravity.RIGHT) | Gravity.TOP, 8, 8, 8, 0));
             checkImageView.setOnClickListener(v -> {
-                if (isOwnBypass(currentInfo)) {
-                    presentFragment(new NetworkPreferencesEntry());
-                } else if (currentInfo.settings.getType() == ProxySettings.Type.OUTBOUND) {
+                if (currentInfo.settings.getType() == ProxySettings.Type.OUTBOUND) {
                     com.th3nekit.finegram.net.outbound.FGOutboundUi.editName(ProxyListActivity.this, currentInfo);
                 } else {
                     presentFragment(new ProxySettingsActivity(currentInfo));
@@ -275,7 +270,7 @@ textView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         public void setProxy(SharedConfig.ProxyInfo proxyInfo) {
 
             textView.setText(com.exteragram.messenger.proxy.ProxyController.getDisplayName(proxyInfo));
-            checkImageView.setContentDescription(getString(isOwnBypass(proxyInfo) ? R.string.Settings : R.string.Edit) + ": " + textView.getText());
+            checkImageView.setContentDescription(getString(R.string.Edit) + ": " + textView.getText());
             currentInfo = proxyInfo;
             updateStatus();
         }
@@ -551,10 +546,6 @@ textView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
                 updateRows(true);
             } else if (position >= proxyStartRow && position < proxyEndRow) {
                 SharedConfig.ProxyInfo info = proxyList.get(position - proxyStartRow);
-                if (isOwnBypass(info)) {
-                    presentFragment(new NetworkPreferencesEntry());
-                    return;
-                }
                 if (!selectedItems.isEmpty()) {
                     listAdapter.toggleSelected(position);
                     return;
@@ -856,10 +847,6 @@ textView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
                 return;
             }
         }
-        if (isOwnBypass(SharedConfig.currentProxy)) {
-            setBypassEnabled(!useProxySettings);
-            return;
-        }
         useProxySettings = !useProxySettings;
         updateRows(true);
 
@@ -876,9 +863,7 @@ textView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
 
     private void bindToggles(ProxySettingsSheet25.TogglePairCell cell) {
-        cell.bind(useProxySettings, FGBypassConfig.enabled, this::toggleProxy, () -> {
-            if (!isFinished) setBypassEnabled(!FGBypassConfig.enabled);
-        });
+        cell.bind(useProxySettings, false, this::toggleProxy, null);
     }
 
     private void subscriptionsChanged() {
@@ -900,12 +885,7 @@ textView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
 
     private void selectProxy(SharedConfig.ProxyInfo info) {
         if (isFinished || !SharedConfig.proxyList.contains(info)) return;
-        if (isOwnBypass(info)) {
-            presentFragment(new NetworkPreferencesEntry());
-            return;
-        }
         if (!selectedItems.isEmpty()) listAdapter.clearSelected();
-        if (FGBypassConfig.enabled) FGBypassController.getInstance().setEnabled(false);
         useProxySettings = true;
         SharedPreferences.Editor editor = MessagesController.getGlobalMainSettings().edit();
         info.settings.toSharedPreferences(editor);
@@ -957,18 +937,6 @@ textView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             subscriptionServerOffset.put(source.id, limit);
             updateRows(true);
         });
-    }
-
-    private void setBypassEnabled(boolean enabled) {
-        FGBypassController.getInstance().setEnabled(enabled);
-        useProxySettings = MessagesController.getGlobalMainSettings().getBoolean("proxy_enabled", false) && !SharedConfig.proxyList.isEmpty();
-        updateRows(true);
-    }
-
-    private static boolean isOwnBypass(SharedConfig.ProxyInfo proxy) {
-        return proxy != null
-                && com.th3nekit.finegram.net.bypass.WsBypassCore.LOCAL_PROXY_HOST.equals(proxy.settings.getAddress())
-                && proxy.settings.getPort() == com.th3nekit.finegram.net.bypass.FGBypassConfig.localPort;
     }
 
     @Override

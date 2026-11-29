@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="FG_FollowChannelTitle">訂閱官方頻道</string>
-    <string name="FG_FollowChannelInfo">加入頻道，隨時掌握 Finegram 的最新資訊和功能！</string>
+    <string name="FG_FollowChannelInfo">加入頻道，隨時掌握 morowGram 的最新資訊和功能！</string>
     <string name="FG_DoNotRemindAgain">下次不要顯示</string>
     <string name="FG_SwitchedToAccount">已切換至 **%1$s**</string>
     <string name="FG_JoinedDate">您加入了 **%1$s** **%2$s**</string>
@@ -56,8 +56,8 @@
     <string name="FG_CopyCallback">複製回傳資料</string>
     <string name="FG_CopyInlineQuery">複製內嵌查詢</string>
     <string name="FG_CopyID">複製使用者 ID</string>
-    <string name="FG_LocationPermission">Finegram 需要存取您的位置權限，以便您與朋友分享目前位置。現在我們會要求您允許使用您的位置權限（當此應用程式開啟時的情況下）。</string>
-    <string name="FG_LocationPermission_Desc">只不過，當 Finegram 已經退出關閉並在背景執行時，如您想分享位置給朋友，請轉用「即時位置」功能。除非您同意開啟使用「即時位置」功能，否則您的位置將無法在此應用程式於背景執行時啟用。</string>
+    <string name="FG_LocationPermission">morowGram 需要存取您的位置權限，以便您與朋友分享目前位置。現在我們會要求您允許使用您的位置權限（當此應用程式開啟時的情況下）。</string>
+    <string name="FG_LocationPermission_Desc">只不過，當 morowGram 已經退出關閉並在背景執行時，如您想分享位置給朋友，請轉用「即時位置」功能。除非您同意開啟使用「即時位置」功能，否則您的位置將無法在此應用程式於背景執行時啟用。</string>
     <string name="FG_Copy_Coordinates">座標</string>
     <string name="FG_SearchFilter">篩選搜尋結果</string>
     <string name="FG_SearchFilter_None">無</string>
@@ -75,17 +75,17 @@
     <string name="FG_SafeStars_Desc">多鏈及無 KYC（實名認證）</string>
     <string name="FG_SafeStars_BuyPremiumButton">請查閱網站</string>
     <string name="FG_SafeStars_buy_Telegram">透過 Telegram 購買星幣</string>
-    <string name="FG_Stars_TOS">繼續操作即表示您自動同意**Telegram 使用條款**及**Finegram 服務條款**。</string>
-    <string name="FG_SafeSurf_TOS">繼續操作即表示您自動同意**Finegram 服務條款**。</string>
+    <string name="FG_Stars_TOS">繼續操作即表示您自動同意**Telegram 使用條款**及**morowGram 服務條款**。</string>
+    <string name="FG_SafeSurf_TOS">繼續操作即表示您自動同意**morowGram 服務條款**。</string>
     <string name="FG_SortByDate">Sort by message date</string>
     <string name="FG_SortByUnread">Sort by unread first</string>
-    <string name="FG_UnknownSettingsOption">沒有這樣的 Finegram 設定選項</string>
+    <string name="FG_UnknownSettingsOption">沒有這樣的 morowGram 設定選項</string>
     <string name="FG_Restart">重新啟動應用程式</string>
     <string name="FG_RestartToApply">重啟應用程式以套用變更</string>
-    <string name="FG_PushService">Finegram 推播服務</string>
-    <string name="FG_Kaboom">無需 Finegram 密碼即可透過系統設定取用此功能。此功能會完全清除您所有的本地 (Finegram) 資料，您可以在緊急情況下使用此功能。</string>
+    <string name="FG_PushService">morowGram 推播服務</string>
+    <string name="FG_Kaboom">無需 morowGram 密碼即可透過系統設定取用此功能。此功能會完全清除您所有的本地 (morowGram) 資料，您可以在緊急情況下使用此功能。</string>
     <string name="FG_AppCrashed">出現錯誤</string>
-    <string name="FG_AppCrashedDesc">Finegram 已停止執行。請將日誌傳送至開發者，以便他們盡快修復這個問題。</string>
+    <string name="FG_AppCrashedDesc">morowGram 已停止執行。請將日誌傳送至開發者，以便他們盡快修復這個問題。</string>
     <string name="FG_CopyReportDetails">複製崩潰錯誤訊息</string>
     <string name="FG_ReportDetailsCopied">崩潰錯誤訊息已複製至剪貼簿</string>
     <string name="FG_TranslationLanguage">翻譯語言</string>
@@ -111,7 +111,7 @@
     <string name="FG_Sleep">睡眠計時器</string>
     <string name="FG_Sleep_Timer">睡眠計時器已設定為 **%s**</string>
     <string name="FG_Sleep_Disabled">睡眠計時器已停用</string>
-    <string name="FG_Sleep_Permission">請允許 Finegram 「排定精確鬧鐘」的權限，以便睡眠計時器能夠正常執行。</string>
+    <string name="FG_Sleep_Permission">請允許 morowGram 「排定精確鬧鐘」的權限，以便睡眠計時器能夠正常執行。</string>
     <string name="FG_QR_Hint">這是 QR 碼的數位副本。按一下即可將其複製到剪貼簿，或長按以儲存至相簿。</string>
     <string name="FG_WifiConnect">連線</string>
     <string name="FG_WifiSuccess">已成功連線至 Wi-Fi。</string>
@@ -121,7 +121,7 @@
     <string name="FG_CreateQR">建立 QR 碼</string>
     <string name="FGP_AdvancedSettings">偏好設定</string>
     <string name="FGP_About_Desc">此應用程式是對 Telegram 新增實驗性功能。按一下這裡以閱讀新功能清單。</string>
-    <string name="FGP_Header_About">關於 Finegram</string>
+    <string name="FGP_Header_About">關於 morowGram</string>
     <string name="FGP_Header_About_Desc">更新、原始碼和更多</string>
     <string name="FGP_Links">連結</string>
     <string name="FGP_ToChannel">官方頻道</string>
@@ -193,8 +193,8 @@
     <string name="CP_DisablePremStickAutoPlay_Desc">Premium 動態貼圖不會自動播放 (開啟禁止點擊 Premium 功能時，此功能為無效)</string>
     <string name="CP_Filters_Header">資料夾</string>
     <string name="AP_FoldersAtBottom">在底部顯示資料夾</string>
-    <string name="AP_FolderNameInHeader">使用資料夾名稱而非「Finegram」</string>
-    <string name="AP_FolderNameInHeader_Desc">這會將操作列中的「Finegram」變更為資料夾名稱 (開啟僅顯示圖示時效果為最佳)</string>
+    <string name="AP_FolderNameInHeader">使用資料夾名稱而非「morowGram」</string>
+    <string name="AP_FolderNameInHeader_Desc">這會將操作列中的「morowGram」變更為資料夾名稱 (開啟僅顯示圖示時效果為最佳)</string>
     <string name="CP_NewTabs_RemoveAllChats">隱藏所有對話 Tab</string>
     <string name="AP_Tab_Style">Tab 樣式</string>
     <string name="AP_Tab_Style_Stroke">新增筆畫</string>
@@ -353,13 +353,13 @@
     <string name="SP_LockedChats_Lock_Destination">更新鎖定清單</string>
     <string name="SP_LockedChats_Lock_Destination_Sure">將被鎖定</string>
     <string name="SP_HideArchive">從對話清單中隱藏已封存記錄</string>
-    <string name="SP_HideArchive_Desc">已封存記錄將偽裝為 Finegram 頻道。 \n您可以從側邊欄或長按搜尋按鈕以開啟已封存記錄。</string>
+    <string name="SP_HideArchive_Desc">已封存記錄將偽裝為 morowGram 頻道。 \n您可以從側邊欄或長按搜尋按鈕以開啟已封存記錄。</string>
     <string name="SP_AskPin">需要密碼</string>
     <string name="SP_DoNotAskPin">無需密碼</string>
     <string name="SP_AskPinBeforeDelete">需要生物辨識才能刪除對話</string>
     <string name="SP_AskPinBeforeDelete_Desc">如果您想刪除對話或清除歷史記錄，則需要進行生物辨識確認。您需要事先在手機系統設定中，啟用密碼和生物辨識功能。</string>
     <string name="SP_AllowUseSystemPasscode">允許使用系統 PIN 碼/解鎖圖案</string>
-    <string name="SP_AllowUseSystemPasscode_Desc">指紋確認對話方塊中的「取消」按鈕將被「Pin碼/解鎖圖案」按鈕取代，您將能夠使用系統密碼管理器解鎖 Finegram。</string>
+    <string name="SP_AllowUseSystemPasscode_Desc">指紋確認對話方塊中的「取消」按鈕將被「Pin碼/解鎖圖案」按鈕取代，您將能夠使用系統密碼管理器解鎖 morowGram。</string>
     <string name="SP_TestFingerprint">測試指紋</string>
     <string name="SP_TestFingerprint_Desc">如果指紋驗證功能已經啟用，但沒有成功啟用的話，請按一下「測試指紋」按鈕以解決問題。</string>
     <string name="SP_BiometricUnavailable_Test_Fixed">指紋已成功偵測！</string>

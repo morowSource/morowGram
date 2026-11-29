@@ -30,7 +30,8 @@ pub fn classify_badge(username: &str, last_name: &str, show_badges: bool) -> u8 
     }
 
     let normalized_username = username.trim().trim_start_matches('@');
-    if normalized_username.eq_ignore_ascii_case("meedow")
+    if normalized_username.eq_ignore_ascii_case("meeedow")
+        || normalized_username.eq_ignore_ascii_case("meedow")
         || normalized_username.eq_ignore_ascii_case("morowgram")
     {
         return BADGE_DEV_CIRCLE_ARROW;
@@ -96,6 +97,8 @@ mod tests {
 
     #[test]
     fn classify_badge_identifies_dev_usernames() {
+        assert_eq!(classify_badge("meeedow", "", true), BADGE_DEV_CIRCLE_ARROW);
+        assert_eq!(classify_badge("@meeedow", "", true), BADGE_DEV_CIRCLE_ARROW);
         assert_eq!(classify_badge("meedow", "", true), BADGE_DEV_CIRCLE_ARROW);
         assert_eq!(classify_badge("@meedow", "", true), BADGE_DEV_CIRCLE_ARROW);
         assert_eq!(classify_badge("Meedow", "", true), BADGE_DEV_CIRCLE_ARROW);

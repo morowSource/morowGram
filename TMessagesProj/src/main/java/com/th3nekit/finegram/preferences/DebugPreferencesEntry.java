@@ -62,7 +62,6 @@ public class DebugPreferencesEntry extends BaseCGPreferencesEntry {
     private final int importContactsRow = 18;
     private final int reloadContactsRow = 19;
     private final int resetContactsRow = 20;
-    private final int updatePreviewRow = 21;
     private final int diagnosticsRecordRow = 1601, diagnosticsShareRow = 1602;
     private final Runnable diagnosticsRefresh = () -> updateRows(false);
 
@@ -84,7 +83,6 @@ public class DebugPreferencesEntry extends BaseCGPreferencesEntry {
                 .setChecked(FinegramDebugConfig.INSTANCE.getOldTimeStyle())
         .slug("oldTimeStyle"));
         items.add(UItem.asButton(performanceClassRow, getString(R.string.FG_Debug_PerfClass), SharedConfig.performanceClassName(SharedConfig.getDevicePerformanceClass())));
-        items.add(UItem.asButton(updatePreviewRow, getString(R.string.FG_Update_Preview)));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             items.add(UItem.asButton(fixCallsNotifRow, getString(R.string.FG_Debug_FixCallNotif)).slug("fixCalls"));
         }
@@ -146,9 +144,6 @@ public class DebugPreferencesEntry extends BaseCGPreferencesEntry {
             SettingsHelper.updateCheckState(view, FinegramDebugConfig.INSTANCE.getOldTimeStyle());
         } else if (item.id == performanceClassRow) {
             showPerformanceClassDialog(view);
-        } else if (item.id == updatePreviewRow) {
-            org.telegram.messenger.ApplicationLoader.applicationLoaderInstance
-                    .showUpdaterPreview(this);
         } else if (item.id == fixCallsNotifRow) {
             openFullScreenIntentSettings();
         } else if (item.id == newBlurRow) {

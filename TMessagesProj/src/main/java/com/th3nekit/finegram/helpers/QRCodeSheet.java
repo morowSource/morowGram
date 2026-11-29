@@ -76,6 +76,9 @@ import java.util.regex.Matcher;
 import com.th3nekit.finegram.chats.helpers.ChatsHelper;
 import com.th3nekit.finegram.core.FinegramLogger;
 
+import lol.morow.gram.config.MorowConfig;
+import lol.morow.gram.rust.MorowRustBridge;
+
 public class QRCodeSheet extends BottomSheetWithRecyclerListView {
 
     private static final String AUTH_TOKEN_PREFIX = "tg://login?token=";
@@ -247,7 +250,10 @@ public class QRCodeSheet extends BottomSheetWithRecyclerListView {
             int selectorColor = Theme.multAlpha(getThemedColor(Theme.key_windowBackgroundWhiteGrayText), Theme.isCurrentThemeDark() ? 0.2f : 0.15f);
             textView.setBackground(Theme.createSelectorDrawable(selectorColor, 7, dp(8)));
             textView.setOnClickListener(view -> {
-                if (AndroidUtilities.addToClipboard(finalActionText)) {
+                String textToCopy = textType == TEXT_TYPE_LINK && MorowConfig.INSTANCE.getStripUtmOnCopy()
+                        ? MorowRustBridge.stripTrackingParams(finalActionText)
+                        : finalActionText;
+                if (AndroidUtilities.addToClipboard(textToCopy)) {
                     showCopyBulletin(true);
                 }
             });

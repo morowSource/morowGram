@@ -1717,12 +1717,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         }
         MediaDataController.getInstance(currentAccount).loadStickersByEmojiOrName(AndroidUtilities.STICKERS_PLACEHOLDER_PACK_NAME, false, true);
 
-        final int bypassAccount = currentAccount;
-        AndroidUtilities.runOnUIThread(() ->
-                com.th3nekit.finegram.net.bypass.WsRelayAuth.prefetchAsync(bypassAccount), 3500);
-        AndroidUtilities.runOnUIThread(() ->
-                com.th3nekit.finegram.net.bypass.voip.VoipRelayAuth.prefetchAsync(bypassAccount), 5000);
-
         needFinishActivity(afterSignup, res.setup_password_required, res.otherwise_relogin_days);
     }
 

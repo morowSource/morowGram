@@ -98,6 +98,13 @@ dependencies {
     implementation files('libs/fghook-core.aar')
     implementation files('libs/libbox.aar')
     implementation 'org.lsposed.hiddenapibypass:hiddenapibypass:6.1'
+    implementation 'com.exteragram.hook.thirdparty:lsplant:6.4-extera.8'
+    implementation 'com.linkedin.dexmaker:dexmaker:2.28.6'
+    implementation 'org.mvel:mvel2:2.5.4.Final'
+    implementation 'io.github.immat0x1:simplifiles:0.1.6'
+    implementation 'androidx.room:room-runtime:2.8.5'
+    implementation 'androidx.room:room-ktx:2.8.5'
+    implementation 'com.alphacephei:vosk-android:0.3.75'
     implementation 'com.google.android.gms:play-services-maps:20.0.0'
     implementation 'org.osmdroid:osmdroid-android:6.1.20'
     implementation 'com.google.android.recaptcha:recaptcha:18.7.1'
@@ -139,7 +146,6 @@ dependencies {
     api platform('com.google.firebase:firebase-bom:34.19.0')
     implementation 'com.google.firebase:firebase-messaging'
     implementation "com.google.firebase:firebase-pnv"
-    implementation 'com.google.firebase:firebase-appindexing:20.0.0'
 
     implementation "io.noties.markwon:core:4.6.2"
     implementation "io.noties.markwon:ext-strikethrough:4.6.2"
@@ -189,6 +195,7 @@ android {
         res.srcDirs = [
                 'src/main/res',
                 'src/main/res-solar',
+                'src/main/res-remix',
                 'src/main/res-tabs',
                 'src/main/res-payments',
                 'src/main/res-finegram'
@@ -203,12 +210,12 @@ android {
     }
 
     defaultConfig {
-        minSdkVersion 24
-        targetSdkVersion 36
+        minSdkVersion 26
+        targetSdkVersion 35
 
         ndk {
             //noinspection ChromeOsAbiSupport
-            abiFilters 'arm64-v8a', 'armeabi-v7a'
+            abiFilters 'arm64-v8a'
         }
 
         vectorDrawables.generatedDensities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi']
@@ -218,7 +225,7 @@ android {
         externalNativeBuild {
             cmake {
                 version '3.22.1'
-                arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-23'
+                arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-26'
                 targets 'tmessages.49'
             }
         }
@@ -228,14 +235,24 @@ android {
         if (privateFile.exists()) {
             privateProps.load(new FileInputStream(privateFile))
         }
-        buildConfigField "int", "TELEGRAM_API_ID", (privateProps.getProperty("TELEGRAM_API_ID") ?: "0")
-        buildConfigField "String", "TELEGRAM_API_HASH", "\"" + (privateProps.getProperty("TELEGRAM_API_HASH") ?: "") + "\""
+        def apiIdRaw = System.getenv('TELEGRAM_API_ID')
+                ?: (project.findProperty('TELEGRAM_API_ID')?.toString()
+                ?: privateProps.getProperty('TELEGRAM_API_ID', ''))
+        def apiHashRaw = System.getenv('TELEGRAM_API_HASH')
+                ?: (project.findProperty('TELEGRAM_API_HASH')?.toString()
+                ?: privateProps.getProperty('TELEGRAM_API_HASH', ''))
+        def apiIdInt = (apiIdRaw != null && apiIdRaw.trim().isInteger()) ? apiIdRaw.trim() : "0"
+        def apiHashStr = apiHashRaw != null ? apiHashRaw.trim() : ""
 
-        def finegramVersion = project.getProperty("APP_VERSION_NAME_FINEGRAM")
+        buildConfigField "int", "TELEGRAM_API_ID", apiIdInt
+        buildConfigField "String", "TELEGRAM_API_HASH", "\"" + apiHashStr + "\""
+
+        def morowVersion = project.findProperty("APP_VERSION_NAME_MOROW") ?: project.getProperty("APP_VERSION_NAME_FINEGRAM")
         def sourceCodeVersion = project.getProperty("APP_VERSION_CODE_SOURCE")
         def currentCodeVersion = project.getProperty("APP_VERSION_CODE")
 
-        buildConfigField "String", "BUILD_VERSION_STRING_FINEGRAM", "\"${finegramVersion}\""
+        buildConfigField "String", "BUILD_VERSION_STRING_FINEGRAM", "\"${morowVersion}\""
+        buildConfigField "String", "BUILD_VERSION_STRING_MOROW", "\"${morowVersion}\""
         buildConfigField "String", "BUILD_SOURCE_CODE_VERSION", "\"${sourceCodeVersion}\""
         buildConfigField "String", "BUILD_CODE_VERSION", "\"${currentCodeVersion}\""
         buildConfigField "String", "GIT_COMMIT_HASH", "\"${getGitHash()}\""
@@ -306,9 +323,10 @@ tasks.matching { it.name.startsWith("generate") && it.name.contains("Python") }.
 chaquopy {
     defaultConfig {
         version = "3.11"
-        def buildPythonPath = System.getenv("FINEGRAM_BUILD_PYTHON")
+        def buildPythonPath = System.getenv("MOROWGRAM_BUILD_PYTHON") ?: System.getenv("FINEGRAM_BUILD_PYTHON")
         if (!buildPythonPath) {
             buildPythonPath = [
+                    "D:/build-tools/python311/tools/python.exe",
                     "/usr/bin/python3.11",
                     "/usr/local/bin/python3.11"
             ].find { file(it).exists() }
@@ -374,7 +392,25 @@ task checkVisibility {
     }
 }
 
+tasks.register("buildMorowRustCore") {
+    group = "morowgram"
+    description = "Builds libmorow_core.so for arm64-v8a via cargo-ndk."
+    doLast {
+        def rustDir = rootProject.file("rust-core")
+        if (rustDir.exists()) {
+            def cargoExe = System.getenv("CARGO_HOME") ? "${System.getenv("CARGO_HOME")}/bin/cargo" : "cargo"
+            exec {
+                workingDir rustDir
+                commandLine cargoExe, "ndk", "-t", "arm64-v8a", "-P", "26",
+                        "-o", file("src/main/jniLibs").absolutePath,
+                        "build", "--release"
+            }
+        }
+    }
+}
+
 preBuild.dependsOn checkVisibility
+preBuild.dependsOn buildMorowRustCore
 
 
 tasks.withType(JavaCompile).configureEach {

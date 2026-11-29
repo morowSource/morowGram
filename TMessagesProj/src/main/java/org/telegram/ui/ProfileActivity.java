@@ -12046,6 +12046,27 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     nameTextView.setRightDrawable(null);
                     nameTextViewRightDrawableContentDescription = null;
                 }
+                if (user != null) {
+                    lol.morow.gram.badges.MorowBadgeManager.BadgeKind badgeKind = lol.morow.gram.badges.MorowBadgeManager.getBadgeKind(user);
+                    if (badgeKind != lol.morow.gram.badges.MorowBadgeManager.BadgeKind.NONE) {
+                        lol.morow.gram.badges.MorowBadgeDrawable badgeDrawable = new lol.morow.gram.badges.MorowBadgeDrawable(badgeKind);
+                        final String badgeMsg = lol.morow.gram.badges.MorowBadgeManager.getBadgeClickMessage(user);
+                        View.OnClickListener clickListener = badgeMsg != null ? v -> {
+                            BulletinFactory.of(ProfileActivity.this).createSimpleBulletin(R.raw.info, badgeMsg).show();
+                        } : null;
+                        if (nameTextView.getRightDrawable2() == null) {
+                            nameTextView.setRightDrawable2(badgeDrawable);
+                            if (clickListener != null) {
+                                nameTextView.setRightDrawable2OnClick(clickListener);
+                            }
+                        } else if (nameTextView.getRightDrawable() == null) {
+                            nameTextView.setRightDrawable(badgeDrawable);
+                            if (clickListener != null) {
+                                nameTextView.setRightDrawableOnClick(clickListener);
+                            }
+                        }
+                    }
+                }
 
                 if (leftIcon == null && currentEncryptedChat == null && user.bot_verification_icon != 0) {
                     nameTextView.setLeftDrawableOutside(true);
@@ -12336,12 +12357,26 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 } else {
                     nameTextView.setRightDrawable(null);
                 }
-                if (chat.id == Constants.FG_Channel || chat.id == Constants.FG_APKs) {
-                    nameTextView.setRightDrawable(getEmojiStatusDrawable(Constants.FG_EMOJI_ID, false, true, 18, 0));
-                    nameTextView.setRightDrawableOutside(true);
-                } else if (chat.id == Constants.FG_Support || chat.id == Constants.FG_Beta) {
-                    nameTextView.setRightDrawable(getEmojiStatusDrawable(Constants.FG_EMOJI_ID_BRA, false, true, 18, 0));
-                    nameTextView.setRightDrawableOutside(true);
+                if (chat != null) {
+                    lol.morow.gram.badges.MorowBadgeManager.BadgeKind badgeKind = lol.morow.gram.badges.MorowBadgeManager.getBadgeKind(chat);
+                    if (badgeKind != lol.morow.gram.badges.MorowBadgeManager.BadgeKind.NONE) {
+                        lol.morow.gram.badges.MorowBadgeDrawable badgeDrawable = new lol.morow.gram.badges.MorowBadgeDrawable(badgeKind);
+                        final String badgeMsg = lol.morow.gram.badges.MorowBadgeManager.getBadgeClickMessage(chat);
+                        View.OnClickListener clickListener = badgeMsg != null ? v -> {
+                            BulletinFactory.of(ProfileActivity.this).createSimpleBulletin(R.raw.info, badgeMsg).show();
+                        } : null;
+                        if (nameTextView.getRightDrawable2() == null) {
+                            nameTextView.setRightDrawable2(badgeDrawable);
+                            if (clickListener != null) {
+                                nameTextView.setRightDrawable2OnClick(clickListener);
+                            }
+                        } else if (nameTextView.getRightDrawable() == null) {
+                            nameTextView.setRightDrawable(badgeDrawable);
+                            if (clickListener != null) {
+                                nameTextView.setRightDrawableOnClick(clickListener);
+                            }
+                        }
+                    }
                 }
                 if (chat.bot_verification_icon != 0) {
                     nameTextView.setLeftDrawableOutside(true);

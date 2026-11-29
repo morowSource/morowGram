@@ -689,6 +689,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
 
     private boolean drawVerified;
     private boolean drawBotVerified;
+    private lol.morow.gram.badges.MorowBadgeDrawable morowBadgeDrawable;
     private boolean drawPremium;
     private final View emojiStatusView;
     private final AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable emojiStatus;
@@ -1503,6 +1504,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
 
         drawNameLock = false;
         drawVerified = false;
+        morowBadgeDrawable = null;
         drawBotVerified = false;
         drawPremium = false;
         drawForwardIcon = false;
@@ -1738,6 +1740,12 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                         botVerification.set(dialogBotVerificationIcon, false);
                     }
                 }
+            }
+
+            org.telegram.tgnet.TLObject badgeTarget = user != null ? user : chat;
+            lol.morow.gram.badges.MorowBadgeManager.BadgeKind badgeKind = lol.morow.gram.badges.MorowBadgeManager.getBadgeKind(badgeTarget);
+            if (badgeKind != lol.morow.gram.badges.MorowBadgeManager.BadgeKind.NONE) {
+                morowBadgeDrawable = new lol.morow.gram.badges.MorowBadgeDrawable(badgeKind);
             }
 
             int lastDate = lastMessageDate;
@@ -2599,6 +2607,14 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             }
         } else if (drawScam != 0) {
             int w = dp(6) + (drawScam == 1 ? Theme.dialogs_scamDrawable : Theme.dialogs_fakeDrawable).getIntrinsicWidth();
+            nameWidth -= w;
+            nameAdditionalsForChannelSubscriber += w;
+            if (LocaleController.isRTL) {
+                nameLeft += w;
+            }
+        }
+        if (morowBadgeDrawable != null) {
+            int w = dp(6) + morowBadgeDrawable.getIntrinsicWidth();
             nameWidth -= w;
             nameAdditionalsForChannelSubscriber += w;
             if (LocaleController.isRTL) {
@@ -4818,6 +4834,21 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 }
                 setDrawableBounds((drawScam == 1 ? Theme.dialogs_scamDrawable : Theme.dialogs_fakeDrawable), nameMuteLeft, y);
                 (drawScam == 1 ? Theme.dialogs_scamDrawable : Theme.dialogs_fakeDrawable).draw(canvas);
+            }
+            if (morowBadgeDrawable != null && !isIdentityTransitionHidden()) {
+                float y = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 13.5f : 16.5f);
+                if (isIosChatList()) {
+                    y += dp(5);
+                }
+                if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {
+                    y -= dp(9);
+                }
+                int badgeX = nameMuteLeft;
+                if (drawVerified || drawPremium || drawScam != 0) {
+                    badgeX += dp(22);
+                }
+                setDrawableBounds(morowBadgeDrawable, badgeX, y);
+                morowBadgeDrawable.draw(canvas);
             }
 
             if (drawReorder || reorderIconProgress != 0) {

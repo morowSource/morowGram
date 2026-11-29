@@ -858,17 +858,6 @@ public class ConnectionsManager extends BaseController {
             WebProxyConnectionTester.getInstance().checkProxy(settings, requestTimeDelegate, this::checkWebProxyInternal);
             return 0;
         }
-        if (com.th3nekit.finegram.net.bypass.WsBypassCore.ownsProxy(settings.getAddress(), settings.getPort())) {
-            com.th3nekit.finegram.net.bypass.WsBypassCore.getInstance().measurePing(getCurrentDatacenterId(), time -> {
-                if (time > 0) {
-                    requestTimeDelegate.run(time);
-                } else {
-                    AndroidUtilities.runOnUIThread(() -> native_checkProxy(currentAccount, settings.getAddress(), settings.getPort(),
-                            settings.getUser(), settings.getPassword(), settings.getSecret(), requestTimeDelegate));
-                }
-            });
-            return 0;
-        }
         if (settings.getType() == ProxySettings.Type.OUTBOUND) {
             org.telegram.proxy.OutboundProxyConnectionTester.getInstance().checkProxy(settings,
                     requestTimeDelegate, (localPort, delegate) -> {

@@ -15,7 +15,7 @@
     <string name="FG_Subscription_IdentityLean">Указать существующий ID</string>
     <string name="FG_Subscription_IdentityOwn">Автоматический ID устройства</string>
     <string name="FG_Subscription_IdentityNoneInfo">Для подписок без привязки к устройству.</string>
-    <string name="FG_Subscription_IdentityLeanInfo">Вставьте ID, который уже используется в другом приложении на этом телефоне. Провайдер получит тот же идентификатор. Если ID взят из Lean, выберите ниже User-Agent «Lean»: с другим сервер посчитает Finegram ещё одним устройством.</string>
+    <string name="FG_Subscription_IdentityLeanInfo">Вставьте ID, который уже используется в другом приложении на этом телефоне. Провайдер получит тот же идентификатор. Если ID взят из Lean, выберите ниже User-Agent «Lean»: с другим сервер посчитает morowGram ещё одним устройством.</string>
     <string name="FG_Subscription_IdentityOwnInfo">Автоматический ID этого приложения. Провайдер может учесть его как новое устройство.</string>
     <string name="FG_Subscription_LeanHwid">ID устройства (HWID)</string>
     <string name="FG_Subscription_Servers">Серверы</string>

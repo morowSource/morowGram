@@ -152,14 +152,13 @@ public class PluginsPreferencesEntry extends BaseCGPreferencesEntry {
                 final String update = FGPluginUpdates.knownUpdate(plugin.getId());
                 final boolean crashed = FGPluginsController.INSTANCE.suspectedOfCrash().contains(plugin.getId());
                 final int slow = slowPlugins.getOrDefault(plugin.getId(), 0);
-                final boolean clash = FGPluginsController.blockedByBypass(plugin.getId());
                 final FGPluginCell.Factory.Data data = new FGPluginCell.Factory.Data(
                         plugin.getId(), plugin.getName(),
                         subtitle(plugin.getDescription(), plugin.getVersion(), plugin.getAuthor(), false,
-                                update, crashed, slow, clash, FGBundledPlugins.isBundled(plugin.getId())),
+                                update, crashed, slow, FGBundledPlugins.isBundled(plugin.getId())),
                         plugin.getIcon(), plugin.getEnabled(), () -> togglePython(plugin));
-                if (clash || crashed) {
-                    data.badge = getString(clash ? R.string.FG_Plugins_BadgeConflict : R.string.FG_Plugins_BadgeCrash);
+                if (crashed) {
+                    data.badge = getString(R.string.FG_Plugins_BadgeCrash);
                     data.badgeAlert = true;
                 } else if (!update.isEmpty()) {
                     data.badge = getString(R.string.FG_Plugins_BadgeUpdate);
@@ -303,15 +302,12 @@ public class PluginsPreferencesEntry extends BaseCGPreferencesEntry {
     }
 
     private CharSequence subtitle(String description, String version, String author) {
-        return subtitle(description, version, author, true, "", false, 0, false, false);
+        return subtitle(description, version, author, true, "", false, 0, false);
     }
 
     private CharSequence subtitle(String description, String version, String author, boolean dex,
-                                  String update, boolean crashed, int slowestMs, boolean bypassClash,
+                                  String update, boolean crashed, int slowestMs,
                                   boolean bundled) {
-        if (bypassClash) {
-            return getString(R.string.FG_Plugins_BypassClash_Short);
-        }
         if (crashed) {
             return getString(R.string.FG_Plugins_Crashed);
         }
@@ -428,9 +424,7 @@ public class PluginsPreferencesEntry extends BaseCGPreferencesEntry {
                 if (turningOn && !enabled) {
                     com.th3nekit.finegram.plugins.FGPluginSecurity.reviewOrFail(this, plugin,
                             () -> togglePython(plugin), () -> BulletinFactory.of(this).createErrorBulletin(
-                            FGPluginsController.blockedByBypass(plugin.getId())
-                                    ? getString(R.string.FG_Plugins_BypassClash)
-                                    : formatString(R.string.FG_Plugins_Failed, plugin.getName())).show());
+                            formatString(R.string.FG_Plugins_Failed, plugin.getName())).show());
                 }
 
                 updateRows(false);

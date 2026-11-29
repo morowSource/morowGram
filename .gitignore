@@ -15,6 +15,7 @@ TMessagesProj/afat/
 TMessagesProj_AppStandalone/afat/
 TMessagesProj/jni/ffmpeg/build_android
 *.jks
+automate/
 *.keystore
 google-services.json
 actions-runner
@@ -25,3 +26,17 @@ __pycache__/
 
 .kotlin/
 wheels/
+
+# morowGram secrets, keystores, and build outputs
+private.properties
+*.jks
+automate/
+*.keystore
+dist/
+rust-core/target/
+_finegram_beta_donor/
+TMessagesProj/gradle/
+TMessagesProj/jni/td/
+TMessagesProj/jni/third_party/boringssl/
+Tools/maven/
+

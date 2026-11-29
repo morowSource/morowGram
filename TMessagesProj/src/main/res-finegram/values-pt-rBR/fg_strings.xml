@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="FG_FollowChannelTitle">Subscrever o canal oficial</string>
-    <string name="FG_FollowChannelInfo">Entre no canal para ficar por dentro de todas as novidades e recursos do Finegram!</string>
+    <string name="FG_FollowChannelInfo">Entre no canal para ficar por dentro de todas as novidades e recursos do morowGram!</string>
     <string name="FG_DoNotRemindAgain">Não voltar a lembrar</string>
     <string name="FG_SwitchedToAccount">Mudou para **%1$s**</string>
     <string name="FG_JoinedDate">Entrou em **%1$s** **%2$s**</string>
@@ -56,8 +56,8 @@
     <string name="FG_CopyCallback">Copiar dados de retorno de chamada</string>
     <string name="FG_CopyInlineQuery">Copiar Consulta Inline</string>
     <string name="FG_CopyID">Copiar o ID do Usuário</string>
-    <string name="FG_LocationPermission">O Finegram precisa acessar sua localização para que você possa compartilhá-la com seus amigos. Agora você será solicitado a permitir que sua localização seja usada (enquanto o aplicativo estiver aberto).</string>
-    <string name="FG_LocationPermission_Desc">No entanto, se você deseja que sua localização esteja disponível para seus amigos, enquanto Finegram está fechado e em segundo plano, vá para o recurso \"Localização em tempo real\". Até você concordar em usar o recurso de Localização tempo real, sua localização não estará disponível em segundo plano.</string>
+    <string name="FG_LocationPermission">O morowGram precisa acessar sua localização para que você possa compartilhá-la com seus amigos. Agora você será solicitado a permitir que sua localização seja usada (enquanto o aplicativo estiver aberto).</string>
+    <string name="FG_LocationPermission_Desc">No entanto, se você deseja que sua localização esteja disponível para seus amigos, enquanto morowGram está fechado e em segundo plano, vá para o recurso \"Localização em tempo real\". Até você concordar em usar o recurso de Localização tempo real, sua localização não estará disponível em segundo plano.</string>
     <string name="FG_Copy_Coordinates">Coordenadas</string>
     <string name="FG_SearchFilter">Filtrar resultados de pesquisa</string>
     <string name="FG_SearchFilter_None">Nenhum</string>
@@ -75,19 +75,19 @@
     <string name="FG_SafeStars_Desc">Multi-cadeia &amp; sem KYC</string>
     <string name="FG_SafeStars_BuyPremiumButton">Consulte no site</string>
     <string name="FG_SafeStars_buy_Telegram">Compre estrelas via Telegram</string>
-    <string name="FG_Stars_TOS">Ao prosseguir, você concorda automaticamente com os **Termos e Condições do Telegram** e os **Termos de Serviço do Finegram**.</string>
-    <string name="FG_SafeSurf_TOS">Ao prosseguir, você concorda automaticamente com os **Termos de Serviço da Finegram**.</string>
+    <string name="FG_Stars_TOS">Ao prosseguir, você concorda automaticamente com os **Termos e Condições do Telegram** e os **Termos de Serviço do morowGram**.</string>
+    <string name="FG_SafeSurf_TOS">Ao prosseguir, você concorda automaticamente com os **Termos de Serviço da morowGram**.</string>
     <string name="FG_SortByDate">Classificar por data da mensagem</string>
     <string name="FG_SortByUnread">Classificar primeiro por não lidos</string>
-    <string name="FG_UnknownSettingsOption">Essa opção de Configurações Finegram não existe.</string>
+    <string name="FG_UnknownSettingsOption">Essa opção de Configurações morowGram não existe.</string>
     <string name="FG_Restart">Reiniciar aplicação</string>
     <string name="FG_RestartToApply">Reiniciar para aplicar alterações</string>
-    <string name="FG_PushService">Serviço de Notificações do Finegram.</string>
-    <string name="FG_Kaboom">Este recurso pode ser acessado sem a senha do Finegram, através de 
+    <string name="FG_PushService">Serviço de Notificações do morowGram.</string>
+    <string name="FG_Kaboom">Este recurso pode ser acessado sem a senha do morowGram, através de 
 as configurações do sistema. Esta característica apaga completamente todas as suas 
-(Finegram\'s) dados. Pode ser utilizado em situações de emergência.</string>
+(morowGram\'s) dados. Pode ser utilizado em situações de emergência.</string>
     <string name="FG_AppCrashed">Algo correu mal</string>
-    <string name="FG_AppCrashedDesc">Finegram parou de funcionar. Por favor envie os registros para os desenvolvedores pra eles corrigir esse bug o mais breve possível.</string>
+    <string name="FG_AppCrashedDesc">morowGram parou de funcionar. Por favor envie os registros para os desenvolvedores pra eles corrigir esse bug o mais breve possível.</string>
     <string name="FG_CopyReportDetails">Copiar Detalhes do Relatório</string>
     <string name="FG_ReportDetailsCopied">Detalhes de falhas copiados para o Clipboard.</string>
     <string name="FG_TranslationLanguage">Idioma de tradução</string>
@@ -113,7 +113,7 @@ as configurações do sistema. Esta característica apaga completamente todas as
     <string name="FG_Sleep">Temporizador de sono</string>
     <string name="FG_Sleep_Timer">Temporizador de sono está definido para **%s**</string>
     <string name="FG_Sleep_Disabled">Temporizador de sono está desativado</string>
-    <string name="FG_Sleep_Permission">Por favor permita o Finegram para agendar alarmes exatos para que o temporizador de sono possa funcionar corretamente.</string>
+    <string name="FG_Sleep_Permission">Por favor permita o morowGram para agendar alarmes exatos para que o temporizador de sono possa funcionar corretamente.</string>
     <string name="FG_QR_Hint">Esta é uma cópia digital do código QR. Toque para copiá-lo para a área de transferência ou pressione e segure para salvá-lo na sua galeria.</string>
     <string name="FG_WifiConnect">Conectar</string>
     <string name="FG_WifiSuccess">Conexão Wi-Fi estabelecida com sucesso.</string>
@@ -121,9 +121,9 @@ as configurações do sistema. Esta característica apaga completamente todas as
     <string name="FG_WifiDisabled">O Wi-Fi está desativado.</string>
     <string name="FG_AreYouSureToLogin">Tem certeza de que deseja entrar nesta conta em outro dispositivo?</string>
     <string name="FG_CreateQR">Criar Código QR</string>
-    <string name="FGP_AdvancedSettings">Preferências do Finegram</string>
+    <string name="FGP_AdvancedSettings">Preferências do morowGram</string>
     <string name="FGP_About_Desc">Uma ‘app’ Telegram experimental modificado. Toque aqui para ler a lista de funções.</string>
-    <string name="FGP_Header_About">Sobre Finegram</string>
+    <string name="FGP_Header_About">Sobre morowGram</string>
     <string name="FGP_Header_About_Desc">Atualizações, código-fonte e muito mais</string>
     <string name="FGP_Links">Ligações</string>
     <string name="FGP_ToChannel">Canal oficial</string>
@@ -194,8 +194,8 @@ as configurações do sistema. Esta característica apaga completamente todas as
     <string name="CP_DisablePremStickAutoPlay_Desc">A animação de autocolantes premium não será reproduzida automaticamente (a funcionalidade não funcionará se desativar os toques nos autocolantes premium)</string>
     <string name="CP_Filters_Header">Pastas</string>
     <string name="AP_FoldersAtBottom">Exibir pastas na parte inferior</string>
-    <string name="AP_FolderNameInHeader">Nome da pasta em vez de \"Finegram\"</string>
-    <string name="AP_FolderNameInHeader_Desc">Isso vai mudar \"Finegram\" na barra de ações para o nome da sua pasta (útil se tem apenas ícones ao invés de nome das pastas)</string>
+    <string name="AP_FolderNameInHeader">Nome da pasta em vez de \"morowGram\"</string>
+    <string name="AP_FolderNameInHeader_Desc">Isso vai mudar \"morowGram\" na barra de ações para o nome da sua pasta (útil se tem apenas ícones ao invés de nome das pastas)</string>
     <string name="CP_NewTabs_RemoveAllChats">Esconder o separador \"Todos os chats\"</string>
     <string name="AP_Tab_Style">Estilo de pestaña</string>
     <string name="AP_Tab_Style_Stroke">Adicionar traço</string>
@@ -352,13 +352,13 @@ Se uma correspondência for encontrada dentro do link, toda a mensagem será aut
     <string name="SP_LockedChats_Lock_Destination">para atualizar a lista de bloqueados</string>
     <string name="SP_LockedChats_Lock_Destination_Sure">será bloqueado</string>
     <string name="SP_HideArchive">Ocultar arquivos da lista de chats</string>
-    <string name="SP_HideArchive_Desc">O arquivo será mascarado como canal Finegram. \nVocê poderá abrir o arquivo da gaveta ou tocar longamente no botão de pesquisa.</string>
+    <string name="SP_HideArchive_Desc">O arquivo será mascarado como canal morowGram. \nVocê poderá abrir o arquivo da gaveta ou tocar longamente no botão de pesquisa.</string>
     <string name="SP_AskPin">Exigir senha</string>
     <string name="SP_DoNotAskPin">Não exigir senha</string>
     <string name="SP_AskPinBeforeDelete">Exigir a biometria para excluir chats</string>
     <string name="SP_AskPinBeforeDelete_Desc">Se você quiser excluir um chat ou limpar o histórico, a confirmação biométrica será necessária. Senha e confirmação biométrica no sistema precisam ser habilitadas.</string>
     <string name="SP_AllowUseSystemPasscode">Permitir o uso do PIN/Padrão do sistema</string>
-    <string name="SP_AllowUseSystemPasscode_Desc">Botão de \"cancelar\" no diálogo de confirmação de impressão digital vai ser substituído pelo botão de \"PIN/Padrão\" e vai poder usar a senha do seu sistema para desbloquear o Finegram.</string>
+    <string name="SP_AllowUseSystemPasscode_Desc">Botão de \"cancelar\" no diálogo de confirmação de impressão digital vai ser substituído pelo botão de \"PIN/Padrão\" e vai poder usar a senha do seu sistema para desbloquear o morowGram.</string>
     <string name="SP_TestFingerprint">Testar biometria</string>
     <string name="SP_TestFingerprint_Desc">Se a autenticação por impressão digital já estiver ativada e você não visualizar os recursos, tente pressionar o botão \"Testar impressão digital\" para resolver o problema.</string>
     <string name="SP_BiometricUnavailable_Test_Fixed">A impressão digital foi detectada com sucesso!</string>

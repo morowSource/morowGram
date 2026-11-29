@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="FG_AppName" translatable="false">Finegram</string>
+    <string name="FG_AppName" translatable="false">morowGram</string>
     <string name="FG_FollowChannelTitle">Subscribe to the official channel</string>
-    <string name="FG_FollowChannelInfo">Finegram news and updates in the official channel.</string>
+    <string name="FG_FollowChannelInfo">morowGram news and updates in the official channel.</string>
     <string name="FG_DoNotRemindAgain">Don\'t remind again</string>
 
     <string name="FG_SwitchedToAccount">Switched to **%1$s**</string>
@@ -22,7 +22,7 @@
     <string name="FG_DidNotGetTheCode">If you didn\'t get the code on another device or you don\'t have Telegram logged in on another device, please use the official Telegram app to receive the code.\n\nTelegram has **disabled the ability to log in with SMS** on third-party apps. Users logging into third-party apps are only able to receive login codes via Telegram.\n\nWe cannot help you with this, if you have any issues with logging in, please contact Telegram Support.</string>
     <string name="FG_ChangePhoneNumber">Telegram has **disabled the ability to change phone number** on third-party apps. Users are only able to change phone number via Telegram.</string>
 
-    <string name="FG_AddAccountWarning">Using 5 or more accounts simultaneously may cause instability, especially on low-end devices (including potential launch crashes).\n\nProceed at your own risk. **Finegram is not responsible** for any lost access to your accounts.</string>
+    <string name="FG_AddAccountWarning">Using 5 or more accounts simultaneously may cause instability, especially on low-end devices (including potential launch crashes).\n\nProceed at your own risk. **morowGram is not responsible** for any lost access to your accounts.</string>
 
     <string name="FG_LastSeenNow">last seen just now</string>
 
@@ -79,7 +79,7 @@
     <string name="FG_CopyInlineQuery">Copy Inline Query</string>
     <string name="FG_CopyID">Copy User ID</string>
 
-    <string name="FG_LocationPermission">Finegram needs access to your location so you can share it with your friends. You will now be asked to allow your location to be used (while the app is open).</string>
+    <string name="FG_LocationPermission">morowGram needs access to your location so you can share it with your friends. You will now be asked to allow your location to be used (while the app is open).</string>
     <string name="FG_LocationPermission_Desc">Start sharing your live location in a chat to keep sharing it in the background.</string>
     <string name="FG_Copy_Coordinates">Coordinates</string>
 
@@ -100,19 +100,19 @@
     <string name="FG_SafeStars_Desc">Multi-chain &amp; No KYC</string>
     <string name="FG_SafeStars_BuyPremiumButton">Check on the website</string>
     <string name="FG_SafeStars_buy_Telegram">Buy Stars via Telegram</string>
-    <string name="FG_Stars_TOS">By proceeding, you automatically agree to the **Telegram Terms and Conditions** and the **Finegram Terms of Service**.</string>
-    <string name="FG_SafeSurf_TOS">By proceeding, you automatically agree to the **Finegram Terms of Service**.</string>
+    <string name="FG_Stars_TOS">By proceeding, you automatically agree to the **Telegram Terms and Conditions** and the **morowGram Terms of Service**.</string>
+    <string name="FG_SafeSurf_TOS">By proceeding, you automatically agree to the **morowGram Terms of Service**.</string>
 
     <string name="FG_SortByDate">Sort by message date</string>
     <string name="FG_SortByUnread">Sort by unread first</string>
 
-    <string name="FG_UnknownSettingsOption">There is no such Finegram Settings option.</string>
+    <string name="FG_UnknownSettingsOption">There is no such morowGram Settings option.</string>
     <string name="FG_Restart">Restart app</string>
     <string name="FG_RestartToApply">Restart app to apply changes</string>
-    <string name="FG_PushService">Finegram Push Service.</string>
-    <string name="FG_Kaboom">This feature can be accessed without the Finegram password, through the system settings. \n\nThis feature **completely erases all your local (Finegram\'s) data**. It can be used in emergency situations.</string>
+    <string name="FG_PushService">morowGram Push Service.</string>
+    <string name="FG_Kaboom">This feature can be accessed without the morowGram password, through the system settings. \n\nThis feature **completely erases all your local (morowGram\'s) data**. It can be used in emergency situations.</string>
     <string name="FG_AppCrashed">Something went wrong</string>
-    <string name="FG_AppCrashedDesc">Finegram stopped with an error. Send the log to the developer.</string>
+    <string name="FG_AppCrashedDesc">morowGram stopped with an error. Send the log to the developer.</string>
     <string name="FG_CopyReportDetails">Copy Report Details</string>
     <string name="FG_ReportDetailsCopied">Report details copied to clipboard.</string>
     <string name="FG_TranslationLanguage">Translation Language</string>
@@ -140,7 +140,7 @@
     <string name="FG_Sleep">Sleep timer</string>
     <string name="FG_Sleep_Timer">Sleep timer is set to **%s**</string>
     <string name="FG_Sleep_Disabled">Sleep timer is disabled</string>
-    <string name="FG_Sleep_Permission">Please allow Finegram to schedule exact alarms so that the sleep timer can work properly.</string>
+    <string name="FG_Sleep_Permission">Please allow morowGram to schedule exact alarms so that the sleep timer can work properly.</string>
 
     <string name="FG_QR_Hint">Tap to copy the code. Touch and hold to save it to the gallery.</string>
     <string name="FG_WifiConnect">Connect</string>
@@ -150,9 +150,9 @@
     <string name="FG_AreYouSureToLogin">Are you sure you want to log in to this account on another device?</string>
     <string name="FG_CreateQR">Create QR Code</string>
 
-    <string name="FGP_AdvancedSettings">Finegram Preferences</string>
+    <string name="FGP_AdvancedSettings">morowGram Settings</string>
     <string name="FGP_About_Desc">A modification of Telegram for Android. Tap to see the list of features.</string>
-    <string name="FGP_Header_About">About Finegram</string>
+    <string name="FGP_Header_About">About morowGram</string>
     <string name="FGP_Header_About_Desc">Updates, source code and credits</string>
     <string name="FGP_Links">Links</string>
     <string name="FGP_ToChannel">News &amp; Updates</string>
@@ -230,14 +230,14 @@
     <string name="FG_Ink_CapsuleLocked">Opens %1$s, in %2$s</string>
     <string name="FG_Ink_CapsuleOpened">opened %1$s</string>
     <string name="FG_Ink_HelloIncoming">Your contact sent a key for invisible ink. To turn it on, send yours: hold the send button and pick «Invisible ink», or just reply with any message.</string>
-    <string name="FG_Ink_HelloOutgoing">Key sent. Waiting for your contact\'s key: it arrives when they reply from Finegram.</string>
+    <string name="FG_Ink_HelloOutgoing">Key sent. Waiting for your contact\'s key: it arrives when they reply from morowGram.</string>
     <string name="FG_Ink_HelloReady">Keys exchanged. Hold the send button to write a hidden message.</string>
-    <string name="FG_Ink_Propose">🔐 Let\'s write with invisible ink in Finegram</string>
-    <string name="FG_Ink_Setting_Desc">Hidden messages and time capsules in private chats. Only a contact with Finegram sees them, keys travel quietly inside ordinary messages.</string>
-    <string name="FG_Ink_NoKey">Only a contact who uses Finegram can read a hidden message. First we send them your key: it goes as a normal message, and their Finegram quietly answers with its own key.</string>
+    <string name="FG_Ink_Propose">🔐 Let\'s write with invisible ink in morowGram</string>
+    <string name="FG_Ink_Setting_Desc">Hidden messages and time capsules in private chats. Only a contact with morowGram sees them, keys travel quietly inside ordinary messages.</string>
+    <string name="FG_Ink_NoKey">Only a contact who uses morowGram can read a hidden message. First we send them your key: it goes as a normal message, and their morowGram quietly answers with its own key.</string>
     <string name="FG_Ink_SendKey">Send key</string>
     <string name="FG_Ink_Failed">Could not encrypt the message</string>
-    <string name="FG_Ink_Desc">Everyone sees the top text. Only your contact sees the bottom one: in Finegram it appears from under the particles.</string>
+    <string name="FG_Ink_Desc">Everyone sees the top text. Only your contact sees the bottom one: in morowGram it appears from under the particles.</string>
     <string name="FG_Ink_CapsuleDesc">Your contact sees the capsule right away but can open it only on the chosen day.</string>
     <string name="FG_Ink_Code">Security code: %1$s</string>
     <string name="FG_Ink_Cover">Everyone sees</string>
@@ -252,9 +252,9 @@
     <string name="FG_Ink_Left">%1$d characters left</string>
     <string name="FG_Ink_PastDate">Pick a date in the future</string>
     <string name="FG_Ink_PeerSent">Your contact already sent their key. Send yours and you can both write hidden messages.</string>
-    <string name="FG_Ink_WaitPeer">Your key is already sent. Hidden messages start working once your contact replies from Finegram with theirs.</string>
+    <string name="FG_Ink_WaitPeer">Your key is already sent. Hidden messages start working once your contact replies from morowGram with theirs.</string>
     <string name="FG_Ink_ResendKey">Send the key again</string>
-    <string name="FG_Ink_ProposeReply">🔐 My key for Finegram invisible ink</string>
+    <string name="FG_Ink_ProposeReply">🔐 My key for morowGram invisible ink</string>
     <string name="CP_CustomizeMessage">Customize a message</string>
     <string name="CP_ReplyBackground">Background in replies</string>
     <string name="CP_ReplyCustomColors">Custom colors in replies and links preview</string>
@@ -614,7 +614,7 @@
     <string name="FG_Plugins_LogEmpty">Nothing logged yet</string>
     <string name="FG_Plugins_AskAuthor">Ask the author</string>
     <string name="FG_Plugins_ReportCopied">Report copied. Send it to the plugin author.</string>
-    <string name="FG_Plugins_ReportHeader">Plugin \"%1$s\" %2$s does not start in Finegram. Please add support.</string>
+    <string name="FG_Plugins_ReportHeader">Plugin \"%1$s\" %2$s does not start in morowGram. Please add support.</string>
     <string name="FG_Plugins_Bundled">bundled</string>
     <string name="FG_Plugins_Bundled_Hint">This plugin is included with the app and cannot be removed.</string>
     <string name="FG_Credits">Credits</string>
@@ -696,7 +696,7 @@
     <string name="FG_RoundWatermark_Desc">Add a small watermark in the corner of video messages.</string>
     <string name="FG_RoundBitrate_Desc">A higher bitrate improves recording quality and increases file size.</string>
     <string name="FG_LocalPremiumEmojis">Premium emoji without Premium</string>
-    <string name="FG_LocalPremiumEmojis_Desc">Send emoji as a tg://emoji link. Finegram displays it as emoji; other clients may display the link.</string>
+    <string name="FG_LocalPremiumEmojis_Desc">Send emoji as a tg://emoji link. morowGram displays it as emoji; other clients may display the link.</string>
     <string name="FG_Bypass_Status_Failed">Could not connect</string>
     <string name="FG_Bypass_Status_Vpn">Paused: VPN is on</string>
     <string name="FG_Bypass_OpenProxy">Proxy settings</string>
@@ -713,9 +713,9 @@
     <string name="FG_Bypass_Route_Tgws">Flowseal</string>
     <string name="FG_Bypass_Route_Relay">Our server</string>
     <string name="FG_Bypass_Route_Mixed">Mixed</string>
-    <string name="FG_Bypass_Route_Mixed_Desc">Files are downloaded and uploaded through Flowseal, messages and everything else go through the Finegram server in the Netherlands. If one route is unavailable, the other one is used.</string>
-    <string name="FG_Bypass_Route_Tgws_Desc">The tg-ws-proxy servers through Cloudflare. Finegram servers are used if the connection is unavailable.</string>
-    <string name="FG_Bypass_Route_Relay_Desc">A Finegram server in the selected location. The tg-ws-proxy servers are used if the connection is unavailable.</string>
+    <string name="FG_Bypass_Route_Mixed_Desc">Files are downloaded and uploaded through Flowseal, messages and everything else go through the morowGram server in the Netherlands. If one route is unavailable, the other one is used.</string>
+    <string name="FG_Bypass_Route_Tgws_Desc">The tg-ws-proxy servers through Cloudflare. morowGram servers are used if the connection is unavailable.</string>
+    <string name="FG_Bypass_Route_Relay_Desc">A morowGram server in the selected location. The tg-ws-proxy servers are used if the connection is unavailable.</string>
     <string name="FG_Plugins_InstallConfirm">Install</string>
     <string name="FG_MessageMenuBehaviour">Behaviour</string>
     <string name="FG_MessageMenuUnifiedScroll">Keep menu size</string>
@@ -814,7 +814,7 @@
     <string name="FG_Debug_GifAsVideo">Play GIFs as video</string>
     <string name="FG_Debug_HideVideoProgress">Hide the watch mark on video</string>
     <string name="FG_Debug_HideVideoProgress_Desc">Hide the playback position indicator on video previews.</string>
-    <string name="FG_Debug_OwnMark">* Finegram feature.</string>
+    <string name="FG_Debug_OwnMark">* morowGram feature.</string>
     <string name="FG_Debug_Desc">Technical switches and build details.</string>
     <string name="FG_Store">Store</string>
     <string name="FG_Store_Desc">Plugins and icon packs from the project server</string>
@@ -852,7 +852,7 @@
     <string name="FG_Store_Source">Catalogue from %1$s</string>
     <string name="FG_Store_Unverified">Not verified</string>
     <string name="FG_Store_Mismatch">The file does not match the catalogue</string>
-    <string name="FG_Store_NeedsApp">Needs Finegram %1$s</string>
+    <string name="FG_Store_NeedsApp">Needs morowGram %1$s</string>
     <string name="FG_Store_Featured">Worth a look</string>
     <string name="FG_Store_Total">%1$d in total</string>
     <string name="FG_Store_Installing">Installing</string>
@@ -929,7 +929,7 @@ Add it to the proxy list?</string>
     <string name="FG_Shadowban_Desc">Hide messages from selected users and mute their notifications.</string>
     <string name="FG_Shadowban_Add">Hide this person</string>
     <string name="FG_Shadowban_Remove">Stop hiding</string>
-    <string name="FG_Shadowban_Added">Hidden, messages will keep arriving quietly. The list is in Finegram → Anonymity → Hidden people.</string>
+    <string name="FG_Shadowban_Added">Hidden, messages will keep arriving quietly. The list is in morowGram → Anonymity → Hidden people.</string>
     <string name="FG_Shadowban_Removed">No longer hidden</string>
     <string name="FG_Shadowban_Empty">Nobody is hidden</string>
     <string name="FG_Shadowban_Dialog">Hide the chat</string>
@@ -951,7 +951,7 @@ Add it to the proxy list?</string>
     <string name="FG_Ghost_Exception_Removed">Ghost mode applies here again</string>
     <string name="FG_Off">Off</string>
     <string name="FG_Unlock">Client-side limits</string>
-    <string name="FG_Anonymity_Hint">Some features apply only in Finegram and do not change data on Telegram servers.</string>
+    <string name="FG_Anonymity_Hint">Some features apply only in morowGram and do not change data on Telegram servers.</string>
     <string name="FG_Ghost_What">What stops going out</string>
     <string name="FG_Ghost_Exceptions">Exceptions</string>
     <string name="FG_Ghost_Exceptions_Hint">Add a user to exceptions from the chat menu. Ghost mode does not apply to them.</string>
@@ -1051,7 +1051,7 @@ Add it to the proxy list?</string>
     <string name="FG_RoundDoubleTapSwitch">Double tap to switch camera</string>
     <string name="FG_Diagnostics">Diagnostics</string>
     <string name="FG_Diagnostics_Record">Send camera reports</string>
-    <string name="FG_Diagnostics_Record_Desc">Automatically send camera diagnostics to Finegram. You can turn this off at any time.</string>
+    <string name="FG_Diagnostics_Record_Desc">Automatically send camera diagnostics to morowGram. You can turn this off at any time.</string>
     <string name="FG_Diagnostics_Share">Send camera report now</string>
     <string name="FG_Diagnostics_Desc">Unsent reports are deleted after 48 hours. The server keeps them for up to 7 days.</string>
     <string name="FG_Diagnostics_Preparing">Collecting diagnostics…</string>
@@ -1059,14 +1059,14 @@ Add it to the proxy list?</string>
     <string name="FG_Diagnostics_Telegram">Send in Telegram</string>
     <string name="FG_Diagnostics_SystemShare">Share via another app</string>
     <string name="FG_Diagnostics_ShareError">Could not open sharing. Try again or choose another sharing method.</string>
-    <string name="FG_Diagnostics_ManualConfirm">Automatic reports are off. Send one camera report to the Finegram server? Automatic sending will stay off.</string>
-    <string name="FG_Diagnostics_Queued">The report is queued. Finegram will upload it in the background when a connection is available.</string>
+    <string name="FG_Diagnostics_ManualConfirm">Automatic reports are off. Send one camera report to the morowGram server? Automatic sending will stay off.</string>
+    <string name="FG_Diagnostics_Queued">The report is queued. morowGram will upload it in the background when a connection is available.</string>
     <string name="FG_Diagnostics_NoticeTitle">Camera error reports are on</string>
-    <string name="FG_Diagnostics_Notice">In this version we\'re collecting data on how the camera works and where it fails, so camera error reports are turned on by default.\n\nWith the next update, collection stops on its own. You can also turn it off now or anytime later in Finegram Settings → About Finegram → Diagnostics.</string>
+    <string name="FG_Diagnostics_Notice">In this version we\'re collecting data on how the camera works and where it fails, so camera error reports are turned on by default.\n\nWith the next update, collection stops on its own. You can also turn it off now or anytime later in morowGram Settings → About morowGram → Diagnostics.</string>
     <string name="FG_Diagnostics_Disable">Disable sending</string>
     <string name="FG_Diagnostics_Understood">Got it</string>
     <string name="FG_Diagnostics_PrivacyTitle">Just the error, nothing personal</string>
-    <string name="FG_Diagnostics_Privacy">Reports go to the Finegram server and include only what helps fix the camera: the error and camera event log, your phone model, Android version and camera settings. Your account, phone number, chats, messages and contacts are not sent, and neither are photos, videos or sound.</string>
+    <string name="FG_Diagnostics_Privacy">Reports go to the morowGram server and include only what helps fix the camera: the error and camera event log, your phone model, Android version and camera settings. Your account, phone number, chats, messages and contacts are not sent, and neither are photos, videos or sound.</string>
     <string name="FG_Diagnostics_Disabled">Camera reports are off</string>
     <string name="FG_MapSourceGoogle">Google</string>
     <string name="FG_MapSource2Gis">2GIS</string>
@@ -1124,7 +1124,7 @@ Add it to the proxy list?</string>
     <string name="FG_Wrapped_IntroWord">Your</string>
     <string name="FG_Wrapped_TapToStart">Tap to start</string>
     <string name="FG_Backup_NoFiles">No backup files found</string>
-    <string name="FG_Backup_NoFilesInfo">Finegram settings backups you save or receive will appear here.</string>
+    <string name="FG_Backup_NoFilesInfo">morowGram settings backups you save or receive will appear here.</string>
     <string name="FG_Wrapped_W_Messages">message|messages|messages</string>
     <string name="FG_Wrapped_W_ChatsIn">chat|chats|chats</string>
     <string name="FG_Wrapped_W_Pages">page|pages|pages</string>
@@ -1176,7 +1176,7 @@ Add it to the proxy list?</string>
     <string name="FG_Player_Progress_None">Hidden</string>
     <string name="FG_Player_Equalizer">Equalizer</string>
     <string name="FG_Player_Equalizer_Desc">Bars on the artwork bounce to the beat while the track plays.</string>
-    <string name="FG_Player_Preview_Title">Finegram</string>
+    <string name="FG_Player_Preview_Title">morowGram</string>
     <string name="FG_Player_Preview_Artist">This is how the player looks</string>
     <string name="FG_Player_Profile_Hint">Changes apply to music cards in all profiles. The Telegram card uses the standard layout.</string>
     <string name="FG_GlassSolidStroke">Solid glass outline</string>
@@ -1198,7 +1198,7 @@ Add it to the proxy list?</string>
     <string name="FG_EditSideButton_Desc">Shows a round button to the left of your messages that can still be edited. Tapping it opens editing right away.</string>
     <string name="FG_BotWidgets">Bot games in messages</string>
     <string name="FG_BotWidgets_Desc">Run the interactive games and widgets that new bots put right inside messages. Off by default: a vulnerability was found in this Telegram engine, so turn it on only for bots you trust.</string>
-    <string name="FG_BotWidgets_Off">Bot game is off in Finegram settings</string>
+    <string name="FG_BotWidgets_Off">Bot game is off in morowGram settings</string>
     <string name="FG_PeekOnlineAuto">Refresh online status</string>
     <string name="FG_PeekOnlineAuto_Desc">Refresh every 15 seconds while the status window is open.</string>
     <string name="FG_PeekOnline_NoAccount">Add another account to check the status without changing your current account’s privacy settings.</string>

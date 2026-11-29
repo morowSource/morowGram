@@ -35,26 +35,6 @@ object Extra {
 
     const val SMS_HASH = ""
 
-    val FILE_NAME_HASH = arrayOf("")
-    val GITLAB_RAW_URL_HASH = arrayOf("")
-
-    val FILE_NAME_MARKETPLACE_HASH = arrayOf("")
-    val GITLAB_RAW_URL_MARKETPLACE_HASH = arrayOf("")
-
-    val FILE_NAME_BLOCKED_HASH = arrayOf("")
-    val GITLAB_RAW_URL_BLOCKED_HASH = arrayOf("")
-
-    val FILE_NAME_BADGE_COLORS_HASH = arrayOf("")
-    val GITLAB_RAW_URL_BADGE_COLORS_HASH = arrayOf("")
-
-    val FILE_NAME_TON_RATE_HASH = arrayOf("dG9u", "X3Vz", "ZHRf", "cmF0", "ZS5q", "c29u")
-    val TON_RATE_URL_HASH = arrayOf(
-        "aHR0", "cHM6", "Ly9j", "ZG4u", "anNk", "ZWxp", "dnIu",
-        "bmV0", "L25w", "bS9A", "ZmF3", "YXph", "aG1l", "ZDAv",
-        "Y3Vy", "cmVu", "Y3kt", "YXBp", "QGxh", "dGVz", "dC92",
-        "MS9j", "dXJy", "ZW5j", "aWVz", "L3Rv", "bi5q", "c29u"
-    )
-
     fun getRegistrationDate(fragment: BaseFragment?, userID: Long, chatId: Long) {
         if (fragment == null) return
 

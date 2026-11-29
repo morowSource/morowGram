@@ -24,10 +24,10 @@
     <string name="SmsPremiumActivatedText">Telegram will now try to use your device to automatically send SMS codes in your country (**%s**).</string>
     <string name="SmsPremiumActivatedTextUnknown">Telegram will now try to use your device to automatically send SMS codes in your country.</string>
     <string name="SmsPremiumActivatedText2">Check **SMS Statistics** in the left-side menu to see how many SMS have been sent or change settings for this Program.</string>
-    <string name="SmsPermissionText">To join the **Premium for SMS** program, please allow Telegram to send out SMS from your device</string>
-    <string name="SmsPermissionTextSMSSettings">To join the **Premium for SMS** program, please allow Telegram to send out SMS from your device.\n\nTap Settings -> Permissions, and turn **SMS** on.</string>
-    <string name="SmsPermissionTextPhoneSettings">To join the **Premium for SMS** program, please allow Telegram to read phone SIM card info.\n\nTap Settings -> Permissions, and turn **Phone** permission on.</string>
-    <string name="SmsPermissionTextSMSPhoneSettings">To join the **Premium for SMS** program, please allow Telegram to send out SMS and read phone SIM card info.\n\nTap Settings -> Permissions, and turn **SMS** and **Phone** permissions on.</string>
+    <string name="SmsPermissionText">To join the **Premium for SMS** program, please allow morowGram to send out SMS from your device</string>
+    <string name="SmsPermissionTextSMSSettings">To join the **Premium for SMS** program, please allow morowGram to send out SMS from your device.\n\nTap Settings -> Permissions, and turn **SMS** on.</string>
+    <string name="SmsPermissionTextPhoneSettings">To join the **Premium for SMS** program, please allow morowGram to read phone SIM card info.\n\nTap Settings -> Permissions, and turn **Phone** permission on.</string>
+    <string name="SmsPermissionTextSMSPhoneSettings">To join the **Premium for SMS** program, please allow morowGram to send out SMS and read phone SIM card info.\n\nTap Settings -> Permissions, and turn **SMS** and **Phone** permissions on.</string>
 
     <string name="SmsStatusSending">%1$d of %2$d SMS Sent</string>
     <string name="SmsStatusSendingSubtitle_other">Only **%d** SMS left to send to received your **Telegram Premium** gift link.</string>
@@ -37,7 +37,7 @@
     <string name="SmsStatusNoSim">Insert a SIM card</string>
     <string name="SmsStatusNoSimSubtitle">To join this program, please insert a SIM card into the device to start sending SMS.</string>
     <string name="SmsStatusNoPermission">Access Required</string>
-    <string name="SmsStatusNoPermissionSubtitle">To join this program, please allow Telegram to send SMS in your phone\'s Settings.</string>
+    <string name="SmsStatusNoPermissionSubtitle">To join this program, please allow morowGram to send SMS in your phone\'s Settings.</string>
     <string name="SmsStatusDone">All %d SMS Sent!</string>
     <string name="SmsStatusDoneSubtitle">Telegram Premium gift-code is sent for you to activate.</string>
 

@@ -16,8 +16,6 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
 
-import com.th3nekit.finegram.net.bypass.FGBypassConfig;
-import com.th3nekit.finegram.net.bypass.WsBypassCore;
 import com.th3nekit.finegram.net.outbound.FGSubscriptionManager;
 import org.telegram.proxy.ProxySettings;
 
@@ -40,9 +38,6 @@ public final class ProxyController {
     public static String getDisplayName(SharedConfig.ProxyInfo info) {
         if (info == null) {
             return "";
-        }
-        if (isOwnBypass(info)) {
-            return LocaleController.getString(R.string.FG_Bypass);
         }
         final String custom = INSTANCE.getName(info);
         if (info.settings.getType() == ProxySettings.Type.OUTBOUND) {
@@ -77,9 +72,6 @@ public final class ProxyController {
         if (info == null) {
             return "";
         }
-        if (isOwnBypass(info)) {
-            return LocaleController.getString(R.string.FG_Bypass);
-        }
         if (info.settings.getType() == org.telegram.proxy.ProxySettings.Type.OUTBOUND) {
             String link = info.settings.getSecret();
             return link != null && link.regionMatches(true, 0, "vless://", 0, 8) ? "VLESS" : "Hysteria2";
@@ -104,11 +96,6 @@ public final class ProxyController {
         }
         SharedConfig.saveProxyList();
         return added != null ? added : info;
-    }
-
-    private static boolean isOwnBypass(SharedConfig.ProxyInfo info) {
-        return WsBypassCore.LOCAL_PROXY_HOST.equals(info.settings.getAddress())
-                && info.settings.getPort() == FGBypassConfig.localPort;
     }
 
     public ArrayList<SharedConfig.ProxyInfo> getProxyList() {

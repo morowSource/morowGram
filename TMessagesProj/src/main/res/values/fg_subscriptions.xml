@@ -15,7 +15,7 @@
     <string name="FG_Subscription_IdentityLean">Use an existing device ID</string>
     <string name="FG_Subscription_IdentityOwn">Automatic device ID</string>
     <string name="FG_Subscription_IdentityNoneInfo">For subscriptions without a device binding.</string>
-    <string name="FG_Subscription_IdentityLeanInfo">Paste the ID already used by another app on this phone. The provider will receive the same identifier. If the ID comes from Lean, pick the Lean User-Agent below: with any other one the server counts Finegram as another device.</string>
+    <string name="FG_Subscription_IdentityLeanInfo">Paste the ID already used by another app on this phone. The provider will receive the same identifier. If the ID comes from Lean, pick the Lean User-Agent below: with any other one the server counts morowGram as another device.</string>
     <string name="FG_Subscription_IdentityOwnInfo">An automatic ID for this app. Your provider may count it as a new device.</string>
     <string name="FG_Subscription_LeanHwid">Device ID (HWID)</string>
     <string name="FG_Subscription_Servers">Servers</string>

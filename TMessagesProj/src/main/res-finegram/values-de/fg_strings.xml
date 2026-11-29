@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="FG_FollowChannelTitle"> Abonnieren Sie den offiziellen Kanal</string>
-    <string name="FG_FollowChannelInfo">Treten Sie unserem Kanal bei, um über alle Neuigkeiten und Funktionen von Finegram auf dem Laufenden zu bleiben!</string>
+    <string name="FG_FollowChannelInfo">Treten Sie unserem Kanal bei, um über alle Neuigkeiten und Funktionen von morowGram auf dem Laufenden zu bleiben!</string>
     <string name="FG_DoNotRemindAgain">Nicht noch einmal daran erinnern</string>
     <string name="FG_RegistrationDate">**%1$s**, Registrierung bei Telegram: **%2$s**</string>
     <string name="FG_RegistrationDateNewer">Neuer als %s</string>
@@ -52,10 +52,10 @@
     <string name="FG_SearchFilter_MyMentions">Meine Erwähnungen</string>
     <string name="FG_Restart">App neu starten</string>
     <string name="FG_RestartToApply">Starten Sie die App neu, um die Änderungen zu übernehmen</string>
-    <string name="FG_PushService">Finegram Push-Service.</string>
-    <string name="FG_Kaboom">Auf diese Funktion kann über die Systemeinstellungen ohne das Finegram-Passwort zugegriffen werden. Diese Funktion löscht alle Ihre lokalen (Finegram-)Daten vollständig. Es kann in Notsituationen eingesetzt werden.</string>
+    <string name="FG_PushService">morowGram Push-Service.</string>
+    <string name="FG_Kaboom">Auf diese Funktion kann über die Systemeinstellungen ohne das morowGram-Passwort zugegriffen werden. Diese Funktion löscht alle Ihre lokalen (morowGram-)Daten vollständig. Es kann in Notsituationen eingesetzt werden.</string>
     <string name="FG_AppCrashed">Es ist ein Fehler aufgetreten</string>
-    <string name="FG_AppCrashedDesc">Finegram ist abgestürzt. Bitte senden Sie Protokolle an die Entwickler, damit sie das Problem beheben können..</string>
+    <string name="FG_AppCrashedDesc">morowGram ist abgestürzt. Bitte senden Sie Protokolle an die Entwickler, damit sie das Problem beheben können..</string>
     <string name="FG_CopyReportDetails">Berichtsdetails kopieren</string>
     <string name="FG_ReportDetailsCopied">Berichtsdetails wurden in die Zwischenablage kopiert.</string>
     <string name="FG_TranslationLanguage">Übersetzungssprache</string>
@@ -75,9 +75,9 @@
     <string name="FG_ProfileBackground">Profil-Hintergrund anwenden</string>
     <string name="FG_MessageContainsCustomReactions_one">Reaktionen enthalten benutzerdefinierte Emoji \naus %1$d Paket.</string>
     <string name="FG_MessageContainsCustomReactions_other">Reaktionen enthalten benutzerdefinierte Emoji \naus %1$d Paket.</string>
-    <string name="FGP_AdvancedSettings">Finegram-Einstellungen</string>
+    <string name="FGP_AdvancedSettings">morowGram-Einstellungen</string>
     <string name="FGP_About_Desc">Eine experimentelle Telegram-App-Modifikation. Tippen Sie hier, um die Liste der Funktionen der App zu lesen.</string>
-    <string name="FGP_Header_About">Über Finegram</string>
+    <string name="FGP_Header_About">Über morowGram</string>
     <string name="FGP_Header_About_Desc">Updates, Quellcode und mehr</string>
     <string name="FGP_Links">Links</string>
     <string name="FGP_ToChannel">Offizieller Kanal</string>
@@ -129,8 +129,8 @@
     <string name="CP_DisablePremStickAutoPlay">Deaktiviere Premium-Sticker Auto-Play</string>
     <string name="CP_DisablePremStickAutoPlay_Desc">Premium-Aufkleber-Animation wird nicht automatisch abgespielt (Funktion funktioniert nicht, wenn du Antippen auf Premium-Aufkleber deaktiviert hast)</string>
     <string name="CP_Filters_Header">Ordner</string>
-    <string name="AP_FolderNameInHeader">Ordnername anstatt \"Finegram\"</string>
-    <string name="AP_FolderNameInHeader_Desc">Dies ändert \"Finegram\" in der Aktionsleiste auf den Namen Ihres Ordners (nützlich, wenn Sie nur Symbole statt Ordnernamen haben)</string>
+    <string name="AP_FolderNameInHeader">Ordnername anstatt \"morowGram\"</string>
+    <string name="AP_FolderNameInHeader_Desc">Dies ändert \"morowGram\" in der Aktionsleiste auf den Namen Ihres Ordners (nützlich, wenn Sie nur Symbole statt Ordnernamen haben)</string>
     <string name="CP_NewTabs_RemoveAllChats">\"Alle Chat\"-Tab ausblenden</string>
     <string name="AP_Tab_Style">Tab style</string>
     <string name="AP_Tab_Style_Stroke">Add stroke</string>

@@ -164,16 +164,6 @@ object FGPluginsController {
         }
     }
 
-    private val BYPASS_CLASH_IDS = setOf("wsbypass", "ws_bypass", "greenpass")
-
-    @JvmStatic
-    fun clashesWithBypass(id: String): Boolean =
-        BYPASS_CLASH_IDS.contains(id.lowercase())
-
-    @JvmStatic
-    fun blockedByBypass(id: String): Boolean =
-        clashesWithBypass(id) && com.th3nekit.finegram.net.bypass.FGBypassConfig.enabled
-
     fun installed(): List<Plugin> {
         val root = pluginsRoot()
         val stamp = root.lastModified()
@@ -524,11 +514,6 @@ object FGPluginsController {
     private const val CRASH_STREAK_LIMIT = 2
 
     fun enable(plugin: Plugin): Boolean {
-
-        if (blockedByBypass(plugin.id)) {
-            FinegramLogger.d("FGPlugins") { "плагин ${plugin.id} не включён: занят встроенный обход" }
-            return false
-        }
 
         if (isRunning(plugin.id)) {
             setEnabled(plugin.id, true)

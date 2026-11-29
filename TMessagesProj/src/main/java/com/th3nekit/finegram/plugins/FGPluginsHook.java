@@ -221,11 +221,6 @@ public final class FGPluginsHook {
         if (current == null) {
             return;
         }
-        if (!started && FGPluginsController.blockedByBypass(id)) {
-            BulletinFactory.of(current).createSimpleBulletin(R.raw.info,
-                    getString(R.string.FG_Plugins_BypassClash)).show();
-            return;
-        }
         if (started) {
             BulletinFactory.of(current).createSimpleBulletin(
                     R.raw.done,

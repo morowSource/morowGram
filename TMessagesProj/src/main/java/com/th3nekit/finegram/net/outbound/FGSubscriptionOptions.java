@@ -57,7 +57,7 @@ public final class FGSubscriptionOptions {
             case HIDDIFY: return "Hiddify";
             case LEAN: return LEAN_AGENT;
             case CUSTOM: return customUserAgent;
-            default: return "Finegram/Subscription";
+            default: return "morowGram/Subscription";
         }
     }
 

@@ -109,17 +109,12 @@ object FinegramCoreConfig: CoroutineScope by CoroutineScope(
     var uploadSpeedBoost by sharedPreferences.boolean("EP_UploadSpeedBoost", false)
     var slowNetworkMode by sharedPreferences.boolean("EP_SlowNetworkMode", false)
 
-    var installBetas by sharedPreferences.boolean("FG_Install_Beta_Ver", isStandaloneBetaBuild())
-
     const val PLUGIN_UPDATES_MANUAL = 0
     const val PLUGIN_UPDATES_ASK = 1
     const val PLUGIN_UPDATES_SILENT = 2
     var pluginAutoUpdate by sharedPreferences.int("FG_PluginAutoUpdate", PLUGIN_UPDATES_SILENT)
 
     var storeSort by sharedPreferences.int("FG_StoreSort", 0)
-    var autoOTA by sharedPreferences.boolean("FG_Check_Auto_OTA", isStandaloneStableBuild() || isStandaloneBetaBuild() || isDevBuild())
-    var forceFound by sharedPreferences.boolean("FG_ForceFound", false)
-    var minFinegramVersion by sharedPreferences.string("FG_Min_Finegram_Version", "0")
 
     var sleepTimer by sharedPreferences.boolean("FG_Sleep_Timer", false)
 

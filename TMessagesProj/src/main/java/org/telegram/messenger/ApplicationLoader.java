@@ -201,9 +201,9 @@ public class ApplicationLoader extends Application {
             return;
         }
         applicationInited = true;
-        com.th3nekit.finegram.core.updater.FGUpdateDownload.initialize();
         com.th3nekit.finegram.core.crash.CameraLogUpload.initialize();
         NativeLoader.initNativeLibs(ApplicationLoader.applicationContext);
+        lol.morow.gram.rust.MorowRustBridge.nativeInit();
 
         try {
             LocaleController.getInstance();
@@ -265,39 +265,6 @@ public class ApplicationLoader extends Application {
         } catch (Throwable ignored) {
         }
 
-        try {
-            com.th3nekit.finegram.net.bypass.FGVpnDetector.start();
-        } catch (Throwable ignored) {
-        }
-        try {
-            com.th3nekit.finegram.net.bypass.FGBypassController.getInstance().ensureStartedSync();
-        } catch (Throwable ignored) {
-        }
-
-        com.th3nekit.finegram.net.bypass.FGBypassController.getInstance().scheduleStartupRetries();
-
-        try {
-            if (com.th3nekit.finegram.net.bypass.FGBypassConfig.enabled
-                    && com.th3nekit.finegram.net.bypass.FGBypassLocations.AUTO.equals(
-                            com.th3nekit.finegram.net.bypass.FGBypassLocations.selectedId())) {
-                AndroidUtilities.runOnUIThread(() ->
-                        com.th3nekit.finegram.net.bypass.FGBypassLocations.measureAll(null), 6000);
-            }
-        } catch (Throwable ignored) {
-        }
-
-        try {
-            if (com.th3nekit.finegram.net.bypass.FGBypassConfig.enabled) {
-                AndroidUtilities.runOnUIThread(() ->
-                        com.th3nekit.finegram.net.bypass.WsRelayAuth.prefetchAsync(UserConfig.selectedAccount), 4500);
-                if (com.th3nekit.finegram.net.bypass.voip.VoipBypassConfig.isVoipBypassEnabled()) {
-                    AndroidUtilities.runOnUIThread(() ->
-                            com.th3nekit.finegram.net.bypass.voip.VoipRelayAuth.prefetchAsync(UserConfig.selectedAccount), 4000);
-                }
-            }
-        } catch (Throwable ignored) {
-        }
-
         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
             UserConfig.getInstance(a).loadConfig();
             MessagesController.getInstance(a);
@@ -311,14 +278,6 @@ public class ApplicationLoader extends Application {
                 MessagesController.getInstance(a).putUser(user, true);
                 SendMessagesHelper.getInstance(a).checkUnsentMessages();
             }
-        }
-
-        try {
-            if (com.th3nekit.finegram.net.bypass.FGBypassController.getInstance().blockedByVpn()) {
-                com.th3nekit.finegram.net.bypass.ProxyApplier.suspendForVpn(
-                        com.th3nekit.finegram.net.bypass.WsBypassCore.LOCAL_PROXY_HOST);
-            }
-        } catch (Throwable ignored) {
         }
 
         ApplicationLoader app = (ApplicationLoader) ApplicationLoader.applicationContext;
@@ -810,8 +769,6 @@ public class ApplicationLoader extends Application {
     }
     private void initCG() {
         KaboomWidget.forceUpdateKaboomWidgets(applicationContext);
-
-        com.th3nekit.finegram.net.bypass.FGBypassWake.install(applicationContext);
 
         if (com.th3nekit.finegram.core.configs.FinegramCoreConfig.INSTANCE.getPluginAutoUpdate()
                 != com.th3nekit.finegram.core.configs.FinegramCoreConfig.PLUGIN_UPDATES_MANUAL) {

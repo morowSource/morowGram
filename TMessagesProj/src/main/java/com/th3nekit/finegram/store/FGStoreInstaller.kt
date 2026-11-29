@@ -97,13 +97,6 @@ object FGStoreInstaller {
         }
     }
 
-    fun interface BypassClash {
-        fun onClash(pluginName: String)
-    }
-
-    @JvmField
-    var onBypassClash: BypassClash? = null
-
     @JvmStatic
     fun installReady(item: FGStore.Item, file: File, done: Done?) {
         installPrepared(item, file, null, false, done)
@@ -121,18 +114,13 @@ object FGStoreInstaller {
         }
         Utilities.globalQueue.postRunnable {
             var ok = false
-            var blocked: String? = null
             try {
                 ok = when (item.kind) {
                     FGStore.Kind.PLUGIN -> {
                         val plugin = if (fingerprint == null) FGPluginsController.install(file)
                             else FGPluginsController.installReviewed(file, fingerprint, acceptsRisk)
                         if (plugin != null) {
-                            if (FGPluginsController.blockedByBypass(plugin.id)) {
-                                blocked = plugin.name
-                            } else {
-                                FGPluginsController.enable(plugin)
-                            }
+                            FGPluginsController.enable(plugin)
                         }
                         plugin != null
                     }
@@ -147,10 +135,6 @@ object FGStoreInstaller {
                 }
                 running.remove(item.id)
                 val result = ok
-                val blockedName = blocked
-                if (blockedName != null) {
-                    AndroidUtilities.runOnUIThread { onBypassClash?.onClash(blockedName) }
-                }
                 if (done != null) {
                     AndroidUtilities.runOnUIThread { done.onDone(result) }
                 }

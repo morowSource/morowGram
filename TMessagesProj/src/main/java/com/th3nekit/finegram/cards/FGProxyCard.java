@@ -135,11 +135,6 @@ public class FGProxyCard extends FGCard implements NotificationCenter.Notificati
             setText(LocaleController.getString(R.string.MenuProxyConnecting), true);
             startLoading();
             connected = false;
-        } else if (bypassWorking()) {
-            setIcon(R.drawable.pill_proxy);
-            setText(LocaleController.getString(R.string.MenuProxyConnecting), true);
-            startLoading();
-            connected = false;
         } else {
             setIcon(R.drawable.pill_proxy_off);
             setText(LocaleController.getString(R.string.Proxy), true);
@@ -161,19 +156,10 @@ public class FGProxyCard extends FGCard implements NotificationCenter.Notificati
                 return ping + " ms";
             }
             return LocaleController.getString(R.string.MenuProxyConnected);
-        } else if (enabled || bypassWorking()) {
+        } else if (enabled) {
             return LocaleController.getString(R.string.MenuProxyConnecting);
         }
         return null;
-    }
-
-    private static boolean bypassWorking() {
-        try {
-            return com.th3nekit.finegram.net.bypass.FGBypassConfig.enabled
-                    && com.th3nekit.finegram.net.bypass.FGBypassController.getInstance().isRunning();
-        } catch (Throwable ignored) {
-            return false;
-        }
     }
 
     private void kickProxyCheck(SharedConfig.ProxyInfo proxy) {

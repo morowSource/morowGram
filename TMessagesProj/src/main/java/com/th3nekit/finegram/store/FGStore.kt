@@ -199,7 +199,7 @@ object FGStore {
         connection.connectTimeout = CONNECT_TIMEOUT_MS
         connection.readTimeout = READ_TIMEOUT_MS
         connection.instanceFollowRedirects = true
-        connection.setRequestProperty("User-Agent", "Finegram")
+        connection.setRequestProperty("User-Agent", "morowGram")
         try {
             connection.connect()
             if (connection.responseCode !in 200..299) {

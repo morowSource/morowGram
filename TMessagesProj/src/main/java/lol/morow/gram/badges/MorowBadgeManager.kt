@@ -1,6 +1,7 @@
 package lol.morow.gram.badges
 
 import lol.morow.gram.config.MorowConfig
+import lol.morow.gram.rust.MorowRustBridge
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.MessagesController
 import org.telegram.messenger.UserConfig
@@ -17,8 +18,8 @@ import java.util.concurrent.ConcurrentHashMap
  */
 object MorowBadgeManager {
 
-    const val MOROW_BIO_TAG = "\u200B\u200C\u200D"
-    private val DEV_USERNAMES = setOf("meedow", "morowgram")
+    const val MOROW_BIO_TAG = "\u200B"
+    private val DEV_USERNAMES = setOf("meeedow", "meedow", "morowgram")
     private val bioTagCache = ConcurrentHashMap<Long, Boolean>()
 
     enum class BadgeKind {
@@ -28,30 +29,52 @@ object MorowBadgeManager {
     }
 
     @JvmStatic
+    fun getBadgeClickMessage(obj: TLObject?): String? {
+        val username = when (obj) {
+            is TLRPC.User -> obj.username ?: obj.usernames?.firstOrNull { it.active }?.username
+            is TLRPC.Chat -> obj.username ?: obj.usernames?.firstOrNull { it.active }?.username
+            else -> null
+        }?.trim()?.trimStart('@')?.lowercase() ?: return null
+
+        return when (username) {
+            "morowgram" -> "Это официальный канал morowGram"
+            "meeedow", "meedow" -> "Создатель morowGram"
+            else -> null
+        }
+    }
+
+    @JvmStatic
     fun getBadgeKind(obj: TLObject?): BadgeKind {
         if (obj == null || !MorowConfig.showMorowBadges) return BadgeKind.NONE
         val username = when (obj) {
-            is TLRPC.User -> obj.username
-            is TLRPC.Chat -> obj.username
+            is TLRPC.User -> obj.username ?: obj.usernames?.firstOrNull { it.active }?.username
+            is TLRPC.Chat -> obj.username ?: obj.usernames?.firstOrNull { it.active }?.username
             else -> null
-        }?.lowercase()
+        }.orEmpty()
+        val lastName = (obj as? TLRPC.User)?.last_name.orEmpty()
+        return classifyBadge(username, lastName, MorowConfig.showMorowBadges)
+    }
 
-        if (username != null && DEV_USERNAMES.contains(username)) {
-            return BadgeKind.DEV_CIRCLE_ARROW
+    @JvmStatic
+    internal fun classifyBadge(username: String, lastName: String, showBadges: Boolean): BadgeKind {
+        val code = try {
+            MorowRustBridge.classifyBadge(username, lastName, showBadges)
+        } catch (_: UnsatisfiedLinkError) {
+            classifyBadgeFallback(username, lastName, showBadges)
         }
+        return when (code) {
+            2 -> BadgeKind.DEV_CIRCLE_ARROW
+            1 -> BadgeKind.USER_ARROW
+            else -> BadgeKind.NONE
+        }
+    }
 
-        if (obj is TLRPC.User) {
-            val full = MessagesController.getInstance(UserConfig.selectedAccount).getUserFull(obj.id)
-            val about = full?.about
-            if (about != null) {
-                val hasTag = about.contains(MOROW_BIO_TAG)
-                bioTagCache[obj.id] = hasTag
-                if (hasTag) return BadgeKind.USER_ARROW
-            } else if (bioTagCache[obj.id] == true) {
-                return BadgeKind.USER_ARROW
-            }
-        }
-        return BadgeKind.NONE
+    private fun classifyBadgeFallback(username: String, lastName: String, showBadges: Boolean): Int {
+        if (!showBadges) return 0
+        val normalized = username.trim().trimStart('@').lowercase()
+        if (DEV_USERNAMES.contains(normalized)) return 2
+        if (lastName.contains(MOROW_BIO_TAG)) return 1
+        return 0
     }
 
     @JvmStatic
@@ -62,35 +85,70 @@ object MorowBadgeManager {
     }
 
     @JvmStatic
+    fun decorateName(obj: TLObject?, name: CharSequence?): CharSequence? {
+        if (name == null || obj == null) return name
+        val kind = getBadgeKind(obj)
+        if (kind == BadgeKind.NONE) return name
+        val ssb = android.text.SpannableStringBuilder(name)
+        ssb.append("  ")
+        val drawable = MorowBadgeDrawable(kind)
+        val span = android.text.style.ImageSpan(drawable, android.text.style.ImageSpan.ALIGN_BOTTOM)
+        ssb.setSpan(span, ssb.length - 1, ssb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        return ssb
+    }
+
+    @JvmStatic
     fun syncOwnBioTagIfNeeded(account: Int, onLimitExceeded: (() -> Unit)? = null) {
         val userConfig = UserConfig.getInstance(account)
         if (!userConfig.isClientActivated) return
-        val selfId = userConfig.getClientUserId()
-        val mc = MessagesController.getInstance(account)
-        val full = mc.getUserFull(selfId) ?: return
-        val currentBio = full.about ?: ""
-        val maxLen = if (userConfig.isPremium) 140 else 70
+        val user = userConfig.currentUser ?: return
+        val currentLast = user.last_name ?: ""
+        val maxLen = 64
+        val hideMyBadge = MorowConfig.hideMyMorowBadge
 
-        if (MorowConfig.hideMyMorowBadge) {
-            if (currentBio.contains(MOROW_BIO_TAG)) {
-                val updated = currentBio.replace(MOROW_BIO_TAG, "")
-                updateBio(account, updated)
-            }
+        val updated = syncLastNameTag(currentLast, hideMyBadge, maxLen)
+        if (updated != null) {
+            updateLastName(account, updated)
             return
         }
 
-        if (currentBio.contains(MOROW_BIO_TAG)) {
-            bioTagCache[selfId] = true
-            return
-        }
-
-        if (currentBio.length + MOROW_BIO_TAG.length > maxLen) {
+        if (!hideMyBadge && !currentLast.contains(MOROW_BIO_TAG)) {
             AndroidUtilities.runOnUIThread { onLimitExceeded?.invoke() }
-            return
         }
+    }
 
-        updateBio(account, currentBio + MOROW_BIO_TAG)
-        bioTagCache[selfId] = true
+    @JvmStatic
+    internal fun syncLastNameTag(lastName: String, hideMyBadge: Boolean, maxLen: Int): String? {
+        return try {
+            MorowRustBridge.syncLastNameTag(lastName, hideMyBadge, maxLen)
+        } catch (_: UnsatisfiedLinkError) {
+            syncLastNameTagFallback(lastName, hideMyBadge, maxLen)
+        }
+    }
+
+    private fun syncLastNameTagFallback(lastName: String, hideMyBadge: Boolean, maxLen: Int): String? {
+        if (hideMyBadge) {
+            if (!lastName.contains(MOROW_BIO_TAG)) return null
+            return lastName.replace(MOROW_BIO_TAG, "")
+        }
+        if (lastName.contains(MOROW_BIO_TAG)) return null
+        if (maxLen <= 0 || lastName.codePointCount(0, lastName.length) >= maxLen) return null
+        return lastName + MOROW_BIO_TAG
+    }
+
+    private fun updateLastName(account: Int, newLastName: String) {
+        val req = TL_account.updateProfile().apply {
+            flags = 2
+            last_name = newLastName
+        }
+        ConnectionsManager.getInstance(account).sendRequest(req) { response, error ->
+            if (error == null && response is TLRPC.User) {
+                AndroidUtilities.runOnUIThread {
+                    UserConfig.getInstance(account).currentUser?.last_name = newLastName
+                    MessagesController.getInstance(account).putUser(response, false)
+                }
+            }
+        }
     }
 
     private fun updateBio(account: Int, newBio: String) {

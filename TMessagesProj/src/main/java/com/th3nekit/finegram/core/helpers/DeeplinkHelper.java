@@ -198,14 +198,6 @@ public class DeeplinkHelper {
                     }
                     return;
                 }
-                case DeepLinksRepo.FG_Updater_Bottom_Sheet, "updates" -> {
-                    if (FinegramCoreConfig.isPlayStoreBuild()) {
-                        Browser.openUrl(fragment.getContext(), Constants.UPDATE_APP_URL);
-                    } else {
-                        LaunchActivity.instance.showUpdaterBottomSheet(fragment, false, null);
-                    }
-                    return;
-                }
                 case DeepLinksRepo.FG_Username_Limits -> {
                     fragment.showDialog(new LimitReachedBottomSheet(fragment, fragment.getContext(), LimitReachedBottomSheet.TYPE_PUBLIC_LINKS, fragment.getCurrentAccount(), fragment.getResourceProvider()));
                     return;
@@ -264,7 +256,6 @@ public class DeeplinkHelper {
         public static final String FG_About = "cg_about";
         public static final String FG_Debug = "cg_debug";
         public static final String FG_Update = "cg_update";
-        public static final String FG_Updater_Bottom_Sheet = "cg_updates";
 
         public static final String FG_Username_Limits = "cg_username_limits";
 
