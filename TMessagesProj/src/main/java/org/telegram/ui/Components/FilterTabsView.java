@@ -1716,15 +1716,6 @@ public class FilterTabsView extends FrameLayout {
 
             final float add = additionalTabWidth / 2f;
 
-            final int y = height / 2 - dp(14);
-            selectorDrawable.setBounds((int) (indicatorX - dp(TAB_INTERNAL_PADDING) - add), y, (int) (indicatorX + indicatorWidth + dp(TAB_INTERNAL_PADDING) + add), y + dp(28));
-            if (glassSelectorDrawable != null) {
-                glassSelectorDrawable.setBounds(selectorDrawable.getBounds());
-                glassSelectorDrawable.setAlpha((int) (255 * listView.getAlpha()));
-                glassSelectorDrawable.draw(canvas);
-            }
-            if (!FinegramAppearanceConfig.INSTANCE.getTabStyleStroke()) selectorDrawable.setAlpha((int) (31 * listView.getAlpha()));
-            selectorDrawable.draw(canvas);
             canvas.restore();
         }
     }
@@ -1745,9 +1736,6 @@ public class FilterTabsView extends FrameLayout {
         canvas.save();
         canvas.clipPath(clipPath);
         super.dispatchDraw(canvas);
-        if (glassSelectorDrawable != null && folderRimGradient != null) {
-            canvas.drawPath(folderRimPath, folderRimPaint);
-        }
         canvas.restore();
     }
 

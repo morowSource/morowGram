@@ -19,7 +19,7 @@ class MorowBadgeDrawable(
 ) : Drawable() {
 
     private val sizePx = AndroidUtilities.dp(
-        if (kind == MorowBadgeManager.BadgeKind.DEV_CIRCLE_ARROW) 18f else 15f
+        if (kind == MorowBadgeManager.BadgeKind.DEV_CIRCLE_ARROW) 22f else 15f
     )
 
     private val circlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
