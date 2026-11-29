@@ -6,68 +6,52 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PixelFormat
 import android.graphics.drawable.Drawable
-import androidx.core.graphics.ColorUtils
-import androidx.core.graphics.PathParser
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.ui.ActionBar.Theme
 
 /**
- * Draws the morowGram aerodynamic curved paper-plane badge:
- * - DEV_CIRCLE_ARROW: curved paper plane inside an accent circle (for @meeedow and @morowgram)
- * - USER_ARROW: sleek curved paper plane (for verified morowGram users)
+ * Draws the official morowGram aerodynamic paper-plane badge:
+ * - DEV_CIRCLE_ARROW: solid accent circle with a crisp, centered white paper plane (matching the official morowGram logo)
+ * - USER_ARROW: sleek curved paper plane in accent color (for verified morowGram users)
  */
 class MorowBadgeDrawable(
     val kind: MorowBadgeManager.BadgeKind
 ) : Drawable() {
 
     private val sizePx = AndroidUtilities.dp(
-        if (kind == MorowBadgeManager.BadgeKind.DEV_CIRCLE_ARROW) 16f else 13f
+        if (kind == MorowBadgeManager.BadgeKind.DEV_CIRCLE_ARROW) 18f else 15f
     )
 
     private val circlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeWidth = AndroidUtilities.dpf2(1.25f)
-    }
-
-    private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
     }
 
-    private val foldPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    private val planePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
     }
 
-    private val bodyPath: Path = try {
-        PathParser.createPathFromPathData(
-            "M6.232,35.046C22.115,28.147 32.706,23.599 38.006,21.401" +
-            "C53.136,15.126 56.28,14.036 58.329,14" +
-            "C58.78,13.992 59.788,14.104 60.441,14.632" +
-            "C60.992,15.078 61.143,15.68 61.216,16.103" +
-            "C61.289,16.526 61.379,17.489 61.307,18.241" +
-            "C60.487,26.831 56.939,47.675 55.134,57.295" +
-            "C54.371,61.366 52.867,62.731 51.411,62.865" +
-            "C48.247,63.155 45.844,60.78 42.78,58.777" +
-            "C37.985,55.643 35.276,53.692 30.621,50.634" +
-            "C25.242,47.1 28.729,45.157 31.795,41.983" +
-            "C32.597,41.152 46.537,28.51 46.807,27.363" +
-            "C46.841,27.22 46.872,26.685 46.554,26.403" +
-            "C46.235,26.12 45.765,26.217 45.426,26.294" +
-            "C44.945,26.402 37.284,31.451 22.444,41.438" +
-            "C20.27,42.927 18.3,43.652 16.536,43.614" +
-            "C14.591,43.572 10.849,42.518 8.067,41.616" +
-            "C4.655,40.51 2.448,39.938 2.684,38.06" +
-            "C2.807,37.082 3.99,36.077 6.232,35.046Z"
-        )
-    } catch (_: Throwable) {
-        Path().apply {
-            moveTo(6f, 35f); lineTo(58f, 14f); lineTo(55f, 57f); lineTo(30f, 50f); close()
-        }
-    }
-
-    private val foldPath: Path = Path().apply {
-        moveTo(30.621f, 50.634f)
-        lineTo(42.78f, 58.777f)
-        lineTo(38.2f, 43.8f)
+    // Direct cubic bezier curve geometry of the official aerodynamic paper plane (viewport 72x72)
+    // No runtime SVG string parsing or external dependencies - fully hardware accelerated and R8-safe.
+    private val planePath: Path = Path().apply {
+        moveTo(6.232f, 35.046f)
+        cubicTo(22.115f, 28.147f, 32.706f, 23.599f, 38.006f, 21.401f)
+        cubicTo(53.136f, 15.126f, 56.28f, 14.036f, 58.329f, 14.0f)
+        cubicTo(58.78f, 13.992f, 59.788f, 14.104f, 60.441f, 14.632f)
+        cubicTo(60.992f, 15.078f, 61.143f, 15.68f, 61.216f, 16.103f)
+        cubicTo(61.289f, 16.526f, 61.379f, 17.489f, 61.307f, 18.241f)
+        cubicTo(60.487f, 26.831f, 56.939f, 47.675f, 55.134f, 57.295f)
+        cubicTo(54.371f, 61.366f, 52.867f, 62.731f, 51.411f, 62.865f)
+        cubicTo(48.247f, 63.155f, 45.844f, 60.78f, 42.78f, 58.777f)
+        cubicTo(37.985f, 55.643f, 35.276f, 53.692f, 30.621f, 50.634f)
+        cubicTo(25.242f, 47.1f, 28.729f, 45.157f, 31.795f, 41.983f)
+        cubicTo(32.597f, 41.152f, 46.537f, 28.51f, 46.807f, 27.363f)
+        cubicTo(46.841f, 27.22f, 46.872f, 26.685f, 46.554f, 26.403f)
+        cubicTo(46.235f, 26.12f, 45.765f, 26.217f, 45.426f, 26.294f)
+        cubicTo(44.945f, 26.402f, 37.284f, 31.451f, 22.444f, 41.438f)
+        cubicTo(20.27f, 42.927f, 18.3f, 43.652f, 16.536f, 43.614f)
+        cubicTo(14.591f, 43.572f, 10.849f, 42.518f, 8.067f, 41.616f)
+        cubicTo(4.655f, 40.51f, 2.448f, 39.938f, 2.684f, 38.06f)
+        cubicTo(2.807f, 37.082f, 3.99f, 36.077f, 6.232f, 35.046f)
         close()
     }
 
@@ -84,45 +68,50 @@ class MorowBadgeDrawable(
 
         val cx = b.left + w / 2f
         val cy = b.top + h / 2f
-        val r = (w.coerceAtMost(h) / 2f) - AndroidUtilities.dpf2(0.5f)
+        val r = w.coerceAtMost(h) / 2f
 
         val rawColor = Theme.getColor(Theme.key_chats_verifiedBackground)
-        val color = if (rawColor != 0) rawColor else 0xFF3D8BFF.toInt()
-
-        circlePaint.color = color
-        fillPaint.color = color
-        foldPaint.color = ColorUtils.blendARGB(color, 0xFFFFFFFF.toInt(), 0.38f)
+        val accentColor = if (rawColor != 0) rawColor else 0xFF3D8BFF.toInt()
 
         if (kind == MorowBadgeManager.BadgeKind.DEV_CIRCLE_ARROW) {
+            // Official developer badge: solid accent circle with pure white paper plane inside
+            circlePaint.color = accentColor
             canvas.drawCircle(cx, cy, r, circlePaint)
+
+            planePaint.color = 0xFFFFFFFF.toInt()
+            val scale = (r * 1.18f) / 32f
+            canvas.save()
+            canvas.translate(cx, cy)
+            canvas.scale(scale, scale)
+            canvas.translate(-32.0f, -38.4f)
+            canvas.drawPath(planePath, planePaint)
+            canvas.restore()
+        } else {
+            // User badge: clean aerodynamic paper plane in verified accent color
+            planePaint.color = accentColor
+            val scale = (r * 1.55f) / 32f
+            canvas.save()
+            canvas.translate(cx, cy)
+            canvas.scale(scale, scale)
+            canvas.translate(-32.0f, -38.4f)
+            canvas.drawPath(planePath, planePaint)
+            canvas.restore()
         }
-
-        // Viewport of SVG is 72x72. Plane bounding box center is roughly (33.5, 38.0)
-        val scale = (if (kind == MorowBadgeManager.BadgeKind.DEV_CIRCLE_ARROW) r * 1.12f else r * 1.58f) / 32f
-
-        canvas.save()
-        canvas.translate(cx, cy)
-        canvas.scale(scale, scale)
-        canvas.translate(-33.5f, -38.0f)
-
-        canvas.drawPath(bodyPath, fillPaint)
-        canvas.drawPath(foldPath, foldPaint)
-
-        canvas.restore()
     }
 
     override fun getIntrinsicWidth(): Int = sizePx
     override fun getIntrinsicHeight(): Int = sizePx
+
     override fun setAlpha(alpha: Int) {
         circlePaint.alpha = alpha
-        fillPaint.alpha = alpha
-        foldPaint.alpha = alpha
+        planePaint.alpha = alpha
     }
+
     override fun setColorFilter(colorFilter: ColorFilter?) {
         circlePaint.colorFilter = colorFilter
-        fillPaint.colorFilter = colorFilter
-        foldPaint.colorFilter = colorFilter
+        planePaint.colorFilter = colorFilter
     }
+
     @Deprecated("Deprecated in Java")
     override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
 }

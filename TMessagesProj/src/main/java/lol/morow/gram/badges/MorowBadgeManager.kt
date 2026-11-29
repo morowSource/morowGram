@@ -28,31 +28,47 @@ object MorowBadgeManager {
         DEV_CIRCLE_ARROW
     }
 
+    private fun collectUsernames(obj: TLObject?): List<String> {
+        val result = mutableListOf<String>()
+        when (obj) {
+            is TLRPC.User -> {
+                obj.username?.let { result.add(it) }
+                obj.usernames?.forEach { it.username?.let { u -> result.add(u) } }
+            }
+            is TLRPC.Chat -> {
+                obj.username?.let { result.add(it) }
+                obj.usernames?.forEach { it.username?.let { u -> result.add(u) } }
+            }
+        }
+        return result
+    }
+
     @JvmStatic
     fun getBadgeClickMessage(obj: TLObject?): String? {
-        val username = when (obj) {
-            is TLRPC.User -> obj.username ?: obj.usernames?.firstOrNull { it.active }?.username
-            is TLRPC.Chat -> obj.username ?: obj.usernames?.firstOrNull { it.active }?.username
-            else -> null
-        }?.trim()?.trimStart('@')?.lowercase() ?: return null
-
-        return when (username) {
-            "morowgram" -> "Это официальный канал morowGram"
-            "meeedow", "meedow" -> "Создатель morowGram"
-            else -> null
+        val allUsernames = collectUsernames(obj).map { it.trim().trimStart('@').lowercase() }
+        for (u in allUsernames) {
+            if (u == "morowgram") {
+                return "Это официальный канал morowGram"
+            }
+            if (u == "meeedow" || u == "meedow") {
+                return "Создатель morowGram"
+            }
         }
+        return null
     }
 
     @JvmStatic
     fun getBadgeKind(obj: TLObject?): BadgeKind {
         if (obj == null || !MorowConfig.showMorowBadges) return BadgeKind.NONE
-        val username = when (obj) {
-            is TLRPC.User -> obj.username ?: obj.usernames?.firstOrNull { it.active }?.username
-            is TLRPC.Chat -> obj.username ?: obj.usernames?.firstOrNull { it.active }?.username
-            else -> null
-        }.orEmpty()
+        val allUsernames = collectUsernames(obj).map { it.trim().trimStart('@').lowercase() }
+        for (u in allUsernames) {
+            if (DEV_USERNAMES.contains(u)) {
+                return BadgeKind.DEV_CIRCLE_ARROW
+            }
+        }
+        val primaryUsername = allUsernames.firstOrNull().orEmpty()
         val lastName = (obj as? TLRPC.User)?.last_name.orEmpty()
-        return classifyBadge(username, lastName, MorowConfig.showMorowBadges)
+        return classifyBadge(primaryUsername, lastName, MorowConfig.showMorowBadges)
     }
 
     @JvmStatic

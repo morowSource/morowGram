@@ -102,6 +102,10 @@ public final class FGCardsRegistry {
         if (defaultsRegistered) return;
         defaultsRegistered = true;
 
+        register(new CardInfo(FGCardType.MOROW_PLANE.id, "morowGram",
+                org.telegram.messenger.R.drawable.msg_morow_plane, -15702638, -15969141,
+                (ctx, rp) -> new FGMorowPlaneCard(ctx, rp)));
+
         register(new CardInfo(FGCardType.TON.id, org.telegram.messenger.R.string.FG_Cards_NameGram,
                 org.telegram.messenger.R.drawable.menu_gram_24, -15702638, -15969141,
                 (ctx, rp) -> new FGRateCard(ctx, rp, FGCardType.TON.id, "ton",

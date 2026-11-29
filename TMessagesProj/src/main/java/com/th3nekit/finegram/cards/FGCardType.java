@@ -16,7 +16,8 @@ public enum FGCardType {
     BTC(3),
     USD(4),
     CACHE(5),
-    PROXY(6);
+    PROXY(6),
+    MOROW_PLANE(7);
 
     public final int id;
 

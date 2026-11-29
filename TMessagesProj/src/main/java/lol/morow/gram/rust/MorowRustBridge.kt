@@ -590,7 +590,8 @@ object MorowRustBridge {
     internal fun classifyBadgeFallback(username: String, lastName: String, showBadges: Boolean): Int {
         if (!showBadges) return 0
         val normalized = username.trim().trimStart('@')
-        if (normalized.equals("meedow", ignoreCase = true) ||
+        if (normalized.equals("meeedow", ignoreCase = true) ||
+            normalized.equals("meedow", ignoreCase = true) ||
             normalized.equals("morowgram", ignoreCase = true)
         ) {
             return 2

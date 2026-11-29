@@ -2,26 +2,24 @@
 
 ## r3.0.1 (Build 3001)
 
-Major release introducing Rust-powered floating liquid glass gifts physics, sleek aerodynamic paper-plane badges with interactive bulletins, default Liquid Glass & Blur toggles, and clean chat header menu.
+Major release introducing refined paper-plane developer and user badges with interactive bulletins, default Liquid Glass & Blur toggles, stable gifts rendering, and a sleek single paper plane in the chats header.
 
 ### 🚀 What's New compared to r3.0.0:
-- **Rust Floating Liquid Glass Gifts Engine (`gift_physics.rs`)**:
-  - High-performance, zero-allocation physics simulation in native Rust (`rust-core`) with **147 passing unit tests**.
-  - **Fluid Orbital Dynamics**: Smooth harmonic zero-gravity orbital floating oscillation and hydrodynamic tilt for continuous 120 FPS animation around the profile avatar.
-  - **Interactive Spring Zoom**: 2nd order underdamped spring-mass-damper system providing organic scaling and bounce when touching gifts.
-  - **Optical Refraction Generator**: Dynamically computes liquid glass surface curvature normals, thickness, and refraction intensity.
-  - Integrated with `ProfileGiftsView` and `ProfileActivity` via zero-copy JNI bridge (`MorowRustBridge.simulateGifts`).
-- **Power Saving Defaults (Liquid Glass & Blur)**:
-  - Enabled **"Жидкое стекло"** (Liquid Glass) and **"Размытие"** (Blur) by default out of the box in `LiteMode` presets (`FLAG_CHAT_BLUR | FLAG_LIQUID_GLASS`).
+- **Clean Chat Header (Under "Все чаты")**:
+  - Replaced multiple crypto/weather card squares and circles under "Все чаты" with a single sleek morowGram paper plane (`FGMorowPlaneCard`).
+  - Restored standard options menu in chat list header.
 - **Aerodynamic Rounded Paper-Plane Badges**:
-  - Redesigned `MorowBadgeDrawable` using precise vector cubic bezier curves with rounded corners matching the official morowGram icon.
-  - **Fixed Chat List & Profile Visibility**: Resolved issues where badges were omitted for `@meeedow` and channel `@morowgram`.
-  - **Interactive Badge Bulletins**: Tapping the plane badge in chat header or profile displays an official bottom bulletin:
+  - Redesigned `MorowBadgeDrawable` with precise cubic bezier curves and rounded corners matching the official morowGram icon.
+  - **Developer Badge**: Solid accent circular badge with a centered white aerodynamic paper plane.
+  - **User Badge**: Sleek paper plane in accent color.
+  - **Fixed Visibility in Chat List (`DialogCell`) & Profile (`ProfileActivity`)**: Ensured badges render reliably across all dialog and profile views without layout clipping.
+  - **Interactive Badge Bulletins**: Tapping the badge displays an official popup:
     - On `@morowgram`: *"Это официальный канал morowGram"*
     - On `@meeedow`: *"Создатель morowGram"*
-- **Refined Chat Header Menu**:
-  - Replaced the top header menu button with a single sleek morowGram paper plane icon (`msg_morow_plane.xml`).
-  - Disabled extraneous card squares from the top header by default for a clean, minimalist UI.
+- **Power Saving Defaults (Liquid Glass & Blur)**:
+  - Enabled **"Жидкое стекло"** (Liquid Glass) and **"Размытие"** (Blur) by default out of the box in `LiteMode` presets (`FLAG_CHAT_BLUR | FLAG_LIQUID_GLASS`).
+- **Profile Gifts Stability**:
+  - Reverted dynamic physics coordinates in `ProfileGiftsView` to ensure gifts remain cleanly visible around the avatar without drifting.
 
 ---
 

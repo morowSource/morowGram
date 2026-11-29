@@ -12079,9 +12079,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     nameTextView.setRightDrawableOutside(true);
                 }
                 if (user.self && getMessagesController().isPremiumUser(user)) {
-                    nameTextView.setRightDrawableOnClick(v -> {
-                        showStatusSelect();
-                    });
+                    if (!(nameTextView.getRightDrawable() instanceof lol.morow.gram.badges.MorowBadgeDrawable)) {
+                        nameTextView.setRightDrawableOnClick(v -> {
+                            showStatusSelect();
+                        });
+                    }
                 }
                 if (!user.self && getMessagesController().isPremiumUser(user)) {
                     final SimpleTextView textView = nameTextView;

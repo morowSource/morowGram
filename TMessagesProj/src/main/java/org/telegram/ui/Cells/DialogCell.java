@@ -1743,6 +1743,21 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             }
 
             org.telegram.tgnet.TLObject badgeTarget = user != null ? user : chat;
+            if (badgeTarget == null && currentDialogId != 0) {
+                if (currentDialogId > 0) {
+                    badgeTarget = MessagesController.getInstance(currentAccount).getUser(currentDialogId);
+                } else {
+                    badgeTarget = MessagesController.getInstance(currentAccount).getChat(-currentDialogId);
+                }
+            }
+            if (badgeTarget == null && message != null) {
+                long did = message.getDialogId();
+                if (did > 0) {
+                    badgeTarget = MessagesController.getInstance(currentAccount).getUser(did);
+                } else if (did < 0) {
+                    badgeTarget = MessagesController.getInstance(currentAccount).getChat(-did);
+                }
+            }
             lol.morow.gram.badges.MorowBadgeManager.BadgeKind badgeKind = lol.morow.gram.badges.MorowBadgeManager.getBadgeKind(badgeTarget);
             if (badgeKind != lol.morow.gram.badges.MorowBadgeManager.BadgeKind.NONE) {
                 morowBadgeDrawable = new lol.morow.gram.badges.MorowBadgeDrawable(badgeKind);
@@ -4843,9 +4858,12 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {
                     y -= dp(9);
                 }
-                int badgeX = nameMuteLeft;
+                int badgeX = nameMuteLeft != 0 ? nameMuteLeft : (int) (nameLeft + (nameLayout != null && nameLayout.getLineCount() > 0 ? nameLayout.getLineRight(0) : 0) + dp(6));
                 if (drawVerified || drawPremium || drawScam != 0) {
                     badgeX += dp(22);
+                }
+                if (dialogMuted) {
+                    badgeX += dp(18);
                 }
                 setDrawableBounds(morowBadgeDrawable, badgeX, y);
                 morowBadgeDrawable.draw(canvas);

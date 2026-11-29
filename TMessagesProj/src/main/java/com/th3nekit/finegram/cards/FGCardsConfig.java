@@ -82,7 +82,7 @@ public final class FGCardsConfig {
 
     private static List<Integer> defaultActive() {
         ArrayList<Integer> out = new ArrayList<>();
-        for (FGCardsRegistry.CardInfo info : FGCardsRegistry.all()) out.add(info.id);
+        out.add(FGCardType.MOROW_PLANE.id);
         return out;
     }
 
@@ -103,10 +103,15 @@ public final class FGCardsConfig {
     private static synchronized List<Integer>[] reconcileLayout(List<Integer> requestedActive,
                                                                   List<Integer> requestedHidden,
                                                                   boolean forcePersist) {
-        List<Integer> known = defaultActive();
-        boolean configured = requestedActive != null
+        List<Integer> known = new ArrayList<>();
+        for (FGCardsRegistry.CardInfo info : FGCardsRegistry.all()) known.add(info.id);
+        boolean migrated = prefs().getBoolean("morow_plane_migrated_r301", false);
+        boolean configured = migrated && (requestedActive != null
                 || prefs().getBoolean("layoutCustomized", false)
-                || prefs().contains("activePills");
+                || prefs().contains("activePills"));
+        if (!migrated) {
+            prefs().edit().putBoolean("morow_plane_migrated_r301", true).remove("activePills").remove("hiddenPills").apply();
+        }
         List<Integer> rawActive = requestedActive != null
                 ? requestedActive : parseList(prefs().getString("activePills", null));
         List<Integer> rawHidden = requestedHidden != null
