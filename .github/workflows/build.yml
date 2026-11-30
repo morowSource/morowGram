@@ -1,3 +1,4 @@
+
 name: Build morowGram APK
 
 on:
@@ -23,7 +24,7 @@ jobs:
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '17'
 
       - name: Set up Rust Toolchain
@@ -37,36 +38,52 @@ jobs:
       - name: Install Android NDK & SDK Components
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" "cmake;3.22.1" "platforms;android-36" "build-tools;36.0.0"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "ndk;27.2.12479018" \
+            "cmake;3.22.1" \
+            "platforms;android-36" \
+            "build-tools;36.0.0"
 
       - name: Setup Secrets and Environment
+        env:
+          MOROW_ENV: ${{ secrets.MOROW_ENV }}
         run: |
-          echo "Writing private.properties from MOROW_ENV secret..."
-          if [ -n "${{ secrets.MOROW_ENV }}" ]; then
-            printf "%s\n" "${{ secrets.MOROW_ENV }}" > private.properties
-          else
-            cat << 'EOF' > private.properties
-          TELEGRAM_API_ID=35295423
-          TELEGRAM_API_HASH=4c060169306fbd5df117f8b962ff9e7b
-          KEYSTORE_PATH=morowgram-release.jks
-          KEYSTORE_PASSWORD=yToMK5Yi3te9
-          KEY_ALIAS=morowgram
-          KEY_PASSWORD=yToMK5Yi3te9
-          EOF
+          if [ -z "$MOROW_ENV" ]; then
+            echo "::error::MOROW_ENV secret is not configured"
+            exit 1
           fi
+
+          printf '%s\n' "$MOROW_ENV" > private.properties
+
+      - name: Prepare LSPlant Maven dependency
+        run: |
+          LSPLANT_DIR="Tools/maven/com/exteragram/hook/thirdparty/lsplant/6.4-extera.8"
+          BASE_URL="https://raw.githubusercontent.com/exteraSquad/exteraGram/main/Tools/maven/com/exteragram/hook/thirdparty/lsplant/6.4-extera.8"
+
+          mkdir -p "$LSPLANT_DIR"
+
+          for FILE in aar pom module; do
+            curl -fL "$BASE_URL/lsplant-6.4-extera.8.$FILE" \
+              -o "$LSPLANT_DIR/lsplant-6.4-extera.8.$FILE"
+          done
+
+          ls -lh "$LSPLANT_DIR"
 
       - name: Build Rust Core
         run: |
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
+
           cd rust-core
           cargo test
-          cargo ndk -t arm64-v8a -o ../TMessagesProj/src/main/jniLibs build --release
+          cargo ndk -t arm64-v8a \
+            -o ../TMessagesProj/src/main/jniLibs build --release
           cd ..
 
       - name: Build APK with Gradle
         run: |
           chmod +x gradlew
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
+
           ./gradlew :TMessagesProj_AppStandalone:assembleFullRelease \
             --no-daemon \
             --max-workers=2 \
