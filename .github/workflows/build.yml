@@ -26,14 +26,6 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK & NDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install NDK and Build Tools
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager "ndk;27.2.12479018" "cmake;3.22.1" "build-tools;36.0.0" "platforms;android-36"
-
       - name: Set up Rust Toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -41,6 +33,11 @@ jobs:
 
       - name: Install cargo-ndk
         run: cargo install cargo-ndk
+
+      - name: Install Android NDK & SDK Components
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" "cmake;3.22.1" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Setup Secrets and Environment
         run: |
@@ -67,6 +64,7 @@ jobs:
       - name: Build APK with Gradle
         run: |
           chmod +x gradlew
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
           ./gradlew :TMessagesProj_AppStandalone:assembleFullRelease \
             --no-daemon \
             --max-workers=2 \
