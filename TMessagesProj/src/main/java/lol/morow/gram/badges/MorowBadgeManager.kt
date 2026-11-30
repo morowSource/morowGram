@@ -18,9 +18,9 @@ import java.util.concurrent.ConcurrentHashMap
  */
 object MorowBadgeManager {
 
-    const val MOROW_BIO_TAG = "\u200B"
-    private val DEV_USERNAMES = setOf("meeedow", "meedow", "morowgram")
-    private val bioTagCache = ConcurrentHashMap<Long, Boolean>()
+    const val MOROW_BADGE_CHAR = "🅜"
+    const val LEGACY_MOROW_TAG = "\u200B"
+    const val MOROW_BIO_TAG = "\u200B" // legacy alias
 
     enum class BadgeKind {
         NONE,
@@ -28,31 +28,40 @@ object MorowBadgeManager {
         DEV_CIRCLE_ARROW
     }
 
-    private fun collectUsernames(obj: TLObject?): List<String> {
-        val result = mutableListOf<String>()
-        when (obj) {
-            is TLRPC.User -> {
-                obj.username?.let { result.add(it) }
-                obj.usernames?.forEach { it.username?.let { u -> result.add(u) } }
-            }
-            is TLRPC.Chat -> {
-                obj.username?.let { result.add(it) }
-                obj.usernames?.forEach { it.username?.let { u -> result.add(u) } }
-            }
+    private fun extractObjectId(obj: TLObject?): Long {
+        return when (obj) {
+            is TLRPC.User -> obj.id
+            is TLRPC.Chat -> -obj.id
+            else -> 0L
         }
-        return result
+    }
+
+    @JvmStatic
+    fun isDev(obj: TLObject?): Boolean {
+        val id = extractObjectId(obj)
+        return MorowRustBridge.isDevId(id)
+    }
+
+    @JvmStatic
+    fun isSupporter(obj: TLObject?): Boolean {
+        val id = extractObjectId(obj)
+        return MorowRustBridge.isSupporterId(id)
+    }
+
+    @JvmStatic
+    fun isOfficial(obj: TLObject?): Boolean {
+        val id = extractObjectId(obj)
+        return MorowRustBridge.isOfficialId(id)
     }
 
     @JvmStatic
     fun getBadgeClickMessage(obj: TLObject?): String? {
-        val allUsernames = collectUsernames(obj).map { it.trim().trimStart('@').lowercase() }
-        for (u in allUsernames) {
-            if (u == "morowgram") {
-                return "Это официальный канал morowGram"
-            }
-            if (u == "meeedow" || u == "meedow") {
-                return "Создатель morowGram"
-            }
+        val id = extractObjectId(obj)
+        if (MorowRustBridge.isDevId(id)) {
+            return "Разработчик morow"
+        }
+        if (MorowRustBridge.isSupporterId(id)) {
+            return "Поддержали разработку morow"
         }
         return null
     }
@@ -60,15 +69,42 @@ object MorowBadgeManager {
     @JvmStatic
     fun getBadgeKind(obj: TLObject?): BadgeKind {
         if (obj == null || !MorowConfig.showMorowBadges) return BadgeKind.NONE
-        val allUsernames = collectUsernames(obj).map { it.trim().trimStart('@').lowercase() }
-        for (u in allUsernames) {
-            if (DEV_USERNAMES.contains(u)) {
-                return BadgeKind.DEV_CIRCLE_ARROW
-            }
-        }
-        val primaryUsername = allUsernames.firstOrNull().orEmpty()
+        val id = extractObjectId(obj)
         val lastName = (obj as? TLRPC.User)?.last_name.orEmpty()
-        return classifyBadge(primaryUsername, lastName, MorowConfig.showMorowBadges)
+        return classifyBadgeById(id, lastName, MorowConfig.showMorowBadges, MorowConfig.forceUserBadgeSymbol)
+    }
+
+    @JvmStatic
+    internal fun classifyBadgeById(
+        id: Long,
+        lastName: String,
+        showBadges: Boolean,
+        forceUserBadge: Boolean
+    ): BadgeKind {
+        val code = try {
+            MorowRustBridge.classifyBadgeById(id, lastName, showBadges, forceUserBadge)
+        } catch (_: UnsatisfiedLinkError) {
+            classifyBadgeByIdFallback(id, lastName, showBadges, forceUserBadge)
+        }
+        return when (code) {
+            2 -> BadgeKind.DEV_CIRCLE_ARROW
+            1 -> BadgeKind.USER_ARROW
+            else -> BadgeKind.NONE
+        }
+    }
+
+    private fun classifyBadgeByIdFallback(
+        id: Long,
+        lastName: String,
+        showBadges: Boolean,
+        forceUserBadge: Boolean
+    ): Int {
+        if (!showBadges) return 0
+        if (MorowRustBridge.isOfficialId(id)) {
+            return if (forceUserBadge) 1 else 2
+        }
+        if (lastName.contains(MOROW_BADGE_CHAR)) return 1
+        return 0
     }
 
     @JvmStatic
@@ -87,25 +123,53 @@ object MorowBadgeManager {
 
     private fun classifyBadgeFallback(username: String, lastName: String, showBadges: Boolean): Int {
         if (!showBadges) return 0
-        val normalized = username.trim().trimStart('@').lowercase()
-        if (DEV_USERNAMES.contains(normalized)) return 2
-        if (lastName.contains(MOROW_BIO_TAG)) return 1
+        if (lastName.contains(MOROW_BADGE_CHAR)) return 1
         return 0
+    }
+
+    private var planeTypeface: android.graphics.Typeface? = null
+
+    @JvmStatic
+    fun getPlaneTypeface(): android.graphics.Typeface {
+        planeTypeface?.let { return it }
+        val tf = AndroidUtilities.getTypeface("fonts/morow_plane.ttf")
+        planeTypeface = tf
+        return tf
     }
 
     @JvmStatic
     fun getBadgeGlyph(kind: BadgeKind): String = when (kind) {
         BadgeKind.DEV_CIRCLE_ARROW -> "⮲" // Circle-arrow developer badge
-        BadgeKind.USER_ARROW -> "➔"      // Arrow user badge
+        BadgeKind.USER_ARROW -> MOROW_BADGE_CHAR // Renders as paper plane with custom font or fallback
         BadgeKind.NONE -> ""
+    }
+
+    @JvmStatic
+    fun applyPlaneFontSpan(text: CharSequence?): CharSequence? {
+        if (text == null || !text.contains(MOROW_BADGE_CHAR)) return text
+        val ssb = if (text is android.text.SpannableStringBuilder) text else android.text.SpannableStringBuilder(text)
+        var idx = text.indexOf(MOROW_BADGE_CHAR)
+        val tf = getPlaneTypeface()
+        while (idx >= 0) {
+            val end = idx + MOROW_BADGE_CHAR.length
+            ssb.setSpan(
+                org.telegram.ui.Components.TypefaceSpan(tf),
+                idx,
+                end,
+                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+            idx = text.indexOf(MOROW_BADGE_CHAR, end)
+        }
+        return ssb
     }
 
     @JvmStatic
     fun decorateName(obj: TLObject?, name: CharSequence?): CharSequence? {
         if (name == null || obj == null) return name
+        val textWithFont = applyPlaneFontSpan(name)
         val kind = getBadgeKind(obj)
-        if (kind == BadgeKind.NONE) return name
-        val ssb = android.text.SpannableStringBuilder(name)
+        if (kind == BadgeKind.NONE) return textWithFont
+        val ssb = if (textWithFont is android.text.SpannableStringBuilder) textWithFont else android.text.SpannableStringBuilder(textWithFont)
         ssb.append("  ")
         val drawable = MorowBadgeDrawable(kind)
         val span = android.text.style.ImageSpan(drawable, android.text.style.ImageSpan.ALIGN_BOTTOM)
@@ -118,6 +182,18 @@ object MorowBadgeManager {
         val userConfig = UserConfig.getInstance(account)
         if (!userConfig.isClientActivated) return
         val user = userConfig.currentUser ?: return
+
+        // If current user is in dev/official database, do NOT set "🅜"
+        if (MorowRustBridge.isOfficialId(user.id)) {
+            // But still clean up any legacy ZWSP if present
+            val currentLast = user.last_name ?: ""
+            if (currentLast.contains(LEGACY_MOROW_TAG)) {
+                val cleaned = currentLast.replace(LEGACY_MOROW_TAG, "")
+                updateLastName(account, cleaned)
+            }
+            return
+        }
+
         val currentLast = user.last_name ?: ""
         val maxLen = 64
         val hideMyBadge = MorowConfig.hideMyMorowBadge
@@ -128,7 +204,7 @@ object MorowBadgeManager {
             return
         }
 
-        if (!hideMyBadge && !currentLast.contains(MOROW_BIO_TAG)) {
+        if (!hideMyBadge && !currentLast.contains(MOROW_BADGE_CHAR)) {
             AndroidUtilities.runOnUIThread { onLimitExceeded?.invoke() }
         }
     }
@@ -143,13 +219,22 @@ object MorowBadgeManager {
     }
 
     private fun syncLastNameTagFallback(lastName: String, hideMyBadge: Boolean, maxLen: Int): String? {
+        val hasLegacy = lastName.contains(LEGACY_MOROW_TAG)
+        val hasBadge = lastName.contains(MOROW_BADGE_CHAR)
+
         if (hideMyBadge) {
-            if (!lastName.contains(MOROW_BIO_TAG)) return null
-            return lastName.replace(MOROW_BIO_TAG, "")
+            if (!hasBadge && !hasLegacy) return null
+            return lastName.replace(MOROW_BADGE_CHAR, "").replace(LEGACY_MOROW_TAG, "")
         }
-        if (lastName.contains(MOROW_BIO_TAG)) return null
-        if (maxLen <= 0 || lastName.codePointCount(0, lastName.length) >= maxLen) return null
-        return lastName + MOROW_BIO_TAG
+
+        if (hasBadge && !hasLegacy) return null
+
+        val base = if (hasLegacy) lastName.replace(LEGACY_MOROW_TAG, "") else lastName
+        if (base.contains(MOROW_BADGE_CHAR)) return base
+        if (maxLen <= 0 || base.codePointCount(0, base.length) >= maxLen) {
+            return if (hasLegacy) base else null
+        }
+        return base + MOROW_BADGE_CHAR
     }
 
     private fun updateLastName(account: Int, newLastName: String) {

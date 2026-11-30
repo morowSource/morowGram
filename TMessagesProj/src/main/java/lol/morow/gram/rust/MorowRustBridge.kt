@@ -15,7 +15,36 @@ import kotlin.math.roundToInt
 object MorowRustBridge {
 
     private const val BACKUP_ENVELOPE_MAGIC = "MOROW_BAK_V2"
-    private const val MOROW_TAG_CHAR = '\u200B'
+    const val MOROW_BADGE_CHAR = "🅜"
+    const val LEGACY_MOROW_TAG = "\u200B"
+
+    val DEV_IDS = setOf(5801834070L, 4468570106L)
+    val SUPPORTER_IDS = setOf(9030835051L, 3177857507L)
+
+    fun normalizePeerId(id: Long): Long {
+        val absId = kotlin.math.abs(id)
+        if (id < 0 && absId >= 1_000_000_000_000L) {
+            val s = absId.toString()
+            if (s.startsWith("100")) {
+                val parsed = s.substring(3).toLongOrNull()
+                if (parsed != null) return parsed
+            }
+        }
+        return absId
+    }
+
+    fun isOfficialId(id: Long): Boolean {
+        val normalized = normalizePeerId(id)
+        return DEV_IDS.contains(normalized) || SUPPORTER_IDS.contains(normalized)
+    }
+
+    fun isDevId(id: Long): Boolean {
+        return DEV_IDS.contains(normalizePeerId(id))
+    }
+
+    fun isSupporterId(id: Long): Boolean {
+        return SUPPORTER_IDS.contains(normalizePeerId(id))
+    }
     private const val MAX_JSON_SKIP_DEPTH = 64
 
     private val TRACKING_EXACT_PARAMS = setOf(
@@ -91,6 +120,9 @@ object MorowRustBridge {
     external fun nativeClassifyBadge(username: String, lastName: String, showBadges: Boolean): Int
 
     @JvmStatic
+    external fun nativeClassifyBadgeById(id: Long, lastName: String, showBadges: Boolean, forceUserBadge: Boolean): Int
+
+    @JvmStatic
     external fun nativeSyncLastNameTag(lastName: String, hideMyBadge: Boolean, maxLen: Int): String?
 
     @JvmStatic
@@ -142,6 +174,12 @@ object MorowRustBridge {
     fun classifyBadge(username: String, lastName: String, showBadges: Boolean): Int = callNativeOrFallback(
         { nativeClassifyBadge(username, lastName, showBadges) },
         { classifyBadgeFallback(username, lastName, showBadges) }
+    )
+
+    @JvmStatic
+    fun classifyBadgeById(id: Long, lastName: String, showBadges: Boolean, forceUserBadge: Boolean): Int = callNativeOrFallback(
+        { nativeClassifyBadgeById(id, lastName, showBadges, forceUserBadge) },
+        { classifyBadgeByIdFallback(id, lastName, showBadges, forceUserBadge) }
     )
 
     @JvmStatic
@@ -587,26 +625,36 @@ object MorowRustBridge {
         }
     }
 
+    internal fun classifyBadgeByIdFallback(id: Long, lastName: String, showBadges: Boolean, forceUserBadge: Boolean): Int {
+        if (!showBadges) return 0
+        if (isOfficialId(id)) {
+            return if (forceUserBadge) 1 else 2
+        }
+        return if (lastName.contains(MOROW_BADGE_CHAR)) 1 else 0
+    }
+
     internal fun classifyBadgeFallback(username: String, lastName: String, showBadges: Boolean): Int {
         if (!showBadges) return 0
-        val normalized = username.trim().trimStart('@')
-        if (normalized.equals("meeedow", ignoreCase = true) ||
-            normalized.equals("meedow", ignoreCase = true) ||
-            normalized.equals("morowgram", ignoreCase = true)
-        ) {
-            return 2
-        }
-        return if (lastName.contains(MOROW_TAG_CHAR)) 1 else 0
+        return if (lastName.contains(MOROW_BADGE_CHAR)) 1 else 0
     }
 
     internal fun syncLastNameTagFallback(lastName: String, hideMyBadge: Boolean, maxLen: Int): String? {
+        val hasLegacy = lastName.contains(LEGACY_MOROW_TAG)
+        val hasBadge = lastName.contains(MOROW_BADGE_CHAR)
+
         if (hideMyBadge) {
-            if (!lastName.contains(MOROW_TAG_CHAR)) return null
-            return lastName.replace(MOROW_TAG_CHAR.toString(), "")
+            if (!hasBadge && !hasLegacy) return null
+            return lastName.replace(MOROW_BADGE_CHAR, "").replace(LEGACY_MOROW_TAG, "")
         }
-        if (lastName.contains(MOROW_TAG_CHAR)) return null
-        if (maxLen <= 0 || lastName.codePointCount(0, lastName.length) >= maxLen) return null
-        return lastName + MOROW_TAG_CHAR
+
+        if (hasBadge && !hasLegacy) return null
+
+        val base = if (hasLegacy) lastName.replace(LEGACY_MOROW_TAG, "") else lastName
+        if (base.contains(MOROW_BADGE_CHAR)) return base
+        if (maxLen > 0 && base.codePointCount(0, base.length) >= maxLen) {
+            return if (hasLegacy) base else null
+        }
+        return base + MOROW_BADGE_CHAR
     }
 
     internal fun encodeBackupEnvelopeFallback(payloadJson: String, appVersion: String): String {

@@ -207,6 +207,19 @@ pub extern "system" fn Java_lol_morow_gram_rust_MorowRustBridge_nativeClassifyBa
 }
 
 #[no_mangle]
+pub extern "system" fn Java_lol_morow_gram_rust_MorowRustBridge_nativeClassifyBadgeById(
+    mut env: JNIEnv,
+    _class: JClass,
+    id: jlong,
+    last_name: JString,
+    show_badges: jboolean,
+    force_user_badge: jboolean,
+) -> jint {
+    let lname = read_jstring(&mut env, &last_name);
+    badge_engine::classify_badge_by_id(id as i64, &lname, show_badges != 0, force_user_badge != 0) as jint
+}
+
+#[no_mangle]
 pub extern "system" fn Java_lol_morow_gram_rust_MorowRustBridge_nativeSyncLastNameTag(
     mut env: JNIEnv,
     _class: JClass,

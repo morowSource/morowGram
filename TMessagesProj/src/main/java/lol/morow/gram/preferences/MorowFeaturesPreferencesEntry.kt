@@ -5,6 +5,7 @@ import android.view.View
 import com.th3nekit.finegram.preferences.BaseCGPreferencesEntry
 import lol.morow.gram.badges.MorowBadgeManager
 import lol.morow.gram.config.MorowConfig
+import org.telegram.messenger.UserConfig
 import org.telegram.messenger.R
 import org.telegram.ui.Components.BulletinFactory
 import org.telegram.ui.Components.UItem
@@ -16,21 +17,35 @@ class MorowFeaturesPreferencesEntry : BaseCGPreferencesEntry() {
     override fun getTitle(): CharSequence = "morowGram Features & Badges"
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
+        val currentUserId = UserConfig.getInstance(currentAccount).clientUserId
+        val isOfficial = lol.morow.gram.rust.MorowRustBridge.isOfficialId(currentUserId)
+
         items.add(UItem.asHeader("Morow Badges"))
         items.add(
             UItem.asCheck(1, "Показывать значки morow")
                 .setChecked(MorowConfig.showMorowBadges)
         )
-        items.add(
-            UItem.asCheck(2, "Скрыть мой значок (убрать из био)")
-                .setChecked(MorowConfig.hideMyMorowBadge)
-        )
-        items.add(
-            UItem.asShadow(
-                "Значок morow добавляет 3 невидимых символа в ваше публичное био. " +
-                    "Если длина био близка к лимиту, оно не будет перезаписано."
+        if (isOfficial) {
+            items.add(
+                UItem.asCheck(12, "Принудительный символ бейджа")
+                    .setChecked(MorowConfig.forceUserBadgeSymbol)
             )
-        )
+            items.add(
+                UItem.asShadow(
+                    "Для аккаунтов команды и партнеров morowGram: заменяет бейдж разработчика на стандартный символ самолётика пользователя."
+                )
+            )
+        } else {
+            items.add(
+                UItem.asCheck(2, "Скрыть мой значок (убрать из фамилии)")
+                    .setChecked(MorowConfig.hideMyMorowBadge)
+            )
+            items.add(
+                UItem.asShadow(
+                    "Значок morow добавляет видимый символ 🅜 в вашу фамилию. В клиенте morowGram он отображается как фирменный самолётик."
+                )
+            )
+        }
 
         items.add(UItem.asHeader("Interface & Navigation"))
         items.add(
@@ -49,6 +64,7 @@ class MorowFeaturesPreferencesEntry : BaseCGPreferencesEntry() {
             UItem.asCheck(6, "Показывать секунды во времени сообщений")
                 .setChecked(MorowConfig.formatTimeWithSeconds)
         )
+        items.add(UItem.asShadow(null))
 
         items.add(UItem.asHeader("Privacy & Security"))
         items.add(
@@ -59,6 +75,7 @@ class MorowFeaturesPreferencesEntry : BaseCGPreferencesEntry() {
             UItem.asCheck(8, "Защита от фишинговых ссылок")
                 .setChecked(MorowConfig.phishingLinkGuard)
         )
+        items.add(UItem.asShadow(null))
 
         items.add(UItem.asHeader("Confirmations & Media"))
         items.add(
@@ -73,59 +90,73 @@ class MorowFeaturesPreferencesEntry : BaseCGPreferencesEntry() {
             UItem.asCheck(11, "Безлимитные недавние стикеры")
                 .setChecked(MorowConfig.unlimitedRecentStickers)
         )
+        items.add(UItem.asShadow(null))
+
+        items.add(UItem.asHeader("Diagnostics"))
+        items.add(
+            UItem.asButton(13, R.drawable.msg_settings, "Диагностика Rust", if (lol.morow.gram.rust.MorowRustBridge.isNativeLoaded) "Активно" else "Fallback")
+        )
+        items.add(UItem.asShadow(null))
     }
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
         when (item.id) {
             1 -> {
                 MorowConfig.showMorowBadges = !MorowConfig.showMorowBadges
-                listView?.adapter?.update(true)
+                updateRows(true)
             }
             2 -> {
                 MorowConfig.hideMyMorowBadge = !MorowConfig.hideMyMorowBadge
                 MorowBadgeManager.syncOwnBioTagIfNeeded(currentAccount) {
                     BulletinFactory.of(this).createSimpleBulletin(
                         R.raw.info,
-                        "Био слишком длинное: не удалось добавить тег morow"
+                        "Фамилия слишком длинная: не удалось добавить тег morow"
                     ).show()
                 }
-                listView?.adapter?.update(true)
+                updateRows(true)
+            }
+            12 -> {
+                MorowConfig.forceUserBadgeSymbol = !MorowConfig.forceUserBadgeSymbol
+                updateRows(true)
             }
             3 -> {
                 MorowConfig.bottomDockEnabled = !MorowConfig.bottomDockEnabled
-                listView?.adapter?.update(true)
+                updateRows(true)
             }
             4 -> {
                 MorowConfig.rustBlurHeader = !MorowConfig.rustBlurHeader
-                listView?.adapter?.update(true)
+                updateRows(true)
             }
             5 -> {
                 MorowConfig.hideKeyboardOnChatScroll = !MorowConfig.hideKeyboardOnChatScroll
-                listView?.adapter?.update(true)
+                updateRows(true)
             }
             6 -> {
                 MorowConfig.formatTimeWithSeconds = !MorowConfig.formatTimeWithSeconds
-                listView?.adapter?.update(true)
+                updateRows(true)
             }
             7 -> {
                 MorowConfig.stripUtmOnCopy = !MorowConfig.stripUtmOnCopy
-                listView?.adapter?.update(true)
+                updateRows(true)
             }
             8 -> {
                 MorowConfig.phishingLinkGuard = !MorowConfig.phishingLinkGuard
-                listView?.adapter?.update(true)
+                updateRows(true)
             }
             9 -> {
                 MorowConfig.confirmCallAction = !MorowConfig.confirmCallAction
-                listView?.adapter?.update(true)
+                updateRows(true)
             }
             10 -> {
                 MorowConfig.confirmStickerSend = !MorowConfig.confirmStickerSend
-                listView?.adapter?.update(true)
+                updateRows(true)
             }
             11 -> {
                 MorowConfig.unlimitedRecentStickers = !MorowConfig.unlimitedRecentStickers
-                listView?.adapter?.update(true)
+                updateRows(true)
+            }
+            13 -> {
+                presentFragment(lol.morow.gram.rust.RustDiagnosticsPreferencesEntry())
             }
         }
     }

@@ -69,7 +69,7 @@ public class AboutPreferencesEntry extends BaseCGPreferencesEntry {
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
-        items.add(UItem.asCustom(new lol.morow.gram.ui.MorowLogoHeaderView(getContext(), "r3.0.2 (3002) • https://morow.lol/", true)));
+        items.add(UItem.asCustom(new lol.morow.gram.ui.MorowLogoHeaderView(getContext(), "n4.0.0 - nightly (3002) • https://morow.lol/", true)));
         items.add(UItem.asHeader(getString(R.string.Info)));
         items.add(
                 SettingsHelper.asTextDetail(

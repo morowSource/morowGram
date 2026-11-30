@@ -19,7 +19,7 @@ class MorowBadgeDrawable(
 ) : Drawable() {
 
     private val sizePx = AndroidUtilities.dp(
-        if (kind == MorowBadgeManager.BadgeKind.DEV_CIRCLE_ARROW) 22f else 15f
+        if (kind == MorowBadgeManager.BadgeKind.DEV_CIRCLE_ARROW) 14f else 12f
     )
 
     private val circlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -74,26 +74,26 @@ class MorowBadgeDrawable(
         val accentColor = if (rawColor != 0) rawColor else 0xFF3D8BFF.toInt()
 
         if (kind == MorowBadgeManager.BadgeKind.DEV_CIRCLE_ARROW) {
-            // Official developer badge: solid accent circle with pure white paper plane inside
+            // Official developer badge: solid accent circle with ample breathing room around plane
             circlePaint.color = accentColor
             canvas.drawCircle(cx, cy, r, circlePaint)
 
             planePaint.color = 0xFFFFFFFF.toInt()
-            val scale = (r * 1.18f) / 32f
+            val scale = (r * 0.62f) / 32f
             canvas.save()
             canvas.translate(cx, cy)
             canvas.scale(scale, scale)
-            canvas.translate(-32.0f, -38.4f)
+            canvas.translate(-31.91f, -38.57f)
             canvas.drawPath(planePath, planePaint)
             canvas.restore()
         } else {
-            // User badge: clean aerodynamic paper plane in verified accent color
+            // User badge: subtle, compact paper plane matching text scale
             planePaint.color = accentColor
-            val scale = (r * 1.55f) / 32f
+            val scale = (r * 0.90f) / 32f
             canvas.save()
             canvas.translate(cx, cy)
             canvas.scale(scale, scale)
-            canvas.translate(-32.0f, -38.4f)
+            canvas.translate(-31.91f, -38.57f)
             canvas.drawPath(planePath, planePaint)
             canvas.restore()
         }

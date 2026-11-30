@@ -102,6 +102,10 @@ object MorowConfig {
         get() = prefs.getBoolean("hide_my_morow_badge", false)
         set(value) = prefs.edit { putBoolean("hide_my_morow_badge", value) }
 
+    var forceUserBadgeSymbol: Boolean
+        get() = prefs.getBoolean("force_user_badge_symbol", false)
+        set(value) = prefs.edit { putBoolean("force_user_badge_symbol", value) }
+
     // 10 morowGram features
     var stripUtmOnCopy: Boolean
         get() = prefs.getBoolean("strip_utm_on_copy", true)

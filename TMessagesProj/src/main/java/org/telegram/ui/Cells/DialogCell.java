@@ -4851,14 +4851,12 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 (drawScam == 1 ? Theme.dialogs_scamDrawable : Theme.dialogs_fakeDrawable).draw(canvas);
             }
             if (morowBadgeDrawable != null && !isIdentityTransitionHidden()) {
-                float y = dp(useForceThreeLines || SharedConfig.useThreeLinesLayout ? 13.5f : 16.5f);
-                if (isIosChatList()) {
-                    y += dp(5);
-                }
-                if ((!(useForceThreeLines || SharedConfig.useThreeLinesLayout) || isForumCell()) && hasTags()) {
-                    y -= dp(9);
-                }
-                int badgeX = nameMuteLeft != 0 ? nameMuteLeft : (int) (nameLeft + (nameLayout != null && nameLayout.getLineCount() > 0 ? nameLayout.getLineRight(0) : 0) + dp(6));
+                int badgeH = morowBadgeDrawable.getIntrinsicHeight();
+                int nameTopPos = getIdentityNameTop();
+                float y = (nameLayout != null && nameLayout.getLineCount() > 0)
+                        ? (nameTopPos + (nameLayout.getHeight() - badgeH) / 2f)
+                        : (getIdentityBadgeTop(13.5f, 16.5f) - (badgeH - dp(14)) / 2f);
+                int badgeX = nameMuteLeft != 0 ? nameMuteLeft : (int) (nameLeft + (nameLayout != null && nameLayout.getLineCount() > 0 ? (LocaleController.isRTL ? nameLayout.getLineLeft(0) : nameLayout.getLineWidth(0)) : 0) + dp(6));
                 if (drawVerified || drawPremium || drawScam != 0) {
                     badgeX += dp(22);
                 }

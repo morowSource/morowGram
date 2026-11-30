@@ -51,7 +51,7 @@ public class FGMorowPlaneCard extends FGCard {
         BaseFragment fragment = getHostFragment();
         if (fragment != null) {
             BulletinFactory.of(fragment)
-                    .createSimpleBulletin(R.drawable.msg_morow_plane, "morowGram r3.0.2\nОфициальный канал: @morowgram")
+                    .createSimpleBulletin(R.drawable.msg_morow_plane, "morowGram n4.0.0 - nightly\nОфициальный канал: @morowgram")
                     .show();
         }
     }

@@ -203,20 +203,7 @@ public final class FolderCoverView extends View {
                 paint.setColor(ColorUtils.blendARGB(base, ink, .65f));
                 canvas.drawPath(path, paint);
             } else {
-                paint.setColor(ColorUtils.blendARGB(base, ink, .45f));
-                canvas.drawCircle(52, 45, 35, paint);
-                paint.setColor(ColorUtils.blendARGB(base, ink, .28f));
-                canvas.drawRoundRect(102, -23, 174, 48, 18, 18, paint);
-                canvas.save();
-                canvas.rotate(-24, 227, 42);
-                paint.setColor(ColorUtils.blendARGB(base, ink, .65f));
-                canvas.drawRoundRect(203, 10, 253, 80, 11, 11, paint);
-                canvas.restore();
-                paint.setStyle(Paint.Style.STROKE);
-                paint.setStrokeWidth(1.5f);
-                paint.setColor(ColorUtils.blendARGB(base, ink, .64f));
-                canvas.drawCircle(289, 5, 33, paint);
-                paint.setStyle(Paint.Style.FILL);
+                // Background geometry removed
             }
             canvas.restore();
         }
