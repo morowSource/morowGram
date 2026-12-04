@@ -1,0 +1,16 @@
+// CI only (passed via --init-script). Pin every Android module -- including the
+// included media3 build -- to the NDK we install in the workflow (27.2.12479018).
+// media3's decoder/demo subprojects declare externalNativeBuild but no ndkVersion,
+// so AGP 9.5 falls back to its default (28.2.13676358) and auto-downloads ~1 GB,
+// even though none of those modules are actually built for morowGram.
+gradle.beforeProject { p ->
+    ['com.android.application', 'com.android.library'].each { pluginId ->
+        p.plugins.withId(pluginId) {
+            try {
+                p.extensions.getByName('android').ndkVersion = '27.2.12479018'
+            } catch (Exception ignored) {
+                // Android extension not available for this project; nothing to pin.
+            }
+        }
+    }
+}
