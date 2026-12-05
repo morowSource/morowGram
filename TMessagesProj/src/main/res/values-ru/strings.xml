@@ -2,6 +2,24 @@
 <resources>
     <string name="AppName">morowGram</string>
     <string name="AppNameBeta">morowGram Beta</string>
+    <string name="AppIconMorow">Morow</string>
+    <string name="AppIconMorowNight">Morow Night</string>
+    <string name="AppIconMorowGold">Morow Gold</string>
+    <string name="AppIconMorowCoral">Morow Coral</string>
+    <string name="MorowSettingsTitle">morowGram</string>
+    <string name="MorowSettingsSubtitle">Кастомный клиент Telegram</string>
+    <string name="MorowSettingsSection">morowGram</string>
+    <string name="MorowSettingsInfo">Ваши настройки, иконки и о клиенте</string>
+    <string name="MorowAboutSection">О клиенте</string>
+    <string name="MorowAboutRow">О morowGram</string>
+    <string name="MorowAboutInfo">morowGram — кастомный клиент Telegram со своими настройками и оформлением.</string>
+    <string name="MorowAboutText">morowGram — кастомный клиент Telegram\nБаза: Telegram 13.4.3</string>
+    <string name="MorowAppearanceSection">Оформление</string>
+    <string name="MorowIconTitle">Иконка приложения</string>
+    <string name="MorowIconInfo">Выберите один из вариантов иконки.</string>
+    <string name="MorowInterfaceSection">Интерфейс</string>
+    <string name="MorowShowNewsTab">Показывать вкладку «Новости»</string>
+    <string name="MorowShowNewsTabInfo">Заменяет «Контакты» вкладкой «Новости». Применится после перезапуска.</string>
     <string name="LanguageName">Русский</string>
     <string name="English">Английский</string>
     <string name="LanguageNameInEnglish">Russian</string>

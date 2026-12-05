@@ -39,7 +39,11 @@ public class LauncherIconController {
         AQUA("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconAqua),
         PREMIUM("PremiumIcon", R.drawable.icon_3_background_sa, R.mipmap.icon_3_foreground_sa, R.string.AppIconPremium, true),
         TURBO("TurboIcon", R.drawable.icon_5_background_sa, R.mipmap.icon_5_foreground_sa, R.string.AppIconTurbo, true),
-        NOX("NoxIcon", R.mipmap.icon_2_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconNox, true);
+        NOX("NoxIcon", R.mipmap.icon_2_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconNox, true),
+        MOROW("MorowIcon", R.drawable.icon_7_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconMorow),
+        MOROW_NIGHT("MorowNightIcon", R.drawable.icon_8_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconMorowNight),
+        MOROW_GOLD("MorowGoldIcon", R.drawable.icon_9_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconMorowGold),
+        MOROW_CORAL("MorowCoralIcon", R.drawable.icon_10_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconMorowCoral);
 
         public final String key;
         public final int background;

@@ -44,6 +44,10 @@ public final class SharedSettings {
     public static final BooleanSetting mtprotoRustEngine =
         BooleanSetting.of("mtproto_rust_engine", false);
 
+    /** morowGram: show the News main tab in place of Contacts (4 tabs). Applied on the next launch. */
+    public static final BooleanSetting morowShowNewsTab =
+        BooleanSetting.of("morow_show_news_tab", true);
+
     private SharedSettings() {
     }
 }

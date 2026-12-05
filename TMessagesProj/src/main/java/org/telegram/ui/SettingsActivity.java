@@ -788,6 +788,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             items.add(UItem.asShadow(null));
         }
 
+        items.add(UItem.asHeader(getString(R.string.MorowSettingsSection)));
+        items.add(SettingCell.Factory.of(28, 0xFF3D6BE0, 0xFF2A6FD9, R.drawable.morow_logo, getString(R.string.MorowSettingsTitle), getString(R.string.MorowSettingsInfo)));
+        items.add(UItem.asShadow(null));
+
         final boolean walletAbove = getConnectionsManager().getCurrentTime() - 1791538462 < 4 * 7 * 24 * 60 * 60;
         if (walletAbove && getMessagesController().config.walletAvailable.get()) {
             final GramWallet wallet = GramWallet.getInstance(currentAccount);
@@ -1000,6 +1004,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             }
             case 27: {
                 presentFragment(new HeaderSettingsActivity());
+                break;
+            }
+            case 28: {
+                presentFragment(new MorowSettingsActivity());
                 break;
             }
         }

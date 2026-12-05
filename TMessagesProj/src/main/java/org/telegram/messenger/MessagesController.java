@@ -21961,8 +21961,8 @@ public class MessagesController extends BaseController implements NotificationCe
 
     /** The news_feed app config: the News main tab offered to this user (else Contacts, and the optional Calls tab, as before it). */
     public boolean newsFeedAllowed() {
-        // morowGram: News always takes the Contacts tab's place (4 tabs: News, Chats, Settings, Profile).
-        return true;
+        // morowGram: the News tab takes the Contacts tab's place by default (toggleable in morowGram settings).
+        return org.telegram.utils.settings.SharedSettings.morowShowNewsTab.get();
     }
 
     /** The Calls main tab takes the place of Settings: the user turned it on, and News are not there instead. */
