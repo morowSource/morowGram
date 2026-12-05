@@ -142,8 +142,7 @@ jobs:
             EXTRA="-PmorowThinLto"
           fi
           ./gradlew ":TMessagesProj_AppStandalone:${TASK}" \
-            --no-daemon --stacktrace --console=plain --build-cache \
-            --max-workers=2 --no-parallel \
+            --no-daemon --stacktrace --info --console=plain --build-cache \
             --init-script gradle/ci-ndk-pin.init.gradle \
             -PRELEASE_STORE_PASSWORD="${{ secrets.KEYSTORE_PASSWORD }}" \
             -PRELEASE_KEY_ALIAS="${{ secrets.KEY_ALIAS }}" \
