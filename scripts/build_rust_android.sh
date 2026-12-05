@@ -43,13 +43,12 @@ else
     exit 1
   fi
   echo "[rust] Using NDK: $NDK"
+  # Env var names cannot contain '-' in POSIX shells; the cc-rs crate reads the
+  # underscore form (target triple with '-' -> '_'), so only these are needed.
   export "CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$CLANG"
   export "CC_aarch64_linux_android=$CLANG"
-  export "CC_aarch64-linux-android=$CLANG"
   export "AR_aarch64_linux_android=$BIN/llvm-ar"
-  export "AR_aarch64-linux-android=$BIN/llvm-ar"
   export "RANLIB_aarch64_linux_android=$BIN/llvm-ranlib"
-  export "RANLIB_aarch64-linux-android=$BIN/llvm-ranlib"
 fi
 
 echo "[rust] cargo build --release --target $TARGET --features $FEATURES"
