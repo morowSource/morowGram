@@ -5831,6 +5831,7 @@
     <string name="MorowAboutRow">About morowGram</string>
     <string name="MorowAboutInfo">morowGram is a custom Telegram client with its own settings and appearance.</string>
     <string name="MorowAboutText">morowGram — a custom Telegram client\nBase: Telegram 13.4.3</string>
+    <string name="MorowVersion">morowGram %1$s</string>
     <string name="MorowAppearanceSection">Appearance</string>
     <string name="MorowIconTitle">App icon</string>
     <string name="MorowIconInfo">Choose one of the launcher icon variations.</string>

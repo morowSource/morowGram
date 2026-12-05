@@ -14,6 +14,7 @@
     <string name="MorowAboutRow">О morowGram</string>
     <string name="MorowAboutInfo">morowGram — кастомный клиент Telegram со своими настройками и оформлением.</string>
     <string name="MorowAboutText">morowGram — кастомный клиент Telegram\nБаза: Telegram 13.4.3</string>
+    <string name="MorowVersion">morowGram %1$s</string>
     <string name="MorowAppearanceSection">Оформление</string>
     <string name="MorowIconTitle">Иконка приложения</string>
     <string name="MorowIconInfo">Выберите один из вариантов иконки.</string>
