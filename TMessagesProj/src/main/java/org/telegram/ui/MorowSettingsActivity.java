@@ -283,8 +283,8 @@ public class MorowSettingsActivity extends UniversalFragment {
                 final String confidence = confidenceLabel(o.optString("confidence", "Low"));
                 final String date = new SimpleDateFormat("d MMMM yyyy", Locale.getDefault())
                         .format(new Date(unix * 1000L));
-                message = getString(R.string.MorowRegdateApprox, date)
-                        + "\n" + getString(R.string.MorowConfidence, confidence);
+                message = ApplicationLoader.applicationContext.getResources().getString(R.string.MorowRegdateApprox, date)
+                        + "\n" + ApplicationLoader.applicationContext.getResources().getString(R.string.MorowConfidence, confidence);
             }
         } catch (Throwable t) {
             message = t.toString();
@@ -316,12 +316,12 @@ public class MorowSettingsActivity extends UniversalFragment {
             } else {
                 final JSONObject o = new JSONObject(json);
                 final StringBuilder sb = new StringBuilder();
-                sb.append(getString(R.string.MorowProxyKind, o.optString("kind", "?")));
-                sb.append("\n").append(getString(R.string.MorowProxyHost, o.optString("host", "?")));
-                sb.append("\n").append(getString(R.string.MorowProxyPort, o.optInt("port", 0)));
+                sb.append(ApplicationLoader.applicationContext.getResources().getString(R.string.MorowProxyKind, o.optString("kind", "?")));
+                sb.append("\n").append(ApplicationLoader.applicationContext.getResources().getString(R.string.MorowProxyHost, o.optString("host", "?")));
+                sb.append("\n").append(ApplicationLoader.applicationContext.getResources().getString(R.string.MorowProxyPort, o.optInt("port", 0)));
                 final String name = o.optString("name", "");
                 if (!name.isEmpty()) {
-                    sb.append("\n").append(getString(R.string.MorowProxyName, name));
+                    sb.append("\n").append(ApplicationLoader.applicationContext.getResources().getString(R.string.MorowProxyName, name));
                 }
                 message = sb.toString();
             }
@@ -395,7 +395,7 @@ public class MorowSettingsActivity extends UniversalFragment {
                 message = getString(R.string.MorowCheckLinkSafe);
             } else {
                 final StringBuilder sb = new StringBuilder();
-                sb.append(getString(R.string.MorowCheckLinkScore, o.optInt("score", 0))).append("\n\n");
+                sb.append(ApplicationLoader.applicationContext.getResources().getString(R.string.MorowCheckLinkScore, o.optInt("score", 0))).append("\n\n");
                 for (int i = 0; i < reasons.length(); i++) {
                     sb.append("\u2022 ").append(reasons.optString(i)).append('\n');
                 }
