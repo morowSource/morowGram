@@ -21,6 +21,8 @@
     <string name="MorowInterfaceSection">Интерфейс</string>
     <string name="MorowShowNewsTab">Показывать вкладку «Новости»</string>
     <string name="MorowShowNewsTabInfo">Заменяет «Контакты» вкладкой «Новости». Применится после перезапуска.</string>
+    <string name="MorowHidePhone">Скрыть мой номер телефона</string>
+    <string name="MorowHidePhoneInfo">Скрывает ваш номер телефона в шапке настроек.</string>
     <string name="LanguageName">Русский</string>
     <string name="English">Английский</string>
     <string name="LanguageNameInEnglish">Russian</string>

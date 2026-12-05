@@ -5838,6 +5838,8 @@
     <string name="MorowInterfaceSection">Interface</string>
     <string name="MorowShowNewsTab">Show News tab</string>
     <string name="MorowShowNewsTabInfo">Places the News tab in place of Contacts. Takes effect after a restart.</string>
+    <string name="MorowHidePhone">Hide my phone number</string>
+    <string name="MorowHidePhoneInfo">Hides your phone number in the settings header.</string>
     <string name="AppIconChangedTo">App icon has been changed to %1$s</string>
     <string name="FileTooLarge">File Too Large</string>
     <string name="PremiumPreviewAppIcon">Premium App Icon</string>

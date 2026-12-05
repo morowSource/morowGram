@@ -36,6 +36,7 @@ public class MorowSettingsActivity extends UniversalFragment {
     private static final int ID_ABOUT = 1;
     private static final int ID_ICON = 2;
     private static final int ID_NEWS = 3;
+    private static final int ID_HIDE_PHONE = 4;
 
     private FrameLayout logoBanner;
 
@@ -117,6 +118,8 @@ public class MorowSettingsActivity extends UniversalFragment {
         items.add(UItem.asHeader(getString(R.string.MorowInterfaceSection)));
         items.add(UItem.asCheck(ID_NEWS, getString(R.string.MorowShowNewsTab)).setChecked(SharedSettings.morowShowNewsTab.get()));
         items.add(UItem.asShadow(getString(R.string.MorowShowNewsTabInfo)));
+        items.add(UItem.asCheck(ID_HIDE_PHONE, getString(R.string.MorowHidePhone)).setChecked(SharedSettings.morowHidePhone.get()));
+        items.add(UItem.asShadow(getString(R.string.MorowHidePhoneInfo)));
     }
 
     @Override
@@ -127,6 +130,9 @@ public class MorowSettingsActivity extends UniversalFragment {
             showIconPicker();
         } else if (item.id == ID_NEWS) {
             SharedSettings.morowShowNewsTab.set(!SharedSettings.morowShowNewsTab.get());
+            listView.adapter.update(true);
+        } else if (item.id == ID_HIDE_PHONE) {
+            SharedSettings.morowHidePhone.set(!SharedSettings.morowHidePhone.get());
             listView.adapter.update(true);
         }
     }

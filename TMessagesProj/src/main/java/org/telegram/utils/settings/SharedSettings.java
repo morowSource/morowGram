@@ -48,6 +48,10 @@ public final class SharedSettings {
     public static final BooleanSetting morowShowNewsTab =
         BooleanSetting.of("morow_show_news_tab", true);
 
+    /** morowGram: hide your own phone number in the settings header. */
+    public static final BooleanSetting morowHidePhone =
+        BooleanSetting.of("morow_hide_phone", false);
+
     private SharedSettings() {
     }
 }
