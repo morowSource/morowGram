@@ -6,6 +6,7 @@ obj/
 local.properties
 .env
 .env.*
+/_upstream/
 TMessagesProj/.cxx/
 TMessagesProj/jniLibs/
 TMessagesProj/jniRes/
