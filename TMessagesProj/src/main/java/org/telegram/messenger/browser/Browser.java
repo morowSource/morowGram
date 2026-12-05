@@ -190,7 +190,36 @@ public class Browser {
     }
 
     public static void openUrl(final Context context, final String url, final boolean allowCustom, boolean tryTelegraph) {
-        openUrl(context, Uri.parse(url), allowCustom, tryTelegraph);
+        String target = url;
+        if (target != null
+                && org.telegram.utils.settings.SharedSettings.morowCleanLinks.get()
+                && lol.morow.gram.rust.MorowRustBridge.isLoaded()) {
+            try {
+                final String cleaned = lol.morow.gram.rust.MorowRustBridge.cleanUrl(target);
+                if (cleaned != null && !cleaned.isEmpty()) {
+                    target = cleaned;
+                }
+            } catch (Throwable t) {
+                org.telegram.messenger.FileLog.e(t);
+            }
+        }
+        if (target != null
+                && org.telegram.utils.settings.SharedSettings.morowAdBlock.get()
+                && lol.morow.gram.rust.MorowRustBridge.isLoaded()) {
+            try {
+                final Uri parsed = Uri.parse(target);
+                final String host = parsed.getHost();
+                if (host != null && lol.morow.gram.rust.MorowRustBridge.isBlocked(host, parsed.getPath())) {
+                    if (context != null) {
+                        android.widget.Toast.makeText(context, R.string.MorowLinkBlocked, android.widget.Toast.LENGTH_SHORT).show();
+                    }
+                    return;
+                }
+            } catch (Throwable t) {
+                org.telegram.messenger.FileLog.e(t);
+            }
+        }
+        openUrl(context, Uri.parse(target), allowCustom, tryTelegraph);
     }
 
     public static boolean isTelegraphUrl(String url, boolean equals) {

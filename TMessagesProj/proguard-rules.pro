@@ -97,3 +97,8 @@
 # Use -keep to explicitly keep any other classes shrinking would remove
 #-dontoptimize
 #-dontobfuscate
+# morowGram native core (JNI). Method/field names must survive R8 for the JNI symbol lookup.
+-keep class lol.morow.gram.rust.MorowRustBridge { *; }
+-keepclasseswithmembernames class * {
+    native <methods>;
+}

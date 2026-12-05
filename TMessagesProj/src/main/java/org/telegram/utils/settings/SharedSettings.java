@@ -52,6 +52,14 @@ public final class SharedSettings {
     public static final BooleanSetting morowHidePhone =
         BooleanSetting.of("morow_hide_phone", false);
 
+    /** morowGram: strip tracker query parameters (utm_*, fbclid, gclid, ...) from opened links. */
+    public static final BooleanSetting morowCleanLinks =
+        BooleanSetting.of("morow_clean_links", true);
+
+    /** morowGram: block navigation to known telemetry / analytics hosts. */
+    public static final BooleanSetting morowAdBlock =
+        BooleanSetting.of("morow_adblock", true);
+
     private SharedSettings() {
     }
 }

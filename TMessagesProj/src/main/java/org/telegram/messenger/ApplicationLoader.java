@@ -304,6 +304,20 @@ public class ApplicationLoader extends Application {
             return;
         }
 
+        // morowGram native engine is mandatory for standalone builds: fail fast instead of
+        // silently degrading if libmorow_core.so is missing from the APK.
+        try {
+            lol.morow.gram.rust.MorowRustBridge.requireLoaded();
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.d("morow_core native engine v" + lol.morow.gram.rust.MorowRustBridge.version());
+            }
+        } catch (Throwable t) {
+            FileLog.e("morow_core native engine unavailable", t);
+            if (isStandaloneBuild()) {
+                throw new RuntimeException("morow_core native engine unavailable", t);
+            }
+        }
+
         // AndroidUtilities must be initialized before FileLog
         final String helloWorld = AndroidUtilities.getHelloWorld();
 
