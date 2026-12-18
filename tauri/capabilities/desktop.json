@@ -1,0 +1,8 @@
+{
+  "identifier": "desktop",
+  "description": "Additional permissions available on desktop platforms",
+  "local": true,
+  "webviews": ["*"],
+  "platforms": ["macOS", "windows", "linux"],
+  "permissions": ["updater:default"]
+}

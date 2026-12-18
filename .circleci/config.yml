@@ -1,0 +1,229 @@
+version: 2.1
+
+jobs:
+  android:
+    docker:
+      - image: cimg/android:2026.11.4-ndk
+    environment:
+      APP_TITLE: morowGram
+      APP_NAME: morowGram
+    steps:
+      - checkout
+
+      - restore_cache:
+          keys:
+            - npm-deps-v1-{{ checksum "package-lock.json" }}
+            - npm-deps-v1-
+      - restore_cache:
+          keys:
+            - cargo-android-v1-{{ checksum "tauri/Cargo.lock" }}
+            - cargo-android-v1-
+      - restore_cache:
+          keys:
+            - gradle-android-v1-{{ checksum "tauri/Cargo.lock" }}
+            - gradle-android-v1-
+
+      - run:
+          name: Install Node.js 26 and npm 12
+          command: |
+            curl -fsSL https://deb.nodesource.com/setup_26.x | sudo -E bash -
+            sudo apt-get install -y nodejs
+            sudo npm install -g npm@^12
+            node --version
+            npm --version
+
+      - run:
+          name: Install Rust stable and Android target
+          command: |
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable --profile minimal
+            echo 'export PATH="$HOME/.cargo/bin:$PATH"' >> "$BASH_ENV"
+            source "$BASH_ENV"
+            rustup target add aarch64-linux-android
+            rustc --version
+            cargo --version
+
+      - run:
+          name: Configure Android SDK and NDK environment
+          command: |
+            sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/home/circleci/android-sdk}}"
+            if [ ! -d "$sdk_root" ]; then
+              echo "ERROR: Android SDK not found at $sdk_root" >&2
+              exit 1
+            fi
+            ndk_home="${NDK_HOME:-${ANDROID_NDK_HOME:-}}"
+            if [ -z "$ndk_home" ] || [ ! -d "$ndk_home" ]; then
+              ndk_home="$(find "$sdk_root/ndk" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -V | tail -n 1)"
+            fi
+            if [ -z "$ndk_home" ] || [ ! -d "$ndk_home" ]; then
+              echo "ERROR: Android NDK not found under $sdk_root/ndk" >&2
+              exit 1
+            fi
+            echo "Using ANDROID_HOME=$sdk_root"
+            echo "Using NDK_HOME=$ndk_home"
+            {
+              echo "export ANDROID_HOME=\"$sdk_root\""
+              echo "export ANDROID_SDK_ROOT=\"$sdk_root\""
+              echo "export NDK_HOME=\"$ndk_home\""
+            } >> "$BASH_ENV"
+
+      - run:
+          name: Check required environment variables
+          command: |
+            missing=0
+            for name in TELEGRAM_API_ID TELEGRAM_API_HASH; do
+              if [ -z "${!name:-}" ]; then
+                echo "ERROR: $name is required. Set it in CircleCI Project Settings > Environment Variables." >&2
+                missing=1
+              fi
+            done
+            if [ "$missing" -ne 0 ]; then
+              exit 1
+            fi
+
+      - run:
+          name: Install npm dependencies
+          command: npm ci
+          no_output_timeout: 20m
+
+      - run:
+          name: Build web app
+          command: |
+            npm run build:production
+            test -f dist/index.html
+          no_output_timeout: 20m
+
+      - run:
+          name: Initialize Tauri Android project
+          command: |
+            mkdir -p artifacts
+            npx tauri info | tee artifacts/tauri-info.log || true
+            npx tauri android init --ci --skip-targets-install
+
+      - run:
+          name: Generate app icons and patch Android launcher icons
+          command: |
+            test -f tauri/icons/icon.png
+            npx tauri icon tauri/icons/icon.png
+            node scripts/patch-android-icons.mjs
+
+      - run:
+          name: Build Android release APK for arm64-v8a
+          command: |
+            set -o pipefail
+            npx tauri android build --apk --target aarch64 --ci 2>&1 | tee artifacts/tauri-android-build.log
+          no_output_timeout: 30m
+
+      - run:
+          name: Sign release APK
+          command: |
+            set -euo pipefail
+            apk_dir="tauri/gen/android/app/build/outputs/apk"
+            find "$apk_dir" -type f -name '*.apk' | sort > artifacts/built-apks.txt || true
+            apk="$(grep -E 'release(-unsigned)?\.apk$' artifacts/built-apks.txt | grep '/arm64-v8a/' | sed -n '1p' || true)"
+            if [ -z "$apk" ]; then
+              apk="$(grep -E 'release(-unsigned)?\.apk$' artifacts/built-apks.txt | grep '/universal/' | sed -n '1p' || true)"
+            fi
+            if [ -z "$apk" ]; then
+              apk="$(grep -E 'release(-unsigned)?\.apk$' artifacts/built-apks.txt | sed -n '1p' || true)"
+            fi
+            if [ -z "$apk" ]; then
+              echo "ERROR: release APK not found under $apk_dir" >&2
+              cat artifacts/built-apks.txt >&2 || true
+              exit 1
+            fi
+            echo "Signing $apk"
+
+            keystore="$HOME/keystores/morowgram.keystore"
+            mkdir -p "$(dirname "$keystore")"
+            key_alias="${ANDROID_KEY_ALIAS:-morowgram}"
+            if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ]; then
+              if [ -z "${ANDROID_KEYSTORE_PASSWORD:-}" ]; then
+                echo "ERROR: ANDROID_KEYSTORE_PASSWORD must be set when ANDROID_KEYSTORE_BASE64 is set." >&2
+                exit 1
+              fi
+              printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+              store_password="$ANDROID_KEYSTORE_PASSWORD"
+              key_password="${ANDROID_KEY_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}"
+              echo "Using keystore from ANDROID_KEYSTORE_BASE64 (alias: $key_alias)"
+            else
+              store_password="${ANDROID_KEYSTORE_PASSWORD:-morowgram-ci}"
+              key_password="${ANDROID_KEY_PASSWORD:-$store_password}"
+              rm -f "$keystore"
+              keytool_bin="keytool"
+              if [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/keytool" ]; then
+                keytool_bin="$JAVA_HOME/bin/keytool"
+              fi
+              "$keytool_bin" -genkeypair -v -keystore "$keystore" -alias "$key_alias" \
+                -keyalg RSA -keysize 2048 -validity 10000 \
+                -storepass "$store_password" -keypass "$key_password" \
+                -dname "CN=morowGram, O=morowGram, C=RU"
+              echo "Generated CI signing keystore (alias: $key_alias)"
+            fi
+
+            build_tools="${ANDROID_HOME:-/home/circleci/android-sdk}/build-tools"
+            apksigner="$(find "$build_tools" -type f -name apksigner | sort -V | tail -n 1)"
+            if [ -z "$apksigner" ] || [ ! -x "$apksigner" ]; then
+              echo "ERROR: apksigner not found in $build_tools" >&2
+              exit 1
+            fi
+            "$apksigner" sign \
+              --ks "$keystore" \
+              --ks-key-alias "$key_alias" \
+              --ks-pass "pass:$store_password" \
+              --key-pass "pass:$key_password" \
+              --out morowgram-arm64.apk \
+              "$apk"
+            rm -f "$keystore"
+            "$apksigner" verify --verbose --print-certs morowgram-arm64.apk | tee artifacts/apksigner-verify.log
+
+            unzip -l morowgram-arm64.apk > artifacts/apk-contents.txt
+            if ! grep -q 'lib/arm64-v8a/' artifacts/apk-contents.txt; then
+              echo "ERROR: arm64-v8a native libraries are missing from the APK." >&2
+              exit 1
+            fi
+            if grep -Eq 'lib/(armeabi-v7a|x86|x86_64)/' artifacts/apk-contents.txt; then
+              echo "ERROR: APK contains non-arm64-v8a native libraries." >&2
+              exit 1
+            fi
+
+      - run:
+          name: Collect build info
+          command: |
+            {
+              echo "morowGram Android build"
+              echo "commit=${CIRCLE_SHA1:-unknown}"
+              node --version
+              npm --version
+              rustc --version
+              cargo --version
+              java -version 2>&1
+              npx tauri --version
+              sha256sum morowgram-arm64.apk
+              grep 'lib/' artifacts/apk-contents.txt
+            } > artifacts/build-info.txt
+            cat artifacts/build-info.txt
+
+      - save_cache:
+          key: npm-deps-v1-{{ checksum "package-lock.json" }}
+          paths:
+            - ~/.npm
+      - save_cache:
+          key: cargo-android-v1-{{ checksum "tauri/Cargo.lock" }}
+          paths:
+            - ~/.cargo
+            - tauri/target
+      - save_cache:
+          key: gradle-android-v1-{{ checksum "tauri/Cargo.lock" }}
+          paths:
+            - ~/.gradle/caches
+            - ~/.gradle/wrapper
+
+      - store_artifacts:
+          path: morowgram-arm64.apk
+      - store_artifacts:
+          path: artifacts
+
+workflows:
+  build-android:
+    jobs:
+      - android

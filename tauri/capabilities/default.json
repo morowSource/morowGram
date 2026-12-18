@@ -1,0 +1,23 @@
+{
+  "identifier": "default",
+  "description": "Permissions available to morowGram app content",
+  "local": true,
+  "webviews": ["*"],
+  "permissions": [
+    "allow-mark-title-bar-overlay",
+    "allow-set-notifications-count",
+    "allow-set-window-title",
+    "allow-open-new-window-cmd",
+    "allow-save-current-url",
+    "allow-set-menu-translations",
+    "allow-take-pending-deep-links",
+    "core:event:default",
+    "core:window:allow-is-fullscreen",
+    "core:window:allow-start-dragging",
+    "process:default",
+    "notification:allow-is-permission-granted",
+    "notification:allow-notify",
+    "notification:allow-request-permission",
+    "shell:default"
+  ]
+}
