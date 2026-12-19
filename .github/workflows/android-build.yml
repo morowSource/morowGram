@@ -1,0 +1,245 @@
+name: Android build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-build
+  cancel-in-progress: false
+
+env:
+  APP_NAME: morowGram
+  APP_TITLE: morowGram
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Node.js 26
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '26'
+
+      - name: Use npm 12
+        run: |
+          npm install -g npm@^12
+          node --version
+          npm --version
+
+      - name: Set up Java 21
+        run: |
+          set -euo pipefail
+          if [ -n "${JAVA_HOME_21_X64:-}" ] && [ -x "${JAVA_HOME_21_X64}/bin/java" ]; then
+            echo "JAVA_HOME=${JAVA_HOME_21_X64}" >> "$GITHUB_ENV"
+            echo "${JAVA_HOME_21_X64}/bin" >> "$GITHUB_PATH"
+            echo "Using Java from JAVA_HOME_21_X64"
+          else
+            echo "JAVA_HOME_21_X64 is not available; using the runner's default Java"
+            java -version
+          fi
+
+      - name: Set up Rust with Android target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Configure Android SDK and NDK
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$sdk" ]; then
+            echo "Android SDK not found at $sdk" >&2
+            exit 1
+          fi
+          ndk="$(find "$sdk/ndk" -mindepth 1 -maxdepth 1 -type d -name '29.*' 2>/dev/null | sort -V | tail -n 1 || true)"
+          if [ -z "$ndk" ]; then
+            ndk="$(find "$sdk/ndk" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -V | tail -n 1 || true)"
+          fi
+          if [ -z "$ndk" ] || [ ! -d "$ndk" ]; then
+            echo "Android NDK not found under $sdk/ndk" >&2
+            exit 1
+          fi
+          {
+            echo "ANDROID_HOME=$sdk"
+            echo "ANDROID_SDK_ROOT=$sdk"
+            echo "NDK_HOME=$ndk"
+            echo "ANDROID_NDK_HOME=$ndk"
+            echo "ANDROID_NDK_ROOT=$ndk"
+          } >> "$GITHUB_ENV"
+          echo "Using ANDROID_HOME=$sdk"
+          echo "Using NDK=$ndk"
+
+      - name: Cache npm
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.npm
+          key: morow-npm-v1-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            morow-npm-v1-${{ runner.os }}-
+
+      - name: Cache Cargo registry
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: morow-cargo-v1-${{ runner.os }}-${{ hashFiles('tauri/Cargo.lock') }}
+          restore-keys: |
+            morow-cargo-v1-${{ runner.os }}-
+
+      - name: Cache Gradle
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: morow-gradle-v1-${{ runner.os }}-${{ hashFiles('tauri/Cargo.lock') }}
+          restore-keys: |
+            morow-gradle-v1-${{ runner.os }}-
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build web app
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TELEGRAM_API_ID:-}" ] || [ -z "${TELEGRAM_API_HASH:-}" ]; then
+            echo "TELEGRAM_API_ID and TELEGRAM_API_HASH repository secrets are required" >&2
+            exit 1
+          fi
+          npm run build:production
+          test -f dist/index.html
+
+      - name: Initialize Tauri Android project
+        run: npx tauri android init --ci --skip-targets-install
+
+      - name: Generate icons and patch Android project
+        run: |
+          set -euo pipefail
+          test -f tauri/icons/icon.png
+          npx tauri icon tauri/icons/icon.png
+          node scripts/patch-android-icons.mjs
+
+      - name: Build release APK (arm64-v8a)
+        run: |
+          set -o pipefail
+          npx tauri android build --apk --target aarch64 --ci 2>&1 | tee tauri-android-build.log
+
+      - name: Sign APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          apk_dir="tauri/gen/android/app/build/outputs/apk"
+          find "$apk_dir" -type f -name '*.apk' | sort | tee /tmp/built-apks.txt
+          apk="$(grep -E 'release(-unsigned)?\.apk$' /tmp/built-apks.txt | grep '/arm64-v8a/' | head -n 1 || true)"
+          if [ -z "$apk" ]; then
+            apk="$(grep -E 'release(-unsigned)?\.apk$' /tmp/built-apks.txt | grep '/universal/' | head -n 1 || true)"
+          fi
+          if [ -z "$apk" ]; then
+            apk="$(grep -E 'release(-unsigned)?\.apk$' /tmp/built-apks.txt | head -n 1 || true)"
+          fi
+          if [ -z "$apk" ]; then
+            echo "No release APK found" >&2
+            exit 1
+          fi
+          echo "Signing $apk"
+
+          work="$RUNNER_TEMP/morowgram-sign"
+          mkdir -p "$work"
+          keystore="$work/morowgram.keystore"
+          key_alias="${KEY_ALIAS:-morowgram}"
+          store_password="${KEYSTORE_PASSWORD:-morowgram-ci}"
+          key_password="${KEY_PASSWORD:-$store_password}"
+          keytool_bin="keytool"
+          if [ -n "${JAVA_HOME:-}" ] && [ -x "${JAVA_HOME}/bin/keytool" ]; then
+            keytool_bin="${JAVA_HOME}/bin/keytool"
+          fi
+          use_provided=false
+          if [ -n "${KEYSTORE_BASE64:-}" ] && [ -n "${KEYSTORE_PASSWORD:-}" ]; then
+            if printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore" 2>/dev/null \
+              && "$keytool_bin" -list -keystore "$keystore" -storepass "$store_password" >/dev/null 2>&1 \
+              && "$keytool_bin" -list -alias "$key_alias" -keystore "$keystore" -storepass "$store_password" >/dev/null 2>&1; then
+              use_provided=true
+              echo "Using repository keystore"
+            else
+              echo "Repository keystore is invalid or alias is missing; using a temporary keystore"
+            fi
+            if [ "$use_provided" != true ]; then
+              rm -f "$keystore"
+            fi
+          fi
+          if [ "$use_provided" != true ]; then
+            store_password="${KEYSTORE_PASSWORD:-morowgram-ci}"
+            key_password="${KEY_PASSWORD:-$store_password}"
+            "$keytool_bin" -genkeypair -v -keystore "$keystore" -alias "$key_alias" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$store_password" -keypass "$key_password" \
+              -dname "CN=morowGram, O=morowGram, C=RU" >/dev/null
+            echo "Generated temporary CI keystore"
+          fi
+
+          build_tools="${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools"
+          zipalign="$(find "$build_tools" -type f -name zipalign | sort -V | tail -n 1)"
+          apksigner="$(find "$build_tools" -type f -name apksigner | sort -V | tail -n 1)"
+          if [ -z "$zipalign" ] || [ -z "$apksigner" ]; then
+            echo "zipalign or apksigner not found" >&2
+            exit 1
+          fi
+          aligned="$work/aligned.apk"
+          "$zipalign" -p -f 4 "$apk" "$aligned"
+          "$apksigner" sign \
+            --ks "$keystore" \
+            --ks-key-alias "$key_alias" \
+            --ks-pass "pass:$store_password" \
+            --key-pass "pass:$key_password" \
+            --out morowgram-arm64.apk \
+            "$aligned"
+          rm -f "$keystore" "$aligned"
+          "$apksigner" verify --verbose --print-certs morowgram-arm64.apk | tee apksigner-verify.log
+          unzip -l morowgram-arm64.apk | tee apk-contents.txt | grep 'lib/'
+          if ! grep -q 'lib/arm64-v8a/' apk-contents.txt; then
+            echo "arm64-v8a native libraries are missing" >&2
+            exit 1
+          fi
+          if grep -Eq 'lib/(armeabi-v7a|x86|x86_64)/' apk-contents.txt; then
+            echo "APK contains non-arm64-v8a native libraries" >&2
+            exit 1
+          fi
+          sha256sum morowgram-arm64.apk | tee apk-sha256.txt
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: morowgram-arm64-apk
+          path: morowgram-arm64.apk
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Write summary
+        if: always()
+        run: |
+          {
+            echo "### morowGram Android build"
+            echo
+            echo "- Commit: \`${GITHUB_SHA}\`"
+            echo "- Artifact: \`morowgram-arm64-apk\` (7 days)"
+            if [ -f apk-sha256.txt ]; then
+              echo "- SHA256: \`$(cut -d' ' -f1 apk-sha256.txt)\`"
+            fi
+            echo "- ABI: arm64-v8a only"
+          } >> "$GITHUB_STEP_SUMMARY"

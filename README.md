@@ -21,12 +21,14 @@
 
 ## Android-сборка
 
-Сборка и тесты выполняются только в **CircleCI** (workflow `build-android`, файл `.circleci/config.yml`). Локальная сборка APK не требуется и не запускается.
+Основная сборка — в **GitHub Actions**: workflow `Android build` (`.github/workflows/android-build.yml`). Артефакт — `morowgram-arm64-apk` (APK для `arm64-v8a`, хранение 7 дней). В репозитории также оставлен `.circleci/config.yml` как альтернативный конфиг для CircleCI.
 
-Требуемые переменные окружения проекта CircleCI:
+Секреты репозитория (Settings → Secrets and variables → Actions):
 
 - `TELEGRAM_API_ID`, `TELEGRAM_API_HASH` — обязательные;
-- `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` — опционально для постоянной подписи. Без них CI генерирует временный keystore на каждый запуск.
+- `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` — опционально. Если keystore не задан или не подходит, сборка подписывается временным ключом.
+
+Перед сборкой при необходимости очистите кэш раннеров вручную через workflow `Clear Actions caches` (`.github/workflows/clear-caches.yml`).
 
 Параметры приложения: package id `lol.morow.gram`, product name `morowGram`, `minSdk 26`, ABI `arm64-v8a`. Артефакт: `morowgram-arm64.apk`.
 
@@ -39,7 +41,7 @@ npm i
 npm run dev
 ```
 
-Файл `.env` не коммитится. Секреты для сборки передаются через окружение CircleCI.
+Файл `.env` не коммитится. Секреты для сборки передаются через окружение CI (GitHub Actions / CircleCI).
 
 ## Основа проекта
 
