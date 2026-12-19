@@ -1,9 +1,6 @@
-// Android keeps the full glass look at rest and suspends live backdrop blur only while content is scrolling or
-// heavy transitions are running, when the extra blur pass costs the most frames.
-html.morow-android body.morow-scrolling,
-html.morow-android body.is-scrolling-messages,
-html.morow-android body.is-heavy-animating {
-  --glass-filter: none;
+// Android WebView pays per-frame for the blur radius, so glass keeps blur always on with a lighter kernel.
+html.morow-android {
+  --glass-filter: blur(0.75rem) saturate(150%);
 }
 
 html.morow-android body {
@@ -11,6 +8,37 @@ html.morow-android body {
   --layer-transition-behind: 280ms cubic-bezier(0.22, 1, 0.36, 1);
   --slide-transition: 320ms cubic-bezier(0.22, 1, 0.36, 1);
   --top-stack-transition: 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+// System bar areas take the theme surface color instead of showing the chat wallpaper behind them.
+html.morow-android::before,
+html.morow-android::after {
+  pointer-events: none;
+  content: "";
+
+  position: fixed;
+  z-index: 2147483000;
+  right: 0;
+  left: 0;
+
+  background-color: var(--color-background);
+}
+
+html.morow-android::before {
+  top: 0;
+  height: var(--safe-area-top, 0px);
+}
+
+html.morow-android::after {
+  bottom: 0;
+  height: var(--safe-area-bottom, 0px);
+}
+
+html.morow-android:has(#MediaViewer[open])::before,
+html.morow-android:has(#MediaViewer[open])::after,
+html.morow-android:has(#StoryViewer.shown)::before,
+html.morow-android:has(#StoryViewer.shown)::after {
+  display: none;
 }
 
 html.morow-android .Transition_slide-to,

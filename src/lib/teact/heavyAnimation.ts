@@ -18,7 +18,6 @@ export function beginHeavyAnimation(duration = AUTO_END_TIMEOUT, isBlocking = fa
 
   if (counter === 1) {
     setIsAnimating(true);
-    document.body?.classList.add('is-heavy-animating');
   }
 
   if (isBlocking) {
@@ -43,7 +42,6 @@ export function beginHeavyAnimation(duration = AUTO_END_TIMEOUT, isBlocking = fa
 
     if (counter === 0) {
       setIsAnimating(false);
-      document.body?.classList.remove('is-heavy-animating');
     }
 
     if (isBlocking) {

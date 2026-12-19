@@ -29,12 +29,8 @@ const SAFE_AREA_STYLE_VARS = [
   '--safe-area-bottom',
   '--safe-area-left',
 ] as const;
-const SCROLL_IDLE_DELAY_MS = 180;
-
 let isPasteHandlerInstalled = false;
 let isSafeAreaListenersInstalled = false;
-let isScrollPerformanceListenerInstalled = false;
-let scrollIdleTimeout: number | undefined;
 
 export function applyMorowSettings(settings: MorowSettings) {
   const root = document.documentElement;
@@ -96,11 +92,6 @@ export function setupMorowDom() {
     attributeFilter: ['class'],
   });
 
-  if (IS_ANDROID && !isScrollPerformanceListenerInstalled) {
-    isScrollPerformanceListenerInstalled = true;
-    document.addEventListener('scroll', handleMorowScroll, { capture: true, passive: true });
-  }
-
   if (isPasteHandlerInstalled) return;
   isPasteHandlerInstalled = true;
 
@@ -119,16 +110,6 @@ function syncMorowSafeAreaInsets() {
   } catch {
     // Safe-area reads must not break app startup
   }
-}
-
-function handleMorowScroll() {
-  document.body.classList.add('morow-scrolling');
-
-  window.clearTimeout(scrollIdleTimeout);
-  scrollIdleTimeout = window.setTimeout(() => {
-    document.body.classList.remove('morow-scrolling');
-    scrollIdleTimeout = undefined;
-  }, SCROLL_IDLE_DELAY_MS);
 }
 
 function syncMorowSystemBars() {
