@@ -19,7 +19,10 @@ declare global {
     MorowAndroid?: {
       setIcon: (iconId: string) => string;
       getIcon: () => string;
+      getSafeAreaInsets?: () => string;
+      setSystemBarAppearance?: (isDark: boolean) => string;
     };
+    morowApplySafeAreaInsets?: (top: number, right: number, bottom: number, left: number) => void;
   }
 }
 

@@ -40,9 +40,9 @@
   height: var(--middle-header-height);
   margin: 0 auto;
   padding-top: 0.25rem;
-  padding-right: max(0.8125rem, env(safe-area-inset-right));
+  padding-right: max(0.8125rem, var(--safe-area-right, 0px));
   padding-bottom: 0.25rem;
-  padding-left: max(0.25rem, env(safe-area-inset-left));
+  padding-left: max(0.25rem, var(--safe-area-left, 0px));
   border-radius: 2rem;
 
   // On a pseudo-element, as the desktop results dropdown inside it blurs too
@@ -103,8 +103,8 @@
   }
 
   @media (max-width: 600px) {
-    padding-right: max(0.5rem, env(safe-area-inset-right));
-    padding-left: max(0.5rem, env(safe-area-inset-left));
+    padding-right: max(0.5rem, var(--safe-area-right, 0px));
+    padding-left: max(0.5rem, var(--safe-area-left, 0px));
   }
 }
 
@@ -194,7 +194,7 @@
     width: calc(100% - var(--middle-panel-inline-padding) * 2);
     max-width: calc(var(--messages-container-width) - var(--middle-panel-inline-padding) * 2);
     // Leave a gap above the bottom navigation island (3.5rem island + 0.5rem gap + safe area).
-    max-height: calc(100% - var(--middle-header-height) - 5.5rem - env(safe-area-inset-bottom));
+    max-height: calc(100% - var(--middle-header-height) - 5.5rem - var(--safe-area-bottom, 0px));
     margin: 0 auto;
     padding: 0;
     border-radius: 1.375rem;
@@ -326,9 +326,9 @@
 
   position: absolute;
   right: 0;
-  bottom: calc(var(--composer-bottom-gap-mobile) + env(safe-area-inset-bottom));
+  bottom: calc(var(--composer-bottom-gap-mobile) + var(--safe-area-bottom, 0px));
   left: 0;
-  transform: translateY(calc(100% + var(--composer-bottom-gap-mobile) + env(safe-area-inset-bottom)));
+  transform: translateY(calc(100% + var(--composer-bottom-gap-mobile) + var(--safe-area-bottom, 0px)));
 
   display: flex;
   align-items: center;
@@ -337,8 +337,8 @@
   max-width: calc(var(--messages-container-width) - var(--middle-panel-inline-padding) * 2);
   height: 3.5rem;
   margin: 0 auto;
-  padding-right: max(1.25rem, env(safe-area-inset-right));
-  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, var(--safe-area-right, 0px));
+  padding-left: max(1rem, var(--safe-area-left, 0px));
   border-radius: var(--border-radius-messages);
 
   // On a pseudo-element, as the navigation buttons above it blur too

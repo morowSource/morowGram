@@ -47,7 +47,7 @@
   pointer-events: none;
   position: absolute;
   padding:
-    0 env(safe-area-inset-right, 0px)
-    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    0 var(--safe-area-right, 0px)
+    var(--safe-area-bottom, 0px) var(--safe-area-left, 0px);
   visibility: hidden;
 }

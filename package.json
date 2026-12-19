@@ -30,6 +30,7 @@
     "lang:ts": "tsx ./dev/generateLangTypes.js",
     "lang:initial": "tsx ./dev/generateInitialLangFallback.js",
     "icons:build": "tsx ./dev/buildIcons.ts",
+    "morow-icons:build": "node ./scripts/generate-morow-icons.mjs",
     "tgs:avif": "tsx ./dev/tgsToAvif.ts",
     "test": "cross-env APP_ENV=test vitest run --silent=true",
     "postinstall": "node -e \"require('fs').rmSync('.cache', { recursive: true, force: true })\"",

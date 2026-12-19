@@ -1,6 +1,6 @@
 export type MorowReadProtectionMode = 'off' | 'all' | 'selected';
 
-export type MorowIconId = 'morow' | 'night' | 'gold' | 'coral';
+export type MorowIconId = string;
 
 export interface MorowCustomTheme {
   id: string;

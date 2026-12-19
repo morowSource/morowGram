@@ -22,13 +22,6 @@ type StateProps = {
   iconId: MorowIconId;
 };
 
-const ICON_NAME_KEYS: Record<MorowIconId, string> = {
-  morow: 'iconMorow',
-  night: 'iconNight',
-  gold: 'iconGold',
-  coral: 'iconCoral',
-};
-
 const MorowIcons = ({
   isActive,
   onReset,
@@ -43,7 +36,7 @@ const MorowIcons = ({
   });
 
   useEffect(() => {
-    const currentIcon = window.MorowAndroid?.getIcon() as MorowIconId | undefined;
+    const currentIcon = window.MorowAndroid?.getIcon();
     if (currentIcon && currentIcon !== iconId && MOROW_ICON_VARIANTS.some((variant) => variant.id === currentIcon)) {
       setMorowSettingOption({ iconId: currentIcon });
     }
@@ -73,10 +66,8 @@ const MorowIcons = ({
                   alt=""
                   draggable={false}
                 />
-                <span className="morow-icon-card__name">{t(ICON_NAME_KEYS[variant.id])}</span>
-                <span className="morow-icon-card__check">
-                  {isActiveIcon ? t('iconSelected') : variant.name}
-                </span>
+                <span className="morow-icon-card__name">{variant.name}</span>
+                {isActiveIcon && <span className="morow-icon-card__check">{t('iconSelected')}</span>}
               </button>
             );
           })}

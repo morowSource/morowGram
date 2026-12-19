@@ -8,25 +8,34 @@ import {
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { TELEGRAM_LOGO_PATHS } from './telegramLogoPath.mjs';
+
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ANDROID_DIR = join(REPO_ROOT, 'tauri', 'gen', 'android');
 const MAIN_DIR = join(ANDROID_DIR, 'app', 'src', 'main');
 const MANIFEST_PATH = join(MAIN_DIR, 'AndroidManifest.xml');
 const RES_DIR = join(MAIN_DIR, 'res');
 const PROGUARD_PATH = join(ANDROID_DIR, 'app', 'proguard-rules.pro');
+const ICON_VARIANTS_PATH = join(REPO_ROOT, 'src', 'morow', 'iconVariants.json');
 
-const ICONS = [
-  { id: 'morow', alias: 'IconMorow', colors: ['#4C86FF', '#1B2F87'], enabled: true },
-  { id: 'night', alias: 'IconNight', colors: ['#2C3650', '#0A0E16'] },
-  { id: 'gold', alias: 'IconGold', colors: ['#C9992A', '#8E6412'] },
-  { id: 'coral', alias: 'IconCoral', colors: ['#FF9A8C', '#D64F5A'] },
-];
+const ICON_VARIANTS = JSON.parse(readFileSync(ICON_VARIANTS_PATH, 'utf8'));
 const DEFAULT_ICON = 'morow';
-const BRAND_FOREGROUND = 'ic_launcher_brand_foreground';
-const JS_INTERFACE_MARKER = 'webView.addJavascriptInterface(IconSwitcher(applicationContext), "MorowAndroid")';
+const ICONS = ICON_VARIANTS.map((variant) => ({
+  ...variant,
+  alias: `Icon${variant.id.charAt(0).toUpperCase()}${variant.id.slice(1)}`,
+  enabled: variant.id === DEFAULT_ICON,
+}));
+const JS_INTERFACE_MARKER = 'webView.addJavascriptInterface(IconSwitcher(this), "MorowAndroid")';
+const SAFE_AREA_MARKER = 'IconSwitcher.updateSafeArea';
 const ACTIVITY_PATTERN = /<activity(?=\s)(?=[^>]*android:name="(?:[^"]*\.)?MainActivity")[^>]*>[\s\S]*?<\/activity>/;
-const ALIAS_PATTERN = /\n\n[ \t]*<activity-alias(?=[^>]*android:name="\.Icon(?:Morow|Night|Gold|Coral)")[^>]*>[\s\S]*?<\/activity-alias>/g;
-const PAPER_PLANE_PATH = 'M2.01,21 L23,12 L2.01,3 L2,10 L17,12 L2,14 Z';
+const ALIAS_PATTERN = /\n\n[ \t]*<activity-alias(?=[^>]*android:name="\.Icon[^"]*")[^>]*>[\s\S]*?<\/activity-alias>/g;
+const KOTLIN_IMPORTS = [
+  'android.graphics.Color',
+  'android.os.Build',
+  'android.view.View',
+  'android.view.WindowInsets',
+  'android.webkit.WebView',
+];
 
 function fail(message) {
   throw new Error(message);
@@ -101,6 +110,9 @@ function patchManifest(manifest) {
     'android:roundIcon="@mipmap/ic_launcher_round"',
     `android:roundIcon="@mipmap/ic_launcher_${DEFAULT_ICON}"`,
   );
+  if (!updated.includes('android:hardwareAccelerated=')) {
+    updated = updated.replace('<application', '<application android:hardwareAccelerated="true"');
+  }
 
   const activity = updated.match(ACTIVITY_PATTERN)?.[0];
   if (!activity) {
@@ -164,62 +176,143 @@ function findMatchingBrace(source, openIndex) {
   return -1;
 }
 
-function patchMainActivity(source) {
-  const hasOverride = source.includes('override fun onWebViewCreate(webView: WebView)');
-  const hasInterface = source.includes(JS_INTERFACE_MARKER);
-  if (hasOverride && hasInterface) {
-    return source;
-  }
-  if (hasOverride !== hasInterface) {
-    fail('MainActivity.kt has an incomplete icon-switcher patch; delete tauri/gen/android and run `npx tauri android init` again');
-  }
-
+function ensureKotlinImports(source) {
   let updated = source;
-  if (!/^import android\.webkit\.WebView\s*$/m.test(updated)) {
+  for (const importPath of KOTLIN_IMPORTS) {
+    const importPattern = new RegExp(`^import ${importPath.replaceAll('.', '\\.')}\\s*$`, 'm');
+    if (importPattern.test(updated)) continue;
+
     const imports = [...updated.matchAll(/^import .*$/gm)];
     if (imports.length > 0) {
       const lastImport = imports[imports.length - 1];
       const insertAt = lastImport.index + lastImport[0].length;
-      updated = `${updated.slice(0, insertAt)}\nimport android.webkit.WebView${updated.slice(insertAt)}`;
+      updated = `${updated.slice(0, insertAt)}\nimport ${importPath}${updated.slice(insertAt)}`;
     } else {
       const packageLine = /^package .*$/m.exec(updated);
       if (!packageLine) {
         fail('Could not find package declaration in MainActivity.kt');
       }
       const insertAt = packageLine.index + packageLine[0].length;
-      updated = `${updated.slice(0, insertAt)}\n\nimport android.webkit.WebView${updated.slice(insertAt)}`;
+      updated = `${updated.slice(0, insertAt)}\n\nimport ${importPath}${updated.slice(insertAt)}`;
     }
   }
+  return updated;
+}
 
+function buildWebViewMethod() {
+  return `  @Suppress("DEPRECATION")
+  override fun onWebViewCreate(webView: WebView) {
+    super.onWebViewCreate(webView)
+    ${JS_INTERFACE_MARKER}
+    enableMorowEdgeToEdge()
+    webView.setOnApplyWindowInsetsListener { _, insets ->
+      val density = resources.displayMetrics.density
+      val top: Int
+      val right: Int
+      val bottom: Int
+      val left: Int
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+        top = bars.top
+        right = bars.right
+        bottom = bars.bottom
+        left = bars.left
+      } else {
+        top = insets.systemWindowInsetTop
+        right = insets.systemWindowInsetRight
+        bottom = insets.systemWindowInsetBottom
+        left = insets.systemWindowInsetLeft
+      }
+      val topDp = top / density
+      val rightDp = right / density
+      val bottomDp = bottom / density
+      val leftDp = left / density
+      IconSwitcher.updateSafeArea(topDp, rightDp, bottomDp, leftDp)
+      webView.post {
+        webView.evaluateJavascript(
+          "window.morowApplySafeAreaInsets&&window.morowApplySafeAreaInsets(" +
+            topDp + "," + rightDp + "," + bottomDp + "," + leftDp + ")",
+          null,
+        )
+      }
+      insets
+    }
+    webView.requestApplyInsets()
+  }
+
+  @Suppress("DEPRECATION")
+  private fun enableMorowEdgeToEdge() {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+      window.setDecorFitsSystemWindows(false)
+    } else {
+      window.decorView.systemUiVisibility = window.decorView.systemUiVisibility or
+        View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+        View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+        View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+    }
+    window.statusBarColor = Color.TRANSPARENT
+    window.navigationBarColor = Color.TRANSPARENT
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+      window.isStatusBarContrastEnforced = false
+      window.isNavigationBarContrastEnforced = false
+    }
+  }
+`;
+}
+
+function patchMainActivity(source) {
+  if (source.includes(SAFE_AREA_MARKER) && source.includes('enableMorowEdgeToEdge')) {
+    return source;
+  }
+
+  let updated = ensureKotlinImports(source);
   const classMatch = /class\s+MainActivity\s*:\s*TauriActivity\s*\(\s*\)\s*\{/.exec(updated);
   if (!classMatch) {
     fail('Could not find `class MainActivity : TauriActivity()` in MainActivity.kt');
   }
-  const openBrace = classMatch.index + classMatch[0].length - 1;
-  const closeBrace = findMatchingBrace(updated, openBrace);
-  if (closeBrace === -1) {
+  const classOpenBrace = classMatch.index + classMatch[0].length - 1;
+  const classCloseBrace = findMatchingBrace(updated, classOpenBrace);
+  if (classCloseBrace === -1) {
     fail('Could not find the closing brace of the MainActivity class');
   }
 
-  const override = `\n  override fun onWebViewCreate(webView: WebView) {\n    super.onWebViewCreate(webView)\n    ${JS_INTERFACE_MARKER}\n  }\n`;
-  updated = `${updated.slice(0, closeBrace)}${override}${updated.slice(closeBrace)}`;
+  const existingOverridePattern = /override fun onWebViewCreate\(webView: WebView\)\s*\{/;
+  const existingOverride = existingOverridePattern.exec(updated);
+  const methodBlock = buildWebViewMethod();
+  if (existingOverride) {
+    const methodOpenBrace = existingOverride.index + existingOverride[0].length - 1;
+    const methodCloseBrace = findMatchingBrace(updated, methodOpenBrace);
+    if (methodCloseBrace === -1) {
+      fail('Could not find the closing brace of onWebViewCreate in MainActivity.kt');
+    }
+    updated = `${updated.slice(0, existingOverride.index)}${methodBlock}${updated.slice(methodCloseBrace + 1)}`;
+  } else {
+    updated = `${updated.slice(0, classCloseBrace)}\n${methodBlock}${updated.slice(classCloseBrace)}`;
+  }
 
-  if (!updated.includes(JS_INTERFACE_MARKER)) {
-    fail('Failed to add onWebViewCreate to MainActivity.kt');
+  if (!updated.includes(JS_INTERFACE_MARKER) || !updated.includes(SAFE_AREA_MARKER)) {
+    fail('Failed to patch MainActivity.kt for icons and Android safe areas');
   }
   return updated;
 }
 
 function iconSwitcherSource(packageName) {
+  const iconMap = ICONS.map(({ id, alias }) => `      "${id}" to "${alias}",`).join('\n');
+
   return `package ${packageName}
 
+import android.app.Activity
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Build
 import android.util.Log
+import android.view.View
+import android.view.WindowInsetsController
 import android.webkit.JavascriptInterface
 
 class IconSwitcher(context: Context) {
+  private val hostContext: Context = context
   private val appContext: Context = context.applicationContext ?: context
   private val packageManager = appContext.packageManager
   private val preferences = appContext.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
@@ -250,6 +343,37 @@ class IconSwitcher(context: Context) {
     } catch (error: Exception) {
       "error: " + (error.message ?: error.javaClass.simpleName)
     }
+  }
+
+  @JavascriptInterface
+  fun getSafeAreaInsets(): String {
+    return "$safeTop,$safeRight,$safeBottom,$safeLeft"
+  }
+
+  @JavascriptInterface
+  fun setSystemBarAppearance(isDark: Boolean): String {
+    val activity = hostContext as? Activity ?: return "error: no activity"
+    activity.runOnUiThread {
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        val controller = activity.window.insetsController
+        if (controller != null) {
+          val lightFlags = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+            WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+          controller.setSystemBarsAppearance(if (isDark) 0 else lightFlags, lightFlags)
+        }
+      } else {
+        var flags = activity.window.decorView.systemUiVisibility
+        if (isDark) {
+          flags = flags and View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR.inv() and
+            View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR.inv()
+        } else {
+          flags = flags or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or
+            View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+        }
+        activity.window.decorView.systemUiVisibility = flags
+      }
+    }
+    return "ok"
   }
 
   private fun enforceStoredIcon() {
@@ -298,11 +422,27 @@ class IconSwitcher(context: Context) {
     private const val KEY_ICON = "icon"
     private const val DEFAULT_ICON = "morow"
     private val ICONS = linkedMapOf(
-      "morow" to "IconMorow",
-      "night" to "IconNight",
-      "gold" to "IconGold",
-      "coral" to "IconCoral",
+${iconMap}
     )
+
+    @Volatile
+    private var safeTop = 0f
+
+    @Volatile
+    private var safeRight = 0f
+
+    @Volatile
+    private var safeBottom = 0f
+
+    @Volatile
+    private var safeLeft = 0f
+
+    fun updateSafeArea(top: Float, right: Float, bottom: Float, left: Float) {
+      safeTop = top
+      safeRight = right
+      safeBottom = bottom
+      safeLeft = left
+    }
   }
 }
 `;
@@ -324,21 +464,24 @@ function patchProguard(source, packageName) {
   return `${source.trimEnd()}\n\n${block}\n`;
 }
 
-function foregroundXml() {
+function foregroundXml({ foreground }) {
+  const paths = TELEGRAM_LOGO_PATHS.map(({ data, opacity }) => `        <path
+            android:fillColor="${foreground}"
+            android:fillAlpha="${opacity}"
+            android:pathData="${data}" />`).join('\n');
+
   return `<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
+    android:viewportWidth="240"
+    android:viewportHeight="240">
     <group
-        android:scaleX="2.25"
-        android:scaleY="2.25"
-        android:translateX="27"
-        android:translateY="27">
-        <path
-            android:fillColor="#FFFFFF"
-            android:pathData="${PAPER_PLANE_PATH}" />
+        android:scaleX="0.85"
+        android:scaleY="0.85"
+        android:translateX="11.8"
+        android:translateY="16.6">
+${paths}
     </group>
 </vector>
 `;
@@ -360,20 +503,18 @@ function adaptiveIconXml(iconId) {
   return `<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/ic_launcher_bg_${iconId}" />
-    <foreground android:drawable="@drawable/${BRAND_FOREGROUND}" />
+    <foreground android:drawable="@drawable/ic_launcher_fg_${iconId}" />
 </adaptive-icon>
 `;
 }
 
 function writeIconResources() {
-  writeFile(join(RES_DIR, 'drawable', `${BRAND_FOREGROUND}.xml`), foregroundXml());
-
-  for (const { id, colors } of ICONS) {
+  for (const { id, colors, foreground } of ICONS) {
     writeFile(join(RES_DIR, 'drawable', `ic_launcher_bg_${id}.xml`), backgroundXml(colors));
+    writeFile(join(RES_DIR, 'drawable', `ic_launcher_fg_${id}.xml`), foregroundXml({ foreground }));
     writeFile(join(RES_DIR, 'mipmap-anydpi-v26', `ic_launcher_${id}.xml`), adaptiveIconXml(id));
   }
 
-  // Create the default adaptive icon only when `tauri icon` did not generate it from the brand icon
   writeFile(join(RES_DIR, 'mipmap-anydpi-v26', 'ic_launcher.xml'), adaptiveIconXml(DEFAULT_ICON));
   writeFile(join(RES_DIR, 'mipmap-anydpi-v26', 'ic_launcher_round.xml'), adaptiveIconXml(DEFAULT_ICON));
 }
@@ -404,7 +545,7 @@ function main() {
   );
   writeIconResources();
 
-  console.log('Patched Android launcher icons, manifest, MainActivity and ProGuard rules');
+  console.log(`Patched Android launcher icons (${ICONS.length}), manifest, MainActivity, safe areas and ProGuard rules`);
 }
 
 try {

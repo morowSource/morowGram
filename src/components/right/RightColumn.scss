@@ -108,19 +108,23 @@
   // Over the live chat of the overlay layout, a denser tint keeps the column readable
   @media (max-width: 1275px) {
     --right-column-glass-tint: max(var(--glass-tint), 90%);
+
+    top: calc(1rem + var(--safe-area-top, 0px));
+    bottom: calc(1rem + var(--safe-area-bottom, 0px));
   }
 
   // The full-screen column covers the chat, so it stays opaque
   @media (max-width: 600px) {
     --right-column-glass-tint: 100%;
 
-    top: 0;
-    right: 0;
-    bottom: 0;
+    top: var(--safe-area-top, 0px);
+    right: var(--safe-area-right, 0px);
+    bottom: var(--safe-area-bottom, 0px);
+    left: var(--safe-area-left, 0px);
     transform: translate3d(110vw, 0, 0);
 
-    width: 100vw;
-    height: 100%;
+    width: auto;
+    height: auto;
     border-radius: 0;
 
     background: var(--color-background-secondary);

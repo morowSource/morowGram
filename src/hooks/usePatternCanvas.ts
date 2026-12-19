@@ -44,6 +44,8 @@ const MAX_CACHED_PATTERNS = 4;
 // and a repeated pattern draws without waiting for anything
 const patterns = new Map<string, CachedPattern>();
 const failedPatternKeys = new Set<string>();
+// Wallpaper doodles stay soft after scaling, so Android caps their backing resolution to save fill rate and memory
+const ANDROID_MAX_PATTERN_DPR = 2;
 
 // Rasterizes a wallpaper pattern at the device resolution of its canvas. A second canvas exists only during
 // a crossfade with the previous pattern, which stays on screen until the new one is ready.
@@ -60,7 +62,8 @@ export default function usePatternCanvas(
   const pendingSnapshotRef = useRef<HTMLCanvasElement>();
   const activeSnapshotRef = useRef<HTMLCanvasElement>();
   const [size, setSize] = useState<CanvasSize>();
-  const dpr = useDevicePixelRatio();
+  const devicePixelRatio = useDevicePixelRatio();
+  const dpr = IS_ANDROID ? Math.min(devicePixelRatio, ANDROID_MAX_PATTERN_DPR) : devicePixelRatio;
 
   const pattern = patternKey ? patterns.get(patternKey) : undefined;
   const hasPatternFailed = Boolean(patternKey && !pattern && failedPatternKeys.has(patternKey));

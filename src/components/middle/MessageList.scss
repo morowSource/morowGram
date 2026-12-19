@@ -111,7 +111,7 @@
     }
 
     @media (max-width: 600px) {
-      bottom: calc(0px - env(safe-area-inset-bottom));
+      bottom: calc(0px - var(--safe-area-bottom, 0px));
     }
   }
 

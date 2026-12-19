@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
 
-  margin-bottom: env(safe-area-inset-bottom);
+  margin-bottom: var(--safe-area-bottom, 0px);
 
   color: #fff;
 

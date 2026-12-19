@@ -14,7 +14,7 @@
   padding: 0;
 
   @media (max-width: 600px) {
-    --web-app-safe-area-bottom: env(safe-area-inset-bottom);
+    --web-app-safe-area-bottom: var(--safe-area-bottom, 0px);
   }
 }
 

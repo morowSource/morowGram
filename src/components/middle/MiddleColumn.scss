@@ -239,14 +239,10 @@
     }
 
     &:not(.no-composer) {
-      padding-bottom: 0;
+      padding-bottom: var(--safe-area-bottom, 0px);
 
-      @media (max-width: 600px) {
-        padding-bottom: env(safe-area-inset-bottom);
-
-        body.keyboard-visible & {
-          padding-bottom: 0;
-        }
+      body.keyboard-visible & {
+        padding-bottom: 0;
       }
     }
 

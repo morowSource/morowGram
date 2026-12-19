@@ -18,9 +18,9 @@
   height: var(--middle-header-height);
   margin: calc(var(--middle-panel-inline-padding) + var(--middle-header-player-height, 0px)) auto 0;
   padding-top: 0.25rem;
-  padding-right: max(0.25rem, env(safe-area-inset-right));
+  padding-right: max(0.25rem, var(--safe-area-right, 0px));
   padding-bottom: 0.25rem;
-  padding-left: max(0.25rem, env(safe-area-inset-left));
+  padding-left: max(0.25rem, var(--safe-area-left, 0px));
   border-radius: 2rem;
 
   @include mixins.glass-surface;
@@ -386,8 +386,8 @@
   }
 
   @media (max-width: 600px) {
-    padding-right: max(0.5rem, env(safe-area-inset-right));
-    padding-left: max(0.5rem, env(safe-area-inset-left));
+    padding-right: max(0.5rem, var(--safe-area-right, 0px));
+    padding-left: max(0.5rem, var(--safe-area-left, 0px));
   }
 }
 

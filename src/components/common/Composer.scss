@@ -11,7 +11,7 @@
     padding-right: 2rem;
 
     @media (max-width: 600px) {
-      bottom: env(safe-area-inset-bottom);
+      bottom: var(--safe-area-bottom, 0px);
       padding-right: 1rem;
     }
   }

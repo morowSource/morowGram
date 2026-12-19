@@ -105,7 +105,11 @@
     grid-area: 1 / 1 / 2 / -2;
 
     min-width: 0;
-    padding: 0.5rem max(1.25rem, env(safe-area-inset-left));
+    padding:
+      max(0.5rem, var(--safe-area-top, 0px))
+      max(1.25rem, var(--safe-area-right, 0px))
+      0.5rem
+      max(1.25rem, var(--safe-area-left, 0px));
 
     background: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0) 100%);
 
@@ -121,7 +125,11 @@
     }
 
     @media (max-width: 600px) {
-      padding: 0.5rem max(0.5rem, env(safe-area-inset-left));
+      padding:
+        max(0.5rem, var(--safe-area-top, 0px))
+        max(0.5rem, var(--safe-area-right, 0px))
+        0.5rem
+        max(0.5rem, var(--safe-area-left, 0px));
 
       .media-viewer-close {
         margin-right: 1.5rem;
@@ -180,25 +188,25 @@
     }
 
     &.prev {
-      left: env(safe-area-inset-left);
+      left: var(--safe-area-left, 0px);
       background-image: url("../../assets/media_navigation_previous.svg");
       background-position: 1.25rem calc(50% - 2rem);
 
       &[dir="rtl"] {
-        right: env(safe-area-inset-right);
+        right: var(--safe-area-right, 0px);
         left: auto;
         transform: scaleX(-1);
       }
     }
 
     &.next {
-      right: env(safe-area-inset-right);
+      right: var(--safe-area-right, 0px);
       background-image: url("../../assets/media_navigation_next.svg");
       background-position: calc(100% - 1.25rem) calc(50% - 2rem);
 
       &[dir="rtl"] {
         right: auto;
-        left: env(safe-area-inset-left);
+        left: var(--safe-area-left, 0px);
         transform: scaleX(-1);
       }
     }

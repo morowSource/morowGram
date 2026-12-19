@@ -65,6 +65,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
+
+      padding:
+        var(--safe-area-top, 0px)
+        var(--safe-area-right, 0px)
+        var(--safe-area-bottom, 0px)
+        var(--safe-area-left, 0px);
     }
 
     &.with-balance-bar {

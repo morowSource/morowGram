@@ -25,6 +25,11 @@
     height: 100%;
     max-height: none;
     margin: 0;
+    padding:
+      var(--safe-area-top, 0px)
+      var(--safe-area-right, 0px)
+      var(--safe-area-bottom, 0px)
+      var(--safe-area-left, 0px);
     border: 0;
 
     color: var(--color-text);

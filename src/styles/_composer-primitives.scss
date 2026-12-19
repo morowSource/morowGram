@@ -22,7 +22,7 @@
   @media (max-width: 600px) {
     --composer-min-bottom-reserve:
       calc(
-        var(--composer-height) + var(--composer-bottom-gap-mobile) + env(safe-area-inset-bottom, 0px)
+        var(--composer-height) + var(--composer-bottom-gap-mobile) + var(--safe-area-bottom, 0px)
       );
   }
 }

@@ -166,7 +166,7 @@
   }
 
   @media (max-width: 600px) {
-    bottom: calc(var(--composer-bottom-gap-mobile) + env(safe-area-inset-bottom));
+    bottom: calc(var(--composer-bottom-gap-mobile) + var(--safe-area-bottom, 0px));
   }
 
   @media (min-width: 601px) {

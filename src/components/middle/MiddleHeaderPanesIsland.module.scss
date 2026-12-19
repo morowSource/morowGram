@@ -61,10 +61,10 @@
   }
 
   @media (max-width: 600px) {
-    --safe-insets: calc(env(safe-area-inset-left) + env(safe-area-inset-right));
+    --safe-insets: calc(var(--safe-area-left, 0px) + var(--safe-area-right, 0px));
 
-    right: env(safe-area-inset-right);
-    left: env(safe-area-inset-left);
+    right: var(--safe-area-right, 0px);
+    left: var(--safe-area-left, 0px);
     width: calc(100% - var(--middle-panel-inline-padding) * 2 - var(--safe-insets));
   }
 }

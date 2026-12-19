@@ -64,8 +64,8 @@
 .close {
   position: absolute;
   z-index: 3;
-  top: 1rem;
-  right: 1rem;
+  top: calc(1rem + var(--safe-area-top, 0px));
+  right: calc(1rem + var(--safe-area-right, 0px));
 
   @media (max-width: 600px) {
     display: none;
@@ -259,7 +259,7 @@
   }
 
   @media (max-width: 600px) {
-    bottom: calc(3.5rem + env(safe-area-inset-bottom));
+    bottom: calc(3.5rem + var(--safe-area-bottom, 0px));
     width: calc(100% - 1rem) !important;
     height: auto !important;
     margin: 0.5rem;
@@ -382,9 +382,9 @@
   }
 
   @media (max-width: 600px) {
-    top: 0.5rem;
-    right: 0.5rem;
-    left: 0.5rem;
+    top: calc(0.5rem + var(--safe-area-top, 0px));
+    right: calc(0.5rem + var(--safe-area-right, 0px));
+    left: calc(0.5rem + var(--safe-area-left, 0px));
     width: auto;
   }
 }
@@ -392,7 +392,7 @@
 .storyIndicators {
   position: absolute;
   z-index: 2;
-  top: 0.5rem;
+  top: calc(0.5rem + var(--safe-area-top, 0px));
   left: 0;
 
   display: flex;
@@ -405,9 +405,9 @@
 .sender {
   position: absolute;
   z-index: 2;
-  top: 0.875rem;
-  right: 0.5rem;
-  left: 1rem;
+  top: calc(0.875rem + var(--safe-area-top, 0px));
+  right: calc(0.5rem + var(--safe-area-right, 0px));
+  left: calc(1rem + var(--safe-area-left, 0px));
 
   display: flex;
   align-items: center;
@@ -585,7 +585,7 @@
 
   position: absolute;
   top: 4rem;
-  bottom: calc(4.25rem + env(safe-area-inset-bottom));
+  bottom: calc(4.25rem + var(--safe-area-bottom, 0px));
   left: 0;
 
   overflow: hidden;
@@ -598,13 +598,13 @@
 }
 
 .captionWithMusic {
-  bottom: calc(6.75rem + env(safe-area-inset-bottom));
+  bottom: calc(6.75rem + var(--safe-area-bottom, 0px));
 }
 
 .musicMenu {
   position: absolute;
   z-index: 2;
-  bottom: calc(4.25rem + env(safe-area-inset-bottom));
+  bottom: calc(4.25rem + var(--safe-area-bottom, 0px));
   left: 0.75rem;
 
   max-width: calc(100% - 1.5rem);
@@ -781,7 +781,7 @@
     width: auto;
 
     @media (max-width: 600px) {
-      margin-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+      margin-bottom: calc(0.5rem + var(--safe-area-bottom, 0px));
     }
   }
 
