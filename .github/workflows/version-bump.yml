@@ -1,0 +1,50 @@
+name: Auto version bump
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: version-bump-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    if: >-
+      !contains(github.event.head_commit.message, '[skip version]') &&
+      !startsWith(github.event.head_commit.message, '[Version]')
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Node.js 26
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '26'
+
+      - name: Bump project version
+        run: node scripts/bump-version.mjs
+
+      - name: Commit and push version bump
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "No version changes to commit"
+            exit 0
+          fi
+
+          version="$(node -p "require('./package.json').version")"
+          display="$(node -p "const v = require('./package.json').version.split('.').map(Number); v[2] ? [v[0], v[1], v[2]].join('.') : [v[0], v[1]].join('.')")"
+          build="$(node -p "const v = require('./package.json').version.split('.').map(Number); v[0] * 10 + v[1]")"
+          echo "Bumping to $version (display $display, build $build)"
+
+          git config user.name "morowGram Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json public/version.txt tauri/Cargo.toml tauri/Cargo.lock tauri/tauri.conf.json tauri/tauri.android.conf.json
+          git commit --no-verify -m "[Version] morowGram: Bump to ${display} (build ${build})"
+          git push

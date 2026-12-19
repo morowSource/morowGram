@@ -1,6 +1,6 @@
 {
   "name": "morowgram",
-  "version": "13.0.6",
+  "version": "152.6.0",
   "description": "morowGram — Telegram client with its own themes, icons and settings",
   "author": "Alexander Zinchuk (alexander@zinchuk.com)",
   "license": "GPL-3.0-or-later",
@@ -31,6 +31,7 @@
     "lang:initial": "tsx ./dev/generateInitialLangFallback.js",
     "icons:build": "tsx ./dev/buildIcons.ts",
     "morow-icons:build": "node ./scripts/generate-morow-icons.mjs",
+    "version:bump": "node ./scripts/bump-version.mjs",
     "tgs:avif": "tsx ./dev/tgsToAvif.ts",
     "test": "cross-env APP_ENV=test vitest run --silent=true",
     "postinstall": "node -e \"require('fs').rmSync('.cache', { recursive: true, force: true })\"",

@@ -31,7 +31,7 @@ const MorowAbout = ({
       <div className="morow-about">
         <img className="morow-about__logo" src="./morow-icons/morow.svg" alt="" draggable={false} />
         <div className="morow-about__title">{MOROW_APP_NAME}</div>
-        <div className="morow-about__version">{t('aboutVersion', { version: APP_VERSION })}</div>
+        <div className="morow-about__version">{t('aboutVersion', { version: APP_VERSION, build: APP_BUILD })}</div>
         <p className="morow-about__text">{t('aboutDescription')}</p>
       </div>
 

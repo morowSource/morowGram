@@ -21,7 +21,9 @@
 
 ## Android-сборка
 
-Основная сборка — в **GitHub Actions**: workflow `Android build` (`.github/workflows/android-build.yml`). Собранный APK для `arm64-v8a` публикуется в GitHub Release с тегом `v<версия из package.json>` (тег можно задать вручную при запуске workflow). В репозитории также оставлен `.circleci/config.yml` как альтернативный конфиг для CircleCI.
+Основная сборка — в **GitHub Actions**: workflow `Android build` (`.github/workflows/android-build.yml`). Собранный APK для `arm64-v8a` публикуется в GitHub Release с тегом `v<версия>` (тег можно задать вручную при запуске workflow). В репозитории также оставлен `.circleci/config.yml` как альтернативный конфиг для CircleCI.
+
+Версия обновляется автоматически workflow `Auto version bump` (`.github/workflows/version-bump.yml`) при каждом пуше в `main`: минор растёт на `0.1` (`152.6` → `152.7`), а после `*.9` мажор увеличивается на `1` (`152.9` → `153.0`). Build-номер вычисляется как `major * 10 + minor` (`152.6` → `1526`) и записывается в Android `versionCode`, а `versionName`, `package.json`, `Cargo.toml`, Tauri-конфиг, `package-lock.json` и `public/version.txt` обновляются синхронно. Для ручного пропуска одного пуша добавьте в сообщение коммита `[skip version]`.
 
 Секреты репозитория (Settings → Secrets and variables → Actions):
 

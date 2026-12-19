@@ -1,6 +1,6 @@
 [package]
 name = "telegram_air"
-version = "2.12.4"
+version = "152.6.0"
 description = "morowGram"
 authors = ["Alexander Zinchuk", "morowSource"]
 license = "GPLv3"

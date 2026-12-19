@@ -387,7 +387,7 @@ const MorowToolModal = ({
 
 function buildDiagnostics(t: (key: string, vars?: Record<string, string | number>) => string, morow: MorowSettings) {
   return [
-    `${t('diagnosticsVersion')}: morowGram ${APP_VERSION}`,
+    `${t('diagnosticsVersion')}: morowGram ${APP_VERSION} (${APP_BUILD})`,
     `${t('diagnosticsPlatform')}: ${navigator.platform || 'unknown'}`,
     `${t('diagnosticsLanguage')}: ${navigator.language}`,
     `${t('diagnosticsTheme')}: ${morow.themeId}`,

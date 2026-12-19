@@ -9,6 +9,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { TELEGRAM_LOGO_PATHS } from './telegramLogoPath.mjs';
+import { formatBuildNumber, formatDisplayVersion } from './version.mjs';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ANDROID_DIR = join(REPO_ROOT, 'tauri', 'gen', 'android');
@@ -16,9 +17,12 @@ const MAIN_DIR = join(ANDROID_DIR, 'app', 'src', 'main');
 const MANIFEST_PATH = join(MAIN_DIR, 'AndroidManifest.xml');
 const RES_DIR = join(MAIN_DIR, 'res');
 const PROGUARD_PATH = join(ANDROID_DIR, 'app', 'proguard-rules.pro');
+const BUILD_GRADLE_PATH = join(ANDROID_DIR, 'app', 'build.gradle.kts');
 const ICON_VARIANTS_PATH = join(REPO_ROOT, 'src', 'morow', 'iconVariants.json');
+const PACKAGE_JSON_PATH = join(REPO_ROOT, 'package.json');
 
 const ICON_VARIANTS = JSON.parse(readFileSync(ICON_VARIANTS_PATH, 'utf8'));
+const { version: PACKAGE_VERSION } = JSON.parse(readFileSync(PACKAGE_JSON_PATH, 'utf8'));
 const DEFAULT_ICON = 'morow';
 const ICONS = ICON_VARIANTS.map((variant) => ({
   ...variant,
@@ -27,13 +31,15 @@ const ICONS = ICON_VARIANTS.map((variant) => ({
 }));
 const JS_INTERFACE_MARKER = 'webView.addJavascriptInterface(IconSwitcher(this), "MorowAndroid")';
 const SAFE_AREA_MARKER = 'IconSwitcher.updateSafeArea';
+const IME_MARKER = 'adjustWebViewForIme';
 const ACTIVITY_PATTERN = /<activity(?=\s)(?=[^>]*android:name="(?:[^"]*\.)?MainActivity")[^>]*>[\s\S]*?<\/activity>/;
 const ALIAS_PATTERN = /\n\n[ \t]*<activity-alias(?=[^>]*android:name="\.Icon[^"]*")[^>]*>[\s\S]*?<\/activity-alias>/g;
 const KOTLIN_IMPORTS = [
   'android.graphics.Color',
   'android.os.Build',
-  'android.view.View',
+  'android.view.ViewGroup',
   'android.view.WindowInsets',
+  'android.view.WindowManager',
   'android.webkit.WebView',
 ];
 
@@ -204,52 +210,60 @@ function buildWebViewMethod() {
   override fun onWebViewCreate(webView: WebView) {
     super.onWebViewCreate(webView)
     ${JS_INTERFACE_MARKER}
-    enableMorowEdgeToEdge()
-    webView.setOnApplyWindowInsetsListener { _, insets ->
-      val density = resources.displayMetrics.density
-      val top: Int
-      val right: Int
-      val bottom: Int
-      val left: Int
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+      enableMorowEdgeToEdge()
+      webView.setOnApplyWindowInsetsListener { _, insets ->
+        val density = resources.displayMetrics.density
         val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
-        top = bars.top
-        right = bars.right
-        bottom = bars.bottom
-        left = bars.left
-      } else {
-        top = insets.systemWindowInsetTop
-        right = insets.systemWindowInsetRight
-        bottom = insets.systemWindowInsetBottom
-        left = insets.systemWindowInsetLeft
+        val imeBottom = insets.getInsets(WindowInsets.Type.ime()).bottom
+        val imeVisible = imeBottom > 0
+        val topDp = bars.top / density
+        val rightDp = bars.right / density
+        val leftDp = bars.left / density
+        val bottomDp = if (imeVisible) 0f else (bars.bottom / density).coerceAtLeast(8f)
+        adjustWebViewForIme(webView, imeBottom)
+        IconSwitcher.updateSafeArea(topDp, rightDp, bottomDp, leftDp)
+        val imeVisibleFlag = if (imeVisible) "true" else "false"
+        webView.post {
+          webView.evaluateJavascript(
+            "window.morowApplySafeAreaInsets&&window.morowApplySafeAreaInsets(" +
+              topDp + "," + rightDp + "," + bottomDp + "," + leftDp + ")",
+            null,
+          )
+          webView.evaluateJavascript(
+            "document.body&&document.body.classList.toggle('keyboard-visible'," + imeVisibleFlag + ")",
+            null,
+          )
+        }
+        insets
       }
-      val topDp = top / density
-      val rightDp = right / density
-      val bottomDp = bottom / density
-      val leftDp = left / density
-      IconSwitcher.updateSafeArea(topDp, rightDp, bottomDp, leftDp)
-      webView.post {
-        webView.evaluateJavascript(
-          "window.morowApplySafeAreaInsets&&window.morowApplySafeAreaInsets(" +
-            topDp + "," + rightDp + "," + bottomDp + "," + leftDp + ")",
-          null,
-        )
-      }
-      insets
+      webView.requestApplyInsets()
+    } else {
+      IconSwitcher.updateSafeArea(0f, 0f, 0f, 0f)
     }
-    webView.requestApplyInsets()
+  }
+
+  private fun adjustWebViewForIme(webView: WebView, imeBottom: Int) {
+    val params = webView.layoutParams ?: return
+    val displayHeight = resources.displayMetrics.heightPixels
+    val rootHeight = webView.rootView.height
+    val alreadyResized = imeBottom > 0 && rootHeight > 0 && rootHeight <= displayHeight - imeBottom + 1
+    val targetHeight = if (imeBottom > 0 && !alreadyResized && rootHeight > imeBottom) {
+      rootHeight - imeBottom
+    } else {
+      ViewGroup.LayoutParams.MATCH_PARENT
+    }
+    if (params.height != targetHeight) {
+      params.height = targetHeight
+      webView.layoutParams = params
+      webView.requestLayout()
+    }
   }
 
   @Suppress("DEPRECATION")
   private fun enableMorowEdgeToEdge() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-      window.setDecorFitsSystemWindows(false)
-    } else {
-      window.decorView.systemUiVisibility = window.decorView.systemUiVisibility or
-        View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
-        View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
-        View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-    }
+    window.setDecorFitsSystemWindows(false)
+    window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
     window.statusBarColor = Color.TRANSPARENT
     window.navigationBarColor = Color.TRANSPARENT
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -261,7 +275,7 @@ function buildWebViewMethod() {
 }
 
 function patchMainActivity(source) {
-  if (source.includes(SAFE_AREA_MARKER) && source.includes('enableMorowEdgeToEdge')) {
+  if (source.includes(SAFE_AREA_MARKER) && source.includes(IME_MARKER) && source.includes('enableMorowEdgeToEdge')) {
     return source;
   }
 
@@ -290,7 +304,7 @@ function patchMainActivity(source) {
     updated = `${updated.slice(0, classCloseBrace)}\n${methodBlock}${updated.slice(classCloseBrace)}`;
   }
 
-  if (!updated.includes(JS_INTERFACE_MARKER) || !updated.includes(SAFE_AREA_MARKER)) {
+  if (!updated.includes(JS_INTERFACE_MARKER) || !updated.includes(SAFE_AREA_MARKER) || !updated.includes(IME_MARKER)) {
     fail('Failed to patch MainActivity.kt for icons and Android safe areas');
   }
   return updated;
@@ -519,6 +533,30 @@ function writeIconResources() {
   writeFile(join(RES_DIR, 'mipmap-anydpi-v26', 'ic_launcher_round.xml'), adaptiveIconXml(DEFAULT_ICON));
 }
 
+function patchBuildGradle(source) {
+  const displayVersion = formatDisplayVersion(PACKAGE_VERSION);
+  const buildNumber = formatBuildNumber(PACKAGE_VERSION);
+  let updated = source;
+
+  if (!/^([ \t]*)versionCode\s*=.*$/m.test(updated)) {
+    fail('Could not find versionCode in Android app/build.gradle.kts');
+  }
+  if (!/^([ \t]*)versionName\s*=.*$/m.test(updated)) {
+    fail('Could not find versionName in Android app/build.gradle.kts');
+  }
+
+  updated = updated.replace(
+    /^([ \t]*)versionCode\s*=.*$/m,
+    `$1versionCode = ${buildNumber}`,
+  );
+  updated = updated.replace(
+    /^([ \t]*)versionName\s*=.*$/m,
+    `$1versionName = "${displayVersion}"`,
+  );
+
+  return updated;
+}
+
 function main() {
   if (!existsSync(ANDROID_DIR)) {
     fail(`Android project not found at ${ANDROID_DIR}; run \`npx tauri android init --ci --skip-targets-install\` first`);
@@ -543,9 +581,13 @@ function main() {
     PROGUARD_PATH,
     patchProguard(readRequired(PROGUARD_PATH, 'run `npx tauri android init` first'), packageName),
   );
+  writeFile(BUILD_GRADLE_PATH, patchBuildGradle(readRequired(BUILD_GRADLE_PATH, 'run `npx tauri android init` first')));
   writeIconResources();
 
-  console.log(`Patched Android launcher icons (${ICONS.length}), manifest, MainActivity, safe areas and ProGuard rules`);
+  console.log(
+    `Patched Android launcher icons (${ICONS.length}), manifest, MainActivity, safe areas, IME handling and build properties`
+      + ` (${formatDisplayVersion(PACKAGE_VERSION)} / ${formatBuildNumber(PACKAGE_VERSION)})`,
+  );
 }
 
 try {

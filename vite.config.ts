@@ -17,7 +17,12 @@ import packageJson from './package.json' with { type: 'json' };
 const DIR_NAME = dirname(fileURLToPath(import.meta.url));
 const PRODUCTION_URL = 'https://web.telegram.org/a';
 
-const { version: APP_VERSION } = packageJson;
+const APP_PACKAGE_VERSION = packageJson.version;
+const [APP_VERSION_MAJOR, APP_VERSION_MINOR, APP_VERSION_PATCH] = APP_PACKAGE_VERSION.split('.').map(Number);
+const APP_VERSION = APP_VERSION_PATCH
+  ? `${APP_VERSION_MAJOR}.${APP_VERSION_MINOR}.${APP_VERSION_PATCH}`
+  : `${APP_VERSION_MAJOR}.${APP_VERSION_MINOR}`;
+const APP_BUILD = String(APP_VERSION_MAJOR * 10 + APP_VERSION_MINOR);
 const BUNDLE_STATS_OUT_DIR = 'bundle-stats';
 const DEFAULT_BUNDLE_STATS_BASELINE_FILE = 'baseline.json';
 const BUNDLE_STATS_VISUALIZER_FILE = 'visualizer.html';
@@ -204,6 +209,7 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
     assetsInclude: ['**/*.tgs'],
     define: {
       APP_VERSION: JSON.stringify(APP_VERSION),
+      APP_BUILD: JSON.stringify(APP_BUILD),
     },
     resolve: {
       tsconfigPaths: true,

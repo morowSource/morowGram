@@ -234,11 +234,10 @@ jobs:
           RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
         run: |
           set -euo pipefail
-          tag="${RELEASE_TAG_INPUT:-}"
-          if [ -z "$tag" ]; then
-            tag="v$(node -p "require('./package.json').version")"
-          fi
-          echo "Publishing GitHub Release $tag"
+          version="$(node -e "const v = require('./package.json').version.split('.').map(Number); process.stdout.write(v[2] ? [v[0], v[1], v[2]].join('.') : [v[0], v[1]].join('.'))")"
+          build="$(node -e "const v = require('./package.json').version.split('.').map(Number); process.stdout.write(String(v[0] * 10 + v[1]))")"
+          tag="${RELEASE_TAG_INPUT:-v${version}}"
+          echo "Publishing GitHub Release $tag (version $version, build $build)"
           release_url="https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}"
           if gh release view "$tag" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
             gh release upload "$tag" morowgram-arm64.apk --repo "${GITHUB_REPOSITORY}" --clobber
@@ -249,15 +248,15 @@ jobs:
             if [ -f apk-sha256.txt ]; then
               gh release create "$tag" morowgram-arm64.apk apk-sha256.txt \
                 --repo "${GITHUB_REPOSITORY}" \
-                --title "morowGram $tag" \
+                --title "morowGram $version (build $build)" \
                 --target "${GITHUB_SHA}" \
-                --notes "morowGram Android build for arm64-v8a (minSdk 26). Commit: ${GITHUB_SHA}"
+                --notes "morowGram Android build $version (build $build) for arm64-v8a (minSdk 26). Commit: ${GITHUB_SHA}"
             else
               gh release create "$tag" morowgram-arm64.apk \
                 --repo "${GITHUB_REPOSITORY}" \
-                --title "morowGram $tag" \
+                --title "morowGram $version (build $build)" \
                 --target "${GITHUB_SHA}" \
-                --notes "morowGram Android build for arm64-v8a (minSdk 26). Commit: ${GITHUB_SHA}"
+                --notes "morowGram Android build $version (build $build) for arm64-v8a (minSdk 26). Commit: ${GITHUB_SHA}"
             fi
           fi
           echo "RELEASE_URL=${release_url}" >> "$GITHUB_ENV"

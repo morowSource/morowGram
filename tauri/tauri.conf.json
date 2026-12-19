@@ -14,7 +14,9 @@
   "plugins": {
     "deep-link": {
       "desktop": {
-        "schemes": ["tg"]
+        "schemes": [
+          "tg"
+        ]
       }
     }
   },
@@ -54,5 +56,6 @@
     }
   },
   "identifier": "lol.morow.gram",
-  "productName": "morowGram"
+  "productName": "morowGram",
+  "version": "152.6.0"
 }

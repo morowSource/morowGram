@@ -13,6 +13,7 @@ dev/perf/screenshot*
 !.github/workflows/package-and-publish.yml
 !.github/workflows/clear-caches.yml
 !.github/workflows/android-build.yml
+!.github/workflows/version-bump.yml
 tauri/gen/
 tauri/target/
 dist/
