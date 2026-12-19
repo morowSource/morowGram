@@ -34,6 +34,15 @@
 
 Параметры приложения: package id `lol.morow.gram`, product name `morowGram`, `minSdk 26`, ABI `arm64-v8a`. Артефакт: `morowgram-arm64.apk`.
 
+## Сборка для Windows и Linux (x64)
+
+Workflow `Desktop build` (`.github/workflows/desktop-build.yml`) вручную собирает x64-версии приложения:
+
+- Windows: NSIS-установщик (`morowgram-<версия>-windows-x64-setup.exe`);
+- Linux: AppImage и `.deb` (`morowgram-<версия>-linux-x64.AppImage`, `morowgram-<версия>-linux-x64.deb`).
+
+В сборку вшивается локальный `dist`, поэтому для запуска не нужен внешний хостинг фронтенда. Используются те же секреты `TELEGRAM_API_ID` и `TELEGRAM_API_HASH`, что и для Android. Артефакты загружаются в workflow и прикрепляются к GitHub Release с тегом `v<версия>` (тег можно переопределить через `release_tag`).
+
 ## Локальная разработка веб-части
 
 ```sh

@@ -477,15 +477,22 @@ fn open_new_window_on_main_thread(
 
 #[cfg(desktop)]
 fn resolve_app_url(url: &str, base_url: &Url) -> Option<Url> {
-  let url = base_url.join(url).ok()?;
+  let url = Url::parse(url).ok().or_else(|| base_url.join(url).ok())?;
 
   is_allowed_app_url(&url, base_url).then_some(url)
 }
 
 #[cfg(desktop)]
 fn is_allowed_app_url(url: &Url, base_url: &Url) -> bool {
+  let is_same_origin = if base_url.scheme() == "tauri" {
+    // Bundled builds serve the app from the local Tauri protocol, which is not an HTTP origin
+    url.scheme() == base_url.scheme()
+      && url.host_str() == base_url.host_str()
+      && url.port() == base_url.port()
+  } else {
+    matches!(url.scheme(), "http" | "https") && url.origin() == base_url.origin()
+  };
+
   // Exact path, not prefix: other pages under the base path (e.g. `get/`) must not get IPC
-  matches!(url.scheme(), "http" | "https")
-    && url.origin() == base_url.origin()
-    && url.path().trim_end_matches('/') == base_url.path().trim_end_matches('/')
+  is_same_origin && url.path().trim_end_matches('/') == base_url.path().trim_end_matches('/')
 }
