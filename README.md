@@ -21,7 +21,7 @@
 
 ## Android-сборка
 
-Основная сборка — в **GitHub Actions**: workflow `Android build` (`.github/workflows/android-build.yml`). Артефакт — `morowgram-arm64-apk` (APK для `arm64-v8a`, хранение 7 дней). В репозитории также оставлен `.circleci/config.yml` как альтернативный конфиг для CircleCI.
+Основная сборка — в **GitHub Actions**: workflow `Android build` (`.github/workflows/android-build.yml`). Собранный APK для `arm64-v8a` публикуется в GitHub Release с тегом `v<версия из package.json>` (тег можно задать вручную при запуске workflow). В репозитории также оставлен `.circleci/config.yml` как альтернативный конфиг для CircleCI.
 
 Секреты репозитория (Settings → Secrets and variables → Actions):
 

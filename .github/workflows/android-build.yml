@@ -2,9 +2,15 @@ name: Android build
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag (empty: v<package.json version>)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: android-build
@@ -222,13 +228,39 @@ jobs:
           fi
           sha256sum morowgram-arm64.apk | tee apk-sha256.txt
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: morowgram-arm64-apk
-          path: morowgram-arm64.apk
-          retention-days: 7
-          if-no-files-found: error
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          tag="${RELEASE_TAG_INPUT:-}"
+          if [ -z "$tag" ]; then
+            tag="v$(node -p "require('./package.json').version")"
+          fi
+          echo "Publishing GitHub Release $tag"
+          release_url="https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}"
+          if gh release view "$tag" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload "$tag" morowgram-arm64.apk --repo "${GITHUB_REPOSITORY}" --clobber
+            if [ -f apk-sha256.txt ]; then
+              gh release upload "$tag" apk-sha256.txt --repo "${GITHUB_REPOSITORY}" --clobber
+            fi
+          else
+            if [ -f apk-sha256.txt ]; then
+              gh release create "$tag" morowgram-arm64.apk apk-sha256.txt \
+                --repo "${GITHUB_REPOSITORY}" \
+                --title "morowGram $tag" \
+                --target "${GITHUB_SHA}" \
+                --notes "morowGram Android build for arm64-v8a (minSdk 26). Commit: ${GITHUB_SHA}"
+            else
+              gh release create "$tag" morowgram-arm64.apk \
+                --repo "${GITHUB_REPOSITORY}" \
+                --title "morowGram $tag" \
+                --target "${GITHUB_SHA}" \
+                --notes "morowGram Android build for arm64-v8a (minSdk 26). Commit: ${GITHUB_SHA}"
+            fi
+          fi
+          echo "RELEASE_URL=${release_url}" >> "$GITHUB_ENV"
 
       - name: Write summary
         if: always()
@@ -237,7 +269,9 @@ jobs:
             echo "### morowGram Android build"
             echo
             echo "- Commit: \`${GITHUB_SHA}\`"
-            echo "- Artifact: \`morowgram-arm64-apk\` (7 days)"
+            if [ -n "${RELEASE_URL:-}" ]; then
+              echo "- Release: ${RELEASE_URL}"
+            fi
             if [ -f apk-sha256.txt ]; then
               echo "- SHA256: \`$(cut -d' ' -f1 apk-sha256.txt)\`"
             fi
