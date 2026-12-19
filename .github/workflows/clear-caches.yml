@@ -1,0 +1,27 @@
+name: Clear Actions caches
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  clear-caches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Delete all repository Actions caches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "Caches before:"
+          gh cache list --repo "${GITHUB_REPOSITORY}" --limit 100 \
+            --json id,key,sizeInBytes,ref,createdAt || true
+          gh cache delete --all --repo "${GITHUB_REPOSITORY}"
+          echo "Caches after:"
+          gh cache list --repo "${GITHUB_REPOSITORY}" --limit 100 \
+            --json id,key,sizeInBytes,ref,createdAt || true
