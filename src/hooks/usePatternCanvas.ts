@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from '../lib/teact/teact
 import type { WallpaperRenderModel } from '../util/wallpaper';
 
 import { requestMutation } from '../lib/fasterdom/fasterdom';
+import { IS_ANDROID } from '../util/browser/windowEnvironment';
 import { preloadImage } from '../util/files';
 import { MIN_PATTERN_VIEW_HEIGHT } from '../util/wallpaper';
 import useDevicePixelRatio from './window/useDevicePixelRatio';

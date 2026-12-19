@@ -35,7 +35,7 @@ function buildIconSvg(variant, { rounded = true, unread = false } = {}) {
 </defs>
 ${rect}
 <circle cx="410" cy="88" r="210" fill="#FFFFFF" opacity="0.1"/>
-<g transform="translate(-17 -5) scale(2.15)">
+<g transform="translate(14.1 24.9) scale(1.9)">
 ${buildPlaneMarkup(variant.foreground)}
 </g>
 ${unreadBadge}

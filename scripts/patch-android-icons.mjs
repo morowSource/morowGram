@@ -477,10 +477,10 @@ function foregroundXml({ foreground }) {
     android:viewportWidth="240"
     android:viewportHeight="240">
     <group
-        android:scaleX="0.85"
-        android:scaleY="0.85"
-        android:translateX="11.8"
-        android:translateY="16.6">
+        android:scaleX="0.76"
+        android:scaleY="0.76"
+        android:translateX="23.2"
+        android:translateY="27.6">
 ${paths}
     </group>
 </vector>
