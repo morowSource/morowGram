@@ -5341,7 +5341,7 @@ dependencies = [
 
 [[package]]
 name = "telegram_air"
-version = "152.6.0"
+version = "152.7.0"
 dependencies = [
  "ab_glyph",
  "cocoa",
